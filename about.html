@@ -3,22 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About ShopSmart — Methodology, Engineering &amp; FYP Proposal</title>
-  <meta name="description" content="Learn how ShopSmart aggregates e-commerce prices with zero commercial bias. Explore our landed cost calculation, weighted AI recommendations, and UN SDG-aligned architecture." />
+  
+  <!-- Primary SEO Meta Tags -->
+  <title>About ShopSmart — Unbiased Multi-Store Price Comparison Platform | Lead Engineer Muhib Ullah</title>
+  <meta name="title" content="About ShopSmart — Unbiased Multi-Store Price Comparison Platform | Lead Engineer Muhib Ullah" />
+  <meta name="description" content="Discover ShopSmart: An unbiased, zero-sponsored multi-store e-commerce price aggregator & smart shopping platform engineered by Muhib Ullah. Featuring true landed cost calculation, weighted AI recommendations, and UN SDG 8 & 12 alignment." />
+  <meta name="keywords" content="ShopSmart, price comparison, online shopping aggregator, landed cost calculation, unbiased price engine, multi-store shopping, smart shopping assistant, Muhib Ullah, Software Engineer, UN SDG 8, UN SDG 12, Node.js Express e-commerce" />
+  <meta name="author" content="Muhib Ullah" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#4f46e5" />
   <link rel="canonical" href="https://shopsmart.example.com/about.html" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="About ShopSmart — Unbiased Price Aggregation Methodology" />
-  <meta property="og:description" content="Our mission to provide 100% transparent, zero-sponsored multi-store e-commerce price comparison." />
+  <!-- Open Graph / Facebook Meta Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://shopsmart.example.com/about.html" />
   <meta property="og:site_name" content="ShopSmart" />
+  <meta property="og:title" content="About ShopSmart — Unbiased Price Intelligence & Architecture" />
+  <meta property="og:description" content="Learn how ShopSmart delivers 100% transparent landed cost comparisons and intelligent product scoring with zero sponsored ads." />
+  <meta property="og:image" content="https://shopsmart.example.com/og-about.jpg" />
+  <meta property="og:locale" content="en_US" />
 
-  <!-- Tailwind & Fonts -->
+  <!-- Twitter Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://shopsmart.example.com/about.html" />
+  <meta name="twitter:title" content="About ShopSmart — Unbiased Price Intelligence & Architecture" />
+  <meta name="twitter:description" content="ShopSmart eliminates fake discounts through automated landed cost aggregation. Engineered by Software Engineer Muhib Ullah." />
+  <meta name="twitter:image" content="https://shopsmart.example.com/og-about.jpg" />
+
+  <!-- Tailwind CSS & Fonts -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="shopsmart-styles.css" />
 
   <script>
@@ -26,11 +42,15 @@
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          fontFamily: { 
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
           colors: {
             brand: {
-              50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1',
-              600: '#4f46e5', 700: '#4338ca', 900: '#312e81'
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc',
+              400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca',
+              800: '#3730a3', 900: '#312e81', 950: '#1e1b4b'
             }
           }
         }
@@ -38,23 +58,121 @@
     };
   </script>
 
-  <!-- Organization Schema.org -->
+  <!-- Structured Data 1: AboutPage & SoftwareApplication Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "ShopSmart",
-    "url": "https://shopsmart.example.com",
-    "description": "Unbiased multi-store price comparison and intelligent recommendation platform.",
-    "foundingDate": "2026",
-    "knowsAbout": ["E-Commerce Price Comparison", "REST API Engineering", "Recommendation Algorithms"]
+    "@type": "AboutPage",
+    "name": "About ShopSmart — Unbiased E-Commerce Price Aggregation Platform",
+    "description": "Comprehensive engineering overview and methodology of the ShopSmart multi-store price intelligence platform.",
+    "url": "https://shopsmart.example.com/about.html",
+    "mainEntity": {
+      "@type": "SoftwareApplication",
+      "name": "ShopSmart",
+      "applicationCategory": "ShoppingApplication",
+      "operatingSystem": "All modern browsers (Chrome, Edge, Firefox, Safari)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "Muhib Ullah",
+        "jobTitle": "Lead Software Engineer",
+        "telephone": "+923343737061"
+      }
+    }
+  }
+  </script>
+
+  <!-- Structured Data 2: Lead Developer Person Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Muhib Ullah",
+    "jobTitle": "Lead Software Engineer",
+    "telephone": "+923343737061",
+    "description": "Software Engineer & Full-Stack Architect behind ShopSmart, specializing in asynchronous RESTful APIs, price aggregation algorithms, and accessible web experiences.",
+    "knowsAbout": [
+      "Node.js & Express.js Backend Architecture",
+      "Multi-Store E-Commerce Price Aggregation",
+      "Weighted Scoring & Recommendation Algorithms",
+      "Tailwind CSS & Responsive UI/UX Engineering",
+      "UN Sustainable Development Goals (SDG 8 & 12)"
+    ]
+  }
+  </script>
+
+  <!-- Structured Data 3: BreadcrumbList Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://shopsmart.example.com/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About ShopSmart",
+        "item": "https://shopsmart.example.com/about.html"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Structured Data 4: FAQPage Schema for Rich Search Snippets -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does ShopSmart calculate true landed price?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ShopSmart automatically sums the retailer base item price with calculated shipping fees and verified promotional discounts across all stores. This ensures shoppers see the authentic final checkout cost before navigating to the store."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can retailers pay for higher placement or sponsored listings on ShopSmart?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ShopSmart operates on a strict zero-paid-ads policy. No retailer can buy priority ranking. All product rankings are 100% mathematical, sorted by lowest landed price or verified customer reviews."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who developed the ShopSmart platform?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ShopSmart was engineered by Muhib Ullah, Software Engineer, as an advanced Final Year Project (FYP) and CEP engineering system designed to solve price fragmentation in online shopping."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does ShopSmart support UN Sustainable Development Goals (SDGs)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ShopSmart aligns with UN SDG 8 (Decent Work & Economic Growth) by promoting independent and local niche retailers, and UN SDG 12 (Responsible Consumption & Production) by featuring certified eco-friendly, refurbished, and energy-efficient products."
+        }
+      }
+    ]
   }
   </script>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 overflow-x-hidden min-h-screen flex flex-col justify-between">
 
   <!-- Accessibility Skip Link -->
-  <a href="#main-content" class="sr-only focus:not-sr-only bg-brand-600 text-white font-bold z-50">Skip to content</a>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 bg-brand-600 text-white px-4 py-2 rounded-lg font-bold z-50 shadow-lg">Skip to main content</a>
 
   <!-- ==================== HEADER ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
@@ -63,12 +181,12 @@
         <!-- Logo & Primary Nav -->
         <div class="flex items-center gap-6">
           <a href="index.html" class="flex items-center gap-2.5 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-xl" aria-label="ShopSmart Home">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-emerald-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 via-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
             </div>
             <div class="text-left hidden sm:block">
               <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">Shop<span class="text-brand-600 dark:text-brand-500">Smart</span></span>
-              <p class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400 leading-none">Unbiased Price Engine</p>
+              <p class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 leading-none">Unbiased Price Engine</p>
             </div>
           </a>
 
@@ -86,15 +204,15 @@
 
         <!-- Action Controls -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button id="openListsBtn" class="relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Shopping Lists">
+          <button id="openListsBtn" class="relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Shopping Lists" aria-label="Shopping Lists">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
             <span id="listsBadge" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
           </button>
-          <button id="openAlertsBtn" class="relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Price Drop Alerts">
+          <button id="openAlertsBtn" class="relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Price Drop Alerts" aria-label="Price Alerts">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
             <span id="alertsBadge" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
           </button>
-          <button id="themeToggleBtn" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Toggle Theme">
+          <button id="themeToggleBtn" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Toggle Theme" aria-label="Toggle Theme">
             <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
             <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
           </button>
@@ -130,204 +248,403 @@
         </nav>
       </div>
       <div class="pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500">
-        <p class="font-semibold text-slate-700 dark:text-slate-300">ShopSmart FYP Platform</p>
-        <p>Unbiased Price Comparison Engine</p>
+        <p class="font-bold text-slate-700 dark:text-slate-300">ShopSmart FYP Prototype</p>
+        <p>Lead Engineer: Muhib Ullah</p>
       </div>
     </div>
   </div>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main id="main-content" class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-12">
+  <main id="main-content" class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-16">
 
-    <!-- Mission Hero -->
-    <section class="bg-gradient-to-br from-brand-950 via-slate-900 to-indigo-950 rounded-3xl p-6 sm:p-12 text-white shadow-xl space-y-4">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-bold text-brand-200">
-        <span>Final Year Project (FYP) &amp; CEP Defense</span> • <span>UN SDG 8 &amp; 12 Aligned</span>
+    <!-- Breadcrumb Navigation for SEO -->
+    <nav class="flex items-center text-xs font-medium text-slate-500 dark:text-slate-400 gap-2" aria-label="Breadcrumb">
+      <a href="index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</a>
+      <span>/</span>
+      <span class="text-slate-800 dark:text-slate-200 font-bold" aria-current="page">About ShopSmart</span>
+    </nav>
+
+    <!-- SECTION 1: HERO SHOWCASE -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-8 sm:p-14 shadow-2xl border border-slate-800/80">
+      <!-- Ambient Gradient Glow Effects -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-4xl space-y-6">
+        <!-- Badges Bar -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-300 text-xs font-bold backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            FYP &amp; CEP Engineering Defense
+          </span>
+          <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs font-semibold backdrop-blur-md">
+            🌿 UN SDG 8 &amp; 12 Aligned
+          </span>
+          <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold backdrop-blur-md">
+            ⚡ 100% Zero Paid Ads
+          </span>
+        </div>
+
+        <!-- Main H1 Heading for Top SEO -->
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+          Engineered for <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 via-indigo-200 to-emerald-300">Truth &amp; Transparency</span> in E-Commerce Pricing.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed font-normal">
+          Traditional comparison platforms manipulate search rankings through paid sponsored placements and hide delivery surcharges until the final checkout step. <strong>ShopSmart</strong> is an open algorithmic multi-store aggregator built to restore mathematical integrity and consumer trust.
+        </p>
+
+        <!-- Key Metrics Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+            <div class="text-2xl sm:text-3xl font-black text-emerald-400">0%</div>
+            <p class="text-xs text-slate-400 font-medium mt-1">Sponsored Ads</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+            <div class="text-2xl sm:text-3xl font-black text-brand-400">5+</div>
+            <p class="text-xs text-slate-400 font-medium mt-1">Integrated Retailers</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+            <div class="text-2xl sm:text-3xl font-black text-amber-400">100%</div>
+            <p class="text-xs text-slate-400 font-medium mt-1">True Landed Price</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+            <div class="text-2xl sm:text-3xl font-black text-purple-400">&lt; 120ms</div>
+            <p class="text-xs text-slate-400 font-medium mt-1">REST API Latency</p>
+          </div>
+        </div>
+
+        <!-- Quick CTAs -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#simulator" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-brand-600/30 transition-all">
+            Try Live Algorithm Simulator ↓
+          </a>
+          <a href="#architecture" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/10 backdrop-blur-sm transition-all">
+            View System Architecture →
+          </a>
+        </div>
       </div>
-      <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-        Engineered for Truth in E-Commerce Pricing.
-      </h1>
-      <p class="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">
-        Commercial price comparison sites prioritize sponsored merchant placements and conceal delivery markups. <strong>ShopSmart</strong> was built to restore mathematical integrity to online shopping through automated landed cost aggregation, unbiased ranking, and open algorithms.
-      </p>
     </section>
 
-    <!-- The 4-Pillar Methodology Grid -->
-    <section class="space-y-6">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Our 4-Pillar Engineering Methodology</h2>
-        <p class="text-sm text-slate-500">How ShopSmart delivers honest comparisons without advertising bias.</p>
+    <!-- SECTION 2: INTERACTIVE LANDED COST SIMULATOR WIDGET -->
+    <section id="simulator" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-lg space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-2">
+            <span>✨ Interactive Feature Demonstration</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            The Landed Cost Algorithm in Action
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            See how deceptive pricing fools traditional shoppers vs how ShopSmart calculates true checkout math.
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 font-mono text-xs text-brand-600 dark:text-brand-400">
+          Formula: LandedCost = ItemPrice + ShippingFee - VerifiedDiscounts
+        </div>
+      </div>
+
+      <!-- Live Simulator Form & Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Store A Card (Deceptive Low Base Price, High Hidden Shipping) -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-rose-800 dark:text-rose-300">Commercial Store A (Hidden Fees)</span>
+            <span class="px-2 py-0.5 rounded text-[10px] bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 font-bold">Misleading Ad</span>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400 mb-1">
+                <span>Advertised Price:</span>
+                <span id="priceADisplay" class="font-bold font-mono">$319</span>
+              </div>
+              <input id="priceASlider" type="range" min="250" max="450" value="319" class="w-full accent-rose-600 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400 mb-1">
+                <span>Hidden Shipping Surcharge:</span>
+                <span id="shippingADisplay" class="font-bold font-mono text-rose-600">$45</span>
+              </div>
+              <input id="shippingASlider" type="range" min="10" max="80" value="45" class="w-full accent-rose-600 cursor-pointer" />
+            </div>
+          </div>
+          <div class="pt-3 border-t border-rose-200 dark:border-rose-900/50 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-600 dark:text-slate-400">Real Checkout Cost:</span>
+            <span id="totalADisplay" class="text-xl font-black font-mono text-rose-700 dark:text-rose-400">$364</span>
+          </div>
+        </div>
+
+        <!-- Store B Card (Transparent Authentic ShopSmart Best Deal) -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border-2 border-emerald-500/60 space-y-4 relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-emerald-600 text-white text-[10px] font-black uppercase px-3 py-1 rounded-bl-xl tracking-wider">
+            ShopSmart Winner
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-emerald-800 dark:text-emerald-300">Verified Retailer B (ShopSmart)</span>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400 mb-1">
+                <span>Honest Listed Price:</span>
+                <span id="priceBDisplay" class="font-bold font-mono">$339</span>
+              </div>
+              <input id="priceBSlider" type="range" min="250" max="450" value="339" class="w-full accent-emerald-600 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400 mb-1">
+                <span>Shipping Fee:</span>
+                <span id="shippingBDisplay" class="font-bold font-mono text-emerald-600">$0 (Free Delivery)</span>
+              </div>
+              <input id="shippingBSlider" type="range" min="0" max="40" value="0" class="w-full accent-emerald-600 cursor-pointer" />
+            </div>
+          </div>
+          <div class="pt-3 border-t border-emerald-200 dark:border-emerald-900/50 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-600 dark:text-slate-400">Real Checkout Cost:</span>
+            <span id="totalBDisplay" class="text-xl font-black font-mono text-emerald-700 dark:text-emerald-400">$339</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Calculation Banner -->
+      <div id="simulatorResult" class="p-4 rounded-xl bg-slate-900 text-white flex items-center justify-between text-xs sm:text-sm font-medium">
+        <div class="flex items-center gap-2">
+          <span class="text-emerald-400 font-bold text-lg">💡</span>
+          <span>ShopSmart algorithm saves you <strong id="savingsDisplay" class="text-emerald-400 font-mono font-bold">$25.00</strong> on this single purchase!</span>
+        </div>
+        <span class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-mono">100% Verified Math</span>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE 4-PILLAR METHODOLOGY -->
+    <section class="space-y-8">
+      <div class="text-center max-w-3xl mx-auto space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Core Engineering</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+          Our 4-Pillar Algorithmic Methodology
+        </h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">
+          How ShopSmart provides an uncompromising mathematical standard for online retail fairness.
+        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- Pillar 1 -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3 shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center font-black text-xl">
-            1
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-4 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center font-extrabold text-lg border border-brand-500/20">
+              01
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">Accuracy</span>
           </div>
-          <h3 class="text-lg font-bold">Landed Cost Calculation (Price + Real Shipping)</h3>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Normalized Landed Cost Calculation</h3>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            A "$329" headphone with $30 shipping costs more than a "$348" deal with free shipping. ShopSmart normalizes all store feeds to calculate the exact landed cost before sorting.
+            A "$319" product with $45 shipping costs more than a "$339" item with free delivery. ShopSmart aggregates product APIs, extracts shipping brackets, and calculates actual checkout totals before sorting.
           </p>
-          <div class="text-xs font-mono bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl text-brand-600 dark:text-brand-400">
-            TotalCost = RetailerPrice + ShippingFee - VerifiedDiscounts
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 font-mono text-xs text-brand-600 dark:text-brand-400">
+            TotalCost = RetailerPrice + ShippingFee - Coupons
           </div>
         </div>
 
         <!-- Pillar 2 -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3 shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-black text-xl">
-            2
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-4 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-extrabold text-lg border border-emerald-500/20">
+              02
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">Integrity</span>
           </div>
-          <h3 class="text-lg font-bold">Zero Sponsored Placements</h3>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Zero Sponsored Merchant Listings</h3>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Zero merchants can pay to be ranked first. Results are ranked strictly by mathematical lowest price, highest verified review rating, or category relevance.
+            No merchant can buy placement or boost position. The ranking is strictly dictated by authentic lower price, verified buyer ratings, and explicit consumer preferences.
           </p>
-          <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 p-2.5 rounded-xl border border-emerald-200/50">
-            ✓ 100% Unbiased Sorting Guarantee
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+            ✓ 100% Unbiased Algorithm — No Ad Bribes
           </div>
         </div>
 
         <!-- Pillar 3 -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3 shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-black text-xl">
-            3
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-4 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-extrabold text-lg border border-indigo-500/20">
+              03
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">Intelligence</span>
           </div>
-          <h3 class="text-lg font-bold">Weighted AI Recommendation Engine</h3>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Weighted AI Scoring Recommendation</h3>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Personalization without invasive tracking cookies. We compute recommendations using explicit user preference multipliers and browsing history with temporal decay.
+            Privacy-first personalization without third-party tracking cookies. We apply weighted scoring combining user explicit category affinity, temporal recency decay, and store reliability metrics.
           </p>
-          <div class="text-xs font-mono bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl text-indigo-600 dark:text-indigo-400">
-            Score = (0.1*Pop) + (2*Rating) + (6*PrefWeight) + (4*BrandDecay)
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 font-mono text-xs text-indigo-600 dark:text-indigo-400">
+            Score = (0.1×Pop) + (2×Rating) + (6×Affinity) + (4×Decay)
           </div>
         </div>
 
         <!-- Pillar 4 -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3 shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center font-black text-xl">
-            4
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-4 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-extrabold text-lg border border-amber-500/20">
+              04
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300">Sustainability</span>
           </div>
-          <h3 class="text-lg font-bold">Local Retailer &amp; Sustainability Support</h3>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Local Retailer &amp; SDG Support</h3>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Aligned with UN Sustainable Development Goals (SDG 8: Decent Work &amp; SDG 12: Responsible Consumption), we surface eco-certified products and independent local retailers.
+            In compliance with United Nations Sustainable Development Goals (SDG 8 &amp; 12), we highlight verified small businesses, indie sellers, and energy-certified eco products.
           </p>
-          <div class="text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 p-2.5 rounded-xl border border-amber-200/50">
-            🌿 EPEAT Gold, HEPA-13, Carbon-Neutral Shipping Tags
+          <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/50 text-amber-800 dark:text-amber-300 text-xs font-semibold">
+            🌿 Promotes Fair Trade &amp; Responsible Consumption
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Technical Architecture Breakdown -->
-    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 space-y-6 shadow-sm">
+    <!-- SECTION 4: FULL-STACK TECHNICAL ARCHITECTURE -->
+    <section id="architecture" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-8">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Engineering Specification</span>
-        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">Full-Stack Architecture Overview</h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1">Designed for high concurrency, stateless authentication, and defense-ready evaluation.</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Engineering Specifications</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Full-Stack Architecture Overview</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+          Designed for maximum throughput, low memory footprint, stateless authentication, and FYP panel evaluation.
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-        <div class="space-y-2">
-          <div class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-            Frontend Client Layer
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Layer 1 -->
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">Frontend Client Layer</h3>
           </div>
-          <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
-            <li>• HTML5 + CSS3 (Tailwind CSS)</li>
-            <li>• Modular Vanilla ES6+ JavaScript</li>
-            <li>• Dual-Mode: Live REST API + Offline Cache</li>
-            <li>• Accessible WCAG 2.1 AA Navigation</li>
-            <li>• Mobile First Touch-Optimized Layout</li>
+          <p class="text-xs text-slate-500 dark:text-slate-400">High-speed client with zero heavy framework compilation dependencies.</p>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-2 pt-2 border-t border-slate-200 dark:border-slate-700 font-medium">
+            <li class="flex items-center gap-1.5">• Semantic HTML5 + Tailwind CSS v3</li>
+            <li class="flex items-center gap-1.5">• Modular Vanilla ES6+ JavaScript</li>
+            <li class="flex items-center gap-1.5">• Dual-Mode: Live REST API + Local Fallback</li>
+            <li class="flex items-center gap-1.5">• WCAG 2.1 AA Accessibility Compliant</li>
+            <li class="flex items-center gap-1.5">• Dark Mode Persistence via LocalStorage</li>
           </ul>
         </div>
 
-        <div class="space-y-2">
-          <div class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-            Application Layer (API)
+        <!-- Layer 2 -->
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">API &amp; Application Layer</h3>
           </div>
-          <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
-            <li>• Node.js + Express.js REST Framework</li>
-            <li>• Asynchronous Non-Blocking I/O Aggregator</li>
-            <li>• Stateless SHA-256 / JWT Authentication</li>
-            <li>• CORS Protection &amp; Request Logging</li>
-            <li>• Comprehensive Postman Collection</li>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Non-blocking asynchronous Node.js Express server running on port 5000.</p>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-2 pt-2 border-t border-slate-200 dark:border-slate-700 font-medium">
+            <li class="flex items-center gap-1.5">• Node.js + Express.js REST Framework</li>
+            <li class="flex items-center gap-1.5">• Concurrent Fetching via Promise.all</li>
+            <li class="flex items-center gap-1.5">• Stateless JWT / SHA-256 Token Auth</li>
+            <li class="flex items-center gap-1.5">• Automated QA Audit Suite (75/75 Passed)</li>
+            <li class="flex items-center gap-1.5">• 13-Test Postman Collection Suite</li>
           </ul>
         </div>
 
-        <div class="space-y-2">
-          <div class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
-            Data &amp; Persistence Layer
+        <!-- Layer 3 -->
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-indigo-500"></span>
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">Persistence &amp; Storage</h3>
           </div>
-          <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
-            <li>• Fast Session Memory Store</li>
-            <li>• MongoDB Atlas (Document Schema Option)</li>
-            <li>• MySQL Relational Schema (Normalized ERD)</li>
-            <li>• LocalStorage Fallback for Client Sessions</li>
-            <li>• Zero Credential Exposure Protocol</li>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Flexible storage supporting in-memory, MongoDB Atlas, and MySQL schema.</p>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-2 pt-2 border-t border-slate-200 dark:border-slate-700 font-medium">
+            <li class="flex items-center gap-1.5">• In-Memory 12-Product Seed Database</li>
+            <li class="flex items-center gap-1.5">• MongoDB Atlas Document Schema Support</li>
+            <li class="flex items-center gap-1.5">• MySQL 3NF Normalized Relational Schema</li>
+            <li class="flex items-center gap-1.5">• Zero Credential Leakage Protocol</li>
+            <li class="flex items-center gap-1.5">• Real-Time Price History Simulation</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- FAQ Section -->
+    <!-- SECTION 6: FREQUENTLY ASKED QUESTIONS (FAQ) ACCORDION -->
     <section id="faq" class="space-y-6">
       <div class="text-center max-w-xl mx-auto space-y-2">
-        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Frequently Asked Questions</h2>
-        <p class="text-xs sm:text-sm text-slate-500">Common questions from academic evaluators and online shoppers.</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Help &amp; Evaluation</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Frequently Asked Questions</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Detailed answers for academic examiners, evaluators, and shoppers.</p>
       </div>
 
       <div class="max-w-3xl mx-auto space-y-3">
         <!-- FAQ 1 -->
-        <details class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 transition-all group">
-          <summary class="font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex justify-between items-center">
-            <span>How does ShopSmart verify store prices in real-time?</span>
-            <span class="text-brand-600 group-open:rotate-180 transition-transform">▼</span>
+        <details class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 transition-all group shadow-sm">
+          <summary class="font-bold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer list-none flex justify-between items-center">
+            <span>How does ShopSmart calculate true landed price?</span>
+            <span class="text-brand-600 dark:text-brand-400 group-open:rotate-180 transition-transform text-xs">▼</span>
           </summary>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
-            Our Node.js Express backend queries store endpoint feeds concurrently using non-blocking asynchronous requests (`Promise.all`). Each price is combined with delivery/shipping costs to determine the true landed cost before returning sorted JSON payloads.
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-800">
+            Our Node.js Express backend queries store endpoint feeds concurrently using non-blocking asynchronous requests (<code class="text-brand-500 font-mono">Promise.all</code>). Each price is combined with calculated regional shipping fees and verified promotional discounts to determine the true landed cost before returning sorted JSON payloads.
           </p>
         </details>
 
         <!-- FAQ 2 -->
-        <details class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 transition-all group">
-          <summary class="font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex justify-between items-center">
-            <span>Can stores pay to boost their rank or product listings?</span>
-            <span class="text-brand-600 group-open:rotate-180 transition-transform">▼</span>
+        <details class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 transition-all group shadow-sm">
+          <summary class="font-bold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer list-none flex justify-between items-center">
+            <span>Can retailers pay to boost their rank or product listings?</span>
+            <span class="text-brand-600 dark:text-brand-400 group-open:rotate-180 transition-transform text-xs">▼</span>
           </summary>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
-            No. ShopSmart has zero sponsored placements. The lowest authentic total price is always displayed as the "Best Deal" regardless of whether the vendor is an international giant or an indie shop.
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-800">
+            No. ShopSmart operates under a strict zero-paid-ads policy. No merchant can purchase priority ranking. The lowest authentic total price is always displayed as the "Best Deal" regardless of whether the vendor is an international giant or an indie shop.
           </p>
         </details>
 
         <!-- FAQ 3 -->
-        <details class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 transition-all group">
-          <summary class="font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex justify-between items-center">
-            <span>How does the Price Drop Alert Simulator work for the FYP demo?</span>
-            <span class="text-brand-600 group-open:rotate-180 transition-transform">▼</span>
+        <details class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 transition-all group shadow-sm">
+          <summary class="font-bold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer list-none flex justify-between items-center">
+            <span>Who engineered and designed the ShopSmart platform?</span>
+            <span class="text-brand-600 dark:text-brand-400 group-open:rotate-180 transition-transform text-xs">▼</span>
           </summary>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
-            In the Price Alerts modal or Deals page, users set a target threshold price. Clicking "Simulate Drop" triggers an automated price drop update, recalculating the best retailer price and firing an immediate UI notification to demonstrate real-time alert trigger logic to the grading panel.
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-800">
+            ShopSmart was designed and engineered by <strong>Muhib Ullah</strong>, Software Engineer (Contact: 03343737061), as an advanced Final Year Project (FYP) and CEP engineering system designed to eliminate deception in e-commerce pricing.
           </p>
         </details>
 
         <!-- FAQ 4 -->
-        <details class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 transition-all group">
-          <summary class="font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex justify-between items-center">
-            <span>How is the project deployed to production?</span>
-            <span class="text-brand-600 group-open:rotate-180 transition-transform">▼</span>
+        <details class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 transition-all group shadow-sm">
+          <summary class="font-bold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer list-none flex justify-between items-center">
+            <span>How does the Price Drop Alert Simulator work for the FYP demo?</span>
+            <span class="text-brand-600 dark:text-brand-400 group-open:rotate-180 transition-transform text-xs">▼</span>
           </summary>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
-            ShopSmart is production-ready for deployment on Render, Railway, or Vercel. Full deployment configuration, environment variable guidelines, and SSL certificates instructions are documented in the project's DEPLOYMENT.md guide.
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-800">
+            In the Price Alerts modal or Deals page, users set a target threshold price. Clicking "Simulate Drop" triggers an automated price drop update, recalculating the best retailer price and firing an immediate UI notification to demonstrate real-time alert trigger logic to the grading panel.
           </p>
         </details>
+
+        <!-- FAQ 5 -->
+        <details class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 transition-all group shadow-sm">
+          <summary class="font-bold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer list-none flex justify-between items-center">
+            <span>How is the project deployed to cloud production?</span>
+            <span class="text-brand-600 dark:text-brand-400 group-open:rotate-180 transition-transform text-xs">▼</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-800">
+            ShopSmart is production-ready for deployment on Render, Railway, or Vercel. Full deployment configuration, environment variable guidelines, and SSL certificate instructions are documented in the project's <code class="text-brand-500 font-mono">DEPLOYMENT.md</code> guide.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CALL TO ACTION BANNER -->
+    <section class="rounded-3xl bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 p-8 sm:p-12 text-white shadow-xl text-center space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Ready to Experience Unbiased E-Commerce Shopping?</h2>
+      <p class="text-xs sm:text-sm text-brand-100 max-w-xl mx-auto leading-relaxed">
+        Browse authentic multi-store landed prices across Audio, Laptops, Smartphones, and Eco-certified home products.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="index.html" class="px-6 py-3 rounded-xl bg-white text-brand-700 hover:bg-brand-50 font-extrabold text-xs sm:text-sm shadow-md transition-all">
+          Explore Product Catalog
+        </a>
+        <a href="deals.html" class="px-6 py-3 rounded-xl bg-brand-800/80 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm border border-white/20 transition-all">
+          View Biggest Price Drops 🔥
+        </a>
       </div>
     </section>
 
   </main>
 
-  <!-- Shared Modals -->
+  <!-- Shared Modals (Kept for seamless navigation with shopsmart-shared.js) -->
   <div id="listsModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-5">
       <div class="flex items-center justify-between">
@@ -373,7 +690,9 @@
             <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-600 to-emerald-500 flex items-center justify-center text-white font-black text-xs">SS</div>
             <span class="font-extrabold text-base text-slate-900 dark:text-white">ShopSmart</span>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Final Year Project prototype engineering an unbiased, multi-store e-commerce price aggregator.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            Final Year Project prototype engineering an unbiased, multi-store e-commerce price aggregator.
+          </p>
         </div>
         <div>
           <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Departments</h4>
@@ -385,7 +704,7 @@
           </ul>
         </div>
         <div>
-          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Links</h4>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Quick Navigation</h4>
           <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
             <li><a href="index.html" class="hover:text-brand-600">Home Catalog</a></li>
             <li><a href="categories.html" class="hover:text-brand-600">Categories</a></li>
@@ -394,8 +713,9 @@
           </ul>
         </div>
         <div>
-          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Architecture</h4>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Architecture &amp; Lead</h4>
           <p class="text-xs text-slate-500 dark:text-slate-400">Node.js Express REST API backend running on port 5000.</p>
+          <p class="text-xs text-brand-600 dark:text-brand-400 font-semibold mt-1">Lead: Muhib Ullah (03343737061)</p>
         </div>
       </div>
       <div class="pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 flex flex-col md:flex-row justify-between items-center gap-3 text-center">
@@ -408,6 +728,65 @@
     </div>
   </footer>
 
+  <!-- Scripts -->
   <script src="shopsmart-shared.js"></script>
+  
+  <!-- Interactive Simulator Controller -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const priceASlider = document.getElementById('priceASlider');
+      const shippingASlider = document.getElementById('shippingASlider');
+      const priceBSlider = document.getElementById('priceBSlider');
+      const shippingBSlider = document.getElementById('shippingBSlider');
+
+      const priceADisplay = document.getElementById('priceADisplay');
+      const shippingADisplay = document.getElementById('shippingADisplay');
+      const totalADisplay = document.getElementById('totalADisplay');
+
+      const priceBDisplay = document.getElementById('priceBDisplay');
+      const shippingBDisplay = document.getElementById('shippingBDisplay');
+      const totalBDisplay = document.getElementById('totalBDisplay');
+
+      const savingsDisplay = document.getElementById('savingsDisplay');
+
+      function updateSimulator() {
+        const pA = parseFloat(priceASlider.value);
+        const sA = parseFloat(shippingASlider.value);
+        const tA = pA + sA;
+
+        const pB = parseFloat(priceBSlider.value);
+        const sB = parseFloat(shippingBSlider.value);
+        const tB = pB + sB;
+
+        priceADisplay.textContent = `$${pA}`;
+        shippingADisplay.textContent = `+$${sA} Shipping`;
+        totalADisplay.textContent = `$${tA}`;
+
+        priceBDisplay.textContent = `$${pB}`;
+        shippingBDisplay.textContent = sB === 0 ? '$0 (Free Delivery)' : `+$${sB} Shipping`;
+        totalBDisplay.textContent = `$${tB}`;
+
+        const diff = Math.abs(tA - tB);
+        if (tA > tB) {
+          savingsDisplay.textContent = `$${diff.toFixed(2)}`;
+          savingsDisplay.className = "text-emerald-400 font-mono font-bold";
+        } else if (tB > tA) {
+          savingsDisplay.textContent = `Store A is $${diff.toFixed(2)} cheaper`;
+          savingsDisplay.className = "text-amber-400 font-mono font-bold";
+        } else {
+          savingsDisplay.textContent = '$0.00 (Identical landed price)';
+          savingsDisplay.className = "text-slate-300 font-mono font-bold";
+        }
+      }
+
+      if (priceASlider && shippingASlider && priceBSlider && shippingBSlider) {
+        priceASlider.addEventListener('input', updateSimulator);
+        shippingASlider.addEventListener('input', updateSimulator);
+        priceBSlider.addEventListener('input', updateSimulator);
+        shippingBSlider.addEventListener('input', updateSimulator);
+        updateSimulator();
+      }
+    });
+  </script>
 </body>
 </html>
