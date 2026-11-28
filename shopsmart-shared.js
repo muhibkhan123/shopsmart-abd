@@ -380,6 +380,50 @@ function formatCurrency(num) {
   return '$' + Number(num).toLocaleString('en-US', { maximumFractionDigits: 0 });
 }
 
+// Auto Store Search URL Generator for Real-World Retailers
+function buildStoreSearchUrl(storeName, productName, rawUrl) {
+  const store = (storeName || '').trim().toLowerCase();
+  const q = encodeURIComponent((productName || '').trim());
+
+  if (store.includes('amazon')) {
+    return `https://www.amazon.com/s?k=${q}`;
+  }
+  if (store.includes('bestbuy') || store.includes('best buy')) {
+    return `https://www.bestbuy.com/site/searchpage.jsp?st=${q}`;
+  }
+  if (store.includes('walmart')) {
+    return `https://www.walmart.com/search?q=${q}`;
+  }
+  if (store.includes('target')) {
+    return `https://www.target.com/s?searchTerm=${q}`;
+  }
+  if (store.includes('apple')) {
+    return `https://www.apple.com/us/search/${q}?src=globalnav`;
+  }
+  if (store.includes('samsung')) {
+    return `https://www.samsung.com/us/search/searchresult/?searchvalue=${q}`;
+  }
+  if (store.includes('dell')) {
+    return `https://www.dell.com/en-us/search/${q}`;
+  }
+  if (store.includes('google')) {
+    return `https://store.google.com/search?q=${q}`;
+  }
+  if (store.includes('daraz')) {
+    return `https://www.daraz.pk/catalog/?q=${q}`;
+  }
+  if (store.includes('newegg')) {
+    return `https://www.newegg.com/p/pl?d=${q}`;
+  }
+  if (store.includes('ebay')) {
+    return `https://www.ebay.com/sch/i.html?_nkw=${q}`;
+  }
+  if (rawUrl && !rawUrl.includes('example.com') && rawUrl.startsWith('http')) {
+    return rawUrl;
+  }
+  return `https://www.google.com/search?q=${encodeURIComponent((storeName ? storeName + ' ' : '') + productName)}`;
+}
+
 function renderStars(rating) {
   const full = Math.floor(rating);
   const half = rating - full >= 0.4 ? 1 : 0;
@@ -692,7 +736,24 @@ function renderSharedAccountModal() {
 
   if (!sharedState.user) {
     title.textContent = 'Sign In / Create Account';
+    const pendingRaw = sessionStorage.getItem('shopsmart_pending_redirect');
+    let redirectNoticeHtml = '';
+    if (pendingRaw) {
+      try {
+        const pending = JSON.parse(pendingRaw);
+        redirectNoticeHtml = `
+          <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/60 text-amber-800 dark:text-amber-200 text-xs flex items-start gap-2.5 mb-3">
+            <span class="text-base shrink-0">🔐</span>
+            <div>
+              <p class="font-bold">Sign In Required to Continue to Store</p>
+              <p class="mt-0.5">You will be automatically redirected directly to <strong>${pending.store}</strong> with <strong>"${pending.product}"</strong> pre-searched right after you sign in!</p>
+            </div>
+          </div>
+        `;
+      } catch (e) {}
+    }
     body.innerHTML = `
+      ${redirectNoticeHtml}
       <p class="text-xs text-slate-500 dark:text-slate-400">Save your shopping lists, price alerts, and personalized recommendations across sessions.</p>
       <form id="sharedAuthForm" class="space-y-3">
         <div>
@@ -874,7 +935,26 @@ function attachSharedEvents() {
       saveSharedState();
       updateSharedHeaderBadges();
       renderSharedAccountModal();
-      showToast(`Welcome back, ${name}!`, 'success');
+
+      // Check for pending store checkout redirect saved before login
+      const pendingRaw = sessionStorage.getItem('shopsmart_pending_redirect');
+      if (pendingRaw) {
+        try {
+          const pending = JSON.parse(pendingRaw);
+          sessionStorage.removeItem('shopsmart_pending_redirect');
+          const accountModal = document.getElementById('accountModal');
+          if (accountModal) accountModal.classList.add('hidden');
+          showToast(`Welcome back, ${name}! Auto-redirecting to ${pending.store} search for "${pending.product}"...`, 'success');
+          setTimeout(() => {
+            window.open(pending.searchUrl, '_blank', 'noopener,noreferrer');
+          }, 800);
+        } catch (err) {
+          console.warn('Pending redirect error:', err);
+          showToast(`Welcome back, ${name}!`, 'success');
+        }
+      } else {
+        showToast(`Welcome back, ${name}!`, 'success');
+      }
 
       if (isBackendOnline) {
         fetch(`${API_BASE}/auth/register`, {

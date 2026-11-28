@@ -507,14 +507,36 @@
         // External Checkout Trigger
         const checkoutTrigger = e.target.closest('[data-checkout-store]');
         if (checkoutTrigger) {
+          const store = checkoutTrigger.dataset.checkoutStore;
+          const product = checkoutTrigger.dataset.checkoutProduct;
+          const price = Number(checkoutTrigger.dataset.checkoutPrice);
+          const rawUrl = checkoutTrigger.dataset.checkoutUrl;
+          const searchUrl = typeof buildStoreSearchUrl === 'function' ? buildStoreSearchUrl(store, product, rawUrl) : rawUrl;
+
+          // 1. Check if user is logged in
+          if (!sharedState.user || !sharedState.user.name) {
+            sessionStorage.setItem('shopsmart_pending_redirect', JSON.stringify({
+              store,
+              product,
+              price,
+              searchUrl
+            }));
+            showToast(`Please sign in first to access ${store} partner deals. We'll automatically open ${store} search for "${product}" right after sign in!`, 'info');
+            renderSharedAccountModal();
+            const accountModal = document.getElementById('accountModal');
+            if (accountModal) accountModal.classList.remove('hidden');
+            return;
+          }
+
+          // 2. User is logged in -> Open checkout confirmation modal with live store search
           pendingCheckout = {
-            store: checkoutTrigger.dataset.checkoutStore,
-            product: checkoutTrigger.dataset.checkoutProduct,
-            price: Number(checkoutTrigger.dataset.checkoutPrice),
-            url: checkoutTrigger.dataset.checkoutUrl
+            store,
+            product,
+            price,
+            url: searchUrl
           };
           document.getElementById('checkoutModalDesc').innerHTML =
-            `You are proceeding to <strong>${pendingCheckout.store}</strong> to purchase <strong>${pendingCheckout.product}</strong> for <strong>${formatCurrency(pendingCheckout.price)}</strong>.`;
+            `You are proceeding to <strong>${pendingCheckout.store}</strong> to purchase <strong>${pendingCheckout.product}</strong> for <strong>${formatCurrency(pendingCheckout.price)}</strong>.<br><div class="mt-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 p-2.5 rounded-xl border border-emerald-200 dark:border-emerald-800/60">🔍 <strong>Auto-Search Redirect:</strong> You will be taken directly to ${pendingCheckout.store}'s search results for "<strong>${pendingCheckout.product}</strong>".</div>`;
           document.getElementById('checkoutModal').classList.remove('hidden');
         }
       });
@@ -524,7 +546,7 @@
       if (confirmBtn) {
         confirmBtn.addEventListener('click', () => {
           if (pendingCheckout) {
-            showToast(`Redirecting to ${pendingCheckout.store}...`, 'success');
+            showToast(`Opening ${pendingCheckout.store} search for "${pendingCheckout.product}"...`, 'success');
             window.open(pendingCheckout.url, '_blank', 'noopener,noreferrer');
           }
           document.getElementById('checkoutModal').classList.add('hidden');

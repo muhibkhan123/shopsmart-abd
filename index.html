@@ -990,6 +990,50 @@
       return '$' + Number(num).toLocaleString('en-US', { maximumFractionDigits: 0 });
     }
 
+    // Auto Store Search URL Generator for Real-World Retailers
+    function buildStoreSearchUrl(storeName, productName, rawUrl) {
+      const store = (storeName || '').trim().toLowerCase();
+      const q = encodeURIComponent((productName || '').trim());
+
+      if (store.includes('amazon')) {
+        return `https://www.amazon.com/s?k=${q}`;
+      }
+      if (store.includes('bestbuy') || store.includes('best buy')) {
+        return `https://www.bestbuy.com/site/searchpage.jsp?st=${q}`;
+      }
+      if (store.includes('walmart')) {
+        return `https://www.walmart.com/search?q=${q}`;
+      }
+      if (store.includes('target')) {
+        return `https://www.target.com/s?searchTerm=${q}`;
+      }
+      if (store.includes('apple')) {
+        return `https://www.apple.com/us/search/${q}?src=globalnav`;
+      }
+      if (store.includes('samsung')) {
+        return `https://www.samsung.com/us/search/searchresult/?searchvalue=${q}`;
+      }
+      if (store.includes('dell')) {
+        return `https://www.dell.com/en-us/search/${q}`;
+      }
+      if (store.includes('google')) {
+        return `https://store.google.com/search?q=${q}`;
+      }
+      if (store.includes('daraz')) {
+        return `https://www.daraz.pk/catalog/?q=${q}`;
+      }
+      if (store.includes('newegg')) {
+        return `https://www.newegg.com/p/pl?d=${q}`;
+      }
+      if (store.includes('ebay')) {
+        return `https://www.ebay.com/sch/i.html?_nkw=${q}`;
+      }
+      if (rawUrl && !rawUrl.includes('example.com') && rawUrl.startsWith('http')) {
+        return rawUrl;
+      }
+      return `https://www.google.com/search?q=${encodeURIComponent((storeName ? storeName + ' ' : '') + productName)}`;
+    }
+
     function renderStars(rating) {
       const full = Math.floor(rating);
       const half = rating - full >= 0.4 ? 1 : 0;
@@ -1737,7 +1781,24 @@
 
       if (!state.user) {
         title.textContent = 'Sign In / Create Account';
+        const pendingRaw = sessionStorage.getItem('shopsmart_pending_redirect');
+        let redirectNoticeHtml = '';
+        if (pendingRaw) {
+          try {
+            const pending = JSON.parse(pendingRaw);
+            redirectNoticeHtml = `
+              <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/60 text-amber-800 dark:text-amber-200 text-xs flex items-start gap-2.5 mb-3">
+                <span class="text-base shrink-0">🔐</span>
+                <div>
+                  <p class="font-bold">Sign In Required to Continue to Store</p>
+                  <p class="mt-0.5">You will be automatically redirected directly to <strong>${pending.store}</strong> with <strong>"${pending.product}"</strong> pre-searched right after you sign in!</p>
+                </div>
+              </div>
+            `;
+          } catch (e) {}
+        }
         body.innerHTML = `
+          ${redirectNoticeHtml}
           <p class="text-xs text-slate-500 dark:text-slate-400">Save your shopping lists, price alerts, and personalized recommendations across sessions.</p>
           <form id="authForm" class="space-y-3">
             <div>
@@ -1907,7 +1968,7 @@
       // External Checkout Confirm
       document.getElementById('confirmExternalCheckoutBtn').addEventListener('click', () => {
         if (state.pendingCheckout) {
-          showToast(`Redirecting to ${state.pendingCheckout.store} (${formatCurrency(state.pendingCheckout.price)})...`, 'success');
+          showToast(`Opening ${state.pendingCheckout.store} search for "${state.pendingCheckout.product}"...`, 'success');
           window.open(state.pendingCheckout.url, '_blank', 'noopener,noreferrer');
         }
         document.getElementById('checkoutModal').classList.add('hidden');
@@ -1973,14 +2034,36 @@
         // External Vendor Checkout Trigger
         const checkoutTrigger = e.target.closest('[data-checkout-store]');
         if (checkoutTrigger && !checkoutTrigger.disabled) {
+          const store = checkoutTrigger.dataset.checkoutStore;
+          const product = checkoutTrigger.dataset.checkoutProduct;
+          const price = Number(checkoutTrigger.dataset.checkoutPrice);
+          const rawUrl = checkoutTrigger.dataset.checkoutUrl;
+          const searchUrl = buildStoreSearchUrl(store, product, rawUrl);
+
+          // 1. Check if user is logged in
+          if (!state.user || !state.user.name) {
+            sessionStorage.setItem('shopsmart_pending_redirect', JSON.stringify({
+              store,
+              product,
+              price,
+              searchUrl
+            }));
+            showToast(`Please sign in first to access ${store} partner deals. We'll automatically open ${store} search for "${product}" right after sign in!`, 'info');
+            renderAccountModal();
+            const accountModal = document.getElementById('accountModal');
+            if (accountModal) accountModal.classList.remove('hidden');
+            return;
+          }
+
+          // 2. User is logged in -> Open checkout confirmation modal with live store search
           state.pendingCheckout = {
-            store: checkoutTrigger.dataset.checkoutStore,
-            product: checkoutTrigger.dataset.checkoutProduct,
-            price: Number(checkoutTrigger.dataset.checkoutPrice),
-            url: checkoutTrigger.dataset.checkoutUrl
+            store,
+            product,
+            price,
+            url: searchUrl
           };
           document.getElementById('checkoutModalDesc').innerHTML =
-            `You are about to visit <strong>${state.pendingCheckout.store}</strong> to purchase <strong>${state.pendingCheckout.product}</strong> for <strong>${formatCurrency(state.pendingCheckout.price)}</strong>.`;
+            `You are proceeding to <strong>${state.pendingCheckout.store}</strong> to purchase <strong>${state.pendingCheckout.product}</strong> for <strong>${formatCurrency(state.pendingCheckout.price)}</strong>.<br><div class="mt-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 p-2.5 rounded-xl border border-emerald-200 dark:border-emerald-800/60">🔍 <strong>Auto-Search Redirect:</strong> You will be taken directly to ${state.pendingCheckout.store}'s search results for "<strong>${state.pendingCheckout.product}</strong>".</div>`;
           document.getElementById('checkoutModal').classList.remove('hidden');
           return;
         }
@@ -2095,7 +2178,26 @@
           updateHeaderBadges();
           renderAccountModal();
           renderRecommendations();
-          showToast(`Welcome to ShopSmart, ${name}!`, 'success');
+
+          // Check if user was waiting for an external store checkout redirect!
+          const pendingRaw = sessionStorage.getItem('shopsmart_pending_redirect');
+          if (pendingRaw) {
+            try {
+              const pending = JSON.parse(pendingRaw);
+              sessionStorage.removeItem('shopsmart_pending_redirect');
+              const accountModal = document.getElementById('accountModal');
+              if (accountModal) accountModal.classList.add('hidden');
+              showToast(`Welcome back, ${name}! Auto-redirecting to ${pending.store} search for "${pending.product}"...`, 'success');
+              setTimeout(() => {
+                window.open(pending.searchUrl, '_blank', 'noopener,noreferrer');
+              }, 800);
+            } catch (err) {
+              console.warn('Pending redirect error:', err);
+              showToast(`Welcome to ShopSmart, ${name}!`, 'success');
+            }
+          } else {
+            showToast(`Welcome to ShopSmart, ${name}!`, 'success');
+          }
 
           // Async sync with Node.js backend if online
           if (isBackendOnline) {
