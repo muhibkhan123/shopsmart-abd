@@ -51,6 +51,17 @@ ShopSmart-FYP/
 
 ## 🚀 4. Quick Start Guide
 
+### ⚡ 1-Click Launch (Recommended for Windows)
+Simply **double-click** [`start.bat`](file:///C:/xampp/htdocs/shopsmart-abd/start.bat) in the project root. It will:
+1. Verify Node.js installation.
+2. Auto-install dependencies if missing.
+3. Automatically launch your default browser to `http://localhost:5000`.
+4. Start the Express REST API backend server.
+
+---
+
+### Manual Launch (Command Line)
+
 ### Step 1: Install Dependencies
 Open your terminal / command prompt in this folder:
 ```bash
