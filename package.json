@@ -1,0 +1,26 @@
+{
+  "name": "shopsmart-backend",
+  "version": "1.0.0",
+  "description": "ShopSmart Intelligent Price Comparison & Smart Shopping REST API Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test-website-qa.js"
+  },
+  "keywords": [
+    "shopsmart",
+    "ecommerce",
+    "price-comparison",
+    "rest-api",
+    "express",
+    "fyp"
+  ],
+  "author": "ShopSmart FYP Team",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  }
+}

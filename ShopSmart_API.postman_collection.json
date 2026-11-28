@@ -1,0 +1,306 @@
+{
+  "info": {
+    "_postman_id": "e4f8b92d-7c22-4981-9b1b-871d37e40e21",
+    "name": "ShopSmart REST API (FYP Complete Collection)",
+    "description": "Comprehensive Postman test collection for ShopSmart Intelligent Price Comparison FYP, covering Health, Multi-Store Comparison, Unbiased Search & Filtering, Verified Reviews, AI Personalized Recommendations, Authentication, Shopping Lists, and Price Drop Alerts.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. System & Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Verify API service status, uptime, catalog count, and server timestamp."
+          }
+        },
+        {
+          "name": "Get Categories List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories"]
+            }
+          }
+        },
+        {
+          "name": "Get Brands List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/brands",
+              "host": ["{{baseUrl}}"],
+              "path": ["brands"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Products & Multi-Store Comparison",
+      "item": [
+        {
+          "name": "Get All Products (Unbiased Catalog)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"]
+            }
+          }
+        },
+        {
+          "name": "Search & Filter (Sony Audio, Max $400, Eco)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?q=sony&category=Audio&maxPrice=400&eco=true&sort=price-asc",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [
+                { "key": "q", "value": "sony" },
+                { "key": "category", "value": "Audio" },
+                { "key": "maxPrice", "value": "400" },
+                { "key": "eco", "value": "true" },
+                { "key": "sort", "value": "price-asc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter by Local / Small Niche Stores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?niche=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [
+                { "key": "niche", "value": "true" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Single Product Details & Multi-Store Comparison",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/p1",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "p1"]
+            },
+            "description": "Returns Sony Headphones with all 5 competing retailers (Amazon, BestBuy, SoundCraft Local, Walmart, Daraz) sorted by lowest total price."
+          }
+        },
+        {
+          "name": "Submit Verified User Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": \"Ali Hassan\",\n  \"rating\": 5,\n  \"comment\": \"Incredible deal found via ShopSmart! Saved $20 compared to retail stores.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products/p1/reviews",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "p1", "reviews"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Personalized Recommendations Engine",
+      "item": [
+        {
+          "name": "Get AI Recommended Products",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preferredCategories\": [\"Laptops\", \"Home & Eco\"],\n  \"browsingHistory\": [\"p2\", \"p6\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/recommendations",
+              "host": ["{{baseUrl}}"],
+              "path": ["recommendations"]
+            },
+            "description": "Calculates weighted relevance scores based on user category preferences and recency-decay browsing history."
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. User Authentication",
+      "item": [
+        {
+          "name": "User Registration",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ali Hassan\",\n  \"email\": \"ali.hassan@university.edu.pk\",\n  \"password\": \"ShopSmart#2026\",\n  \"preferredCategories\": [\"Laptops\", \"Audio\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "User Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ali.hassan@university.edu.pk\",\n  \"password\": \"ShopSmart#2026\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Shopping Lists Organizer",
+      "item": [
+        {
+          "name": "Get All Shopping Lists",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lists",
+              "host": ["{{baseUrl}}"],
+              "path": ["lists"]
+            }
+          }
+        },
+        {
+          "name": "Create New Shopping List",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Final Year Project Gear\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/lists",
+              "host": ["{{baseUrl}}"],
+              "path": ["lists"]
+            }
+          }
+        },
+        {
+          "name": "Add Product to Shopping List",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"p2\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/lists/list-default/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["lists", "list-default", "items"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Price Drop Alerts",
+      "item": [
+        {
+          "name": "Get Active Price Alerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alerts",
+              "host": ["{{baseUrl}}"],
+              "path": ["alerts"]
+            }
+          }
+        },
+        {
+          "name": "Create Price Drop Alert",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"p3\",\n  \"targetPrice\": 750\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/alerts",
+              "host": ["{{baseUrl}}"],
+              "path": ["alerts"]
+            }
+          }
+        },
+        {
+          "name": "Simulate Price Drop (FYP Demo)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alerts/alert-1/simulate",
+              "host": ["{{baseUrl}}"],
+              "path": ["alerts", "alert-1", "simulate"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

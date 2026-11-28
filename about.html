@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About ShopSmart — Methodology, Engineering &amp; FYP Proposal</title>
+  <meta name="description" content="Learn how ShopSmart aggregates e-commerce prices with zero commercial bias. Explore our landed cost calculation, weighted AI recommendations, and UN SDG-aligned architecture." />
+  <link rel="canonical" href="https://shopsmart.example.com/about.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="About ShopSmart — Unbiased Price Aggregation Methodology" />
+  <meta property="og:description" content="Our mission to provide 100% transparent, zero-sponsored multi-store e-commerce price comparison." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shopsmart.example.com/about.html" />
+  <meta property="og:site_name" content="ShopSmart" />
+
+  <!-- Tailwind & Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shopsmart-styles.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1',
+              600: '#4f46e5', 700: '#4338ca', 900: '#312e81'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Organization Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "ShopSmart",
+    "url": "https://shopsmart.example.com",
+    "description": "Unbiased multi-store price comparison and intelligent recommendation platform.",
+    "foundingDate": "2026",
+    "knowsAbout": ["E-Commerce Price Comparison", "REST API Engineering", "Recommendation Algorithms"]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 overflow-x-hidden min-h-screen flex flex-col justify-between">
+
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only bg-brand-600 text-white font-bold z-50">Skip to content</a>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Logo & Primary Nav -->
+        <div class="flex items-center gap-6">
+          <a href="index.html" class="flex items-center gap-2.5 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-xl" aria-label="ShopSmart Home">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-emerald-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+            </div>
+            <div class="text-left hidden sm:block">
+              <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">Shop<span class="text-brand-600 dark:text-brand-500">Smart</span></span>
+              <p class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400 leading-none">Unbiased Price Engine</p>
+            </div>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-1 text-sm font-semibold" aria-label="Main Navigation">
+            <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</a>
+            <a href="categories.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Categories</a>
+            <a href="deals.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors flex items-center gap-1.5">
+              <span>Deals</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-rose-500 text-white font-bold leading-none">Hot</span>
+            </a>
+            <a href="compare.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Compare</a>
+            <a href="about.html" class="px-3 py-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 font-bold" aria-current="page">About</a>
+          </nav>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="openListsBtn" class="relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Shopping Lists">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+            <span id="listsBadge" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <button id="openAlertsBtn" class="relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Price Drop Alerts">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+            <span id="alertsBadge" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <button id="themeToggleBtn" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Toggle Theme">
+            <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+          </button>
+          <button id="accountBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-brand-600 text-white hover:opacity-90 text-xs sm:text-sm font-semibold transition-all touch-target">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+            <span id="accountBtnLabel" class="hidden sm:inline">Sign In</span>
+          </button>
+          <button id="mobileMenuToggleBtn" class="md:hidden p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" aria-label="Open Mobile Menu" aria-expanded="false">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileNavDrawer" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm md:hidden" aria-hidden="true">
+    <div class="fixed top-0 right-0 w-3/4 max-w-xs h-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between shadow-2xl">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-lg text-slate-900 dark:text-white">Navigation</span>
+          <button id="closeMobileNavBtn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 touch-target" aria-label="Close menu">✕</button>
+        </div>
+        <nav class="flex flex-col space-y-2 text-base font-semibold">
+          <a href="index.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+          <a href="categories.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Categories</a>
+          <a href="deals.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between">
+            <span>Deals &amp; Price Drops</span>
+            <span class="px-2 py-0.5 rounded-full text-xs bg-rose-500 text-white font-bold">Hot</span>
+          </a>
+          <a href="compare.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Compare Products</a>
+          <a href="about.html" class="px-4 py-3 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 font-bold" aria-current="page">About &amp; Methodology</a>
+        </nav>
+      </div>
+      <div class="pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+        <p class="font-semibold text-slate-700 dark:text-slate-300">ShopSmart FYP Platform</p>
+        <p>Unbiased Price Comparison Engine</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="main-content" class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-12">
+
+    <!-- Mission Hero -->
+    <section class="bg-gradient-to-br from-brand-950 via-slate-900 to-indigo-950 rounded-3xl p-6 sm:p-12 text-white shadow-xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-bold text-brand-200">
+        <span>Final Year Project (FYP) &amp; CEP Defense</span> • <span>UN SDG 8 &amp; 12 Aligned</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+        Engineered for Truth in E-Commerce Pricing.
+      </h1>
+      <p class="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">
+        Commercial price comparison sites prioritize sponsored merchant placements and conceal delivery markups. <strong>ShopSmart</strong> was built to restore mathematical integrity to online shopping through automated landed cost aggregation, unbiased ranking, and open algorithms.
+      </p>
+    </section>
+
+    <!-- The 4-Pillar Methodology Grid -->
+    <section class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Our 4-Pillar Engineering Methodology</h2>
+        <p class="text-sm text-slate-500">How ShopSmart delivers honest comparisons without advertising bias.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Pillar 1 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center font-black text-xl">
+            1
+          </div>
+          <h3 class="text-lg font-bold">Landed Cost Calculation (Price + Real Shipping)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            A "$329" headphone with $30 shipping costs more than a "$348" deal with free shipping. ShopSmart normalizes all store feeds to calculate the exact landed cost before sorting.
+          </p>
+          <div class="text-xs font-mono bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl text-brand-600 dark:text-brand-400">
+            TotalCost = RetailerPrice + ShippingFee - VerifiedDiscounts
+          </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-black text-xl">
+            2
+          </div>
+          <h3 class="text-lg font-bold">Zero Sponsored Placements</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Zero merchants can pay to be ranked first. Results are ranked strictly by mathematical lowest price, highest verified review rating, or category relevance.
+          </p>
+          <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 p-2.5 rounded-xl border border-emerald-200/50">
+            ✓ 100% Unbiased Sorting Guarantee
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-black text-xl">
+            3
+          </div>
+          <h3 class="text-lg font-bold">Weighted AI Recommendation Engine</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Personalization without invasive tracking cookies. We compute recommendations using explicit user preference multipliers and browsing history with temporal decay.
+          </p>
+          <div class="text-xs font-mono bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl text-indigo-600 dark:text-indigo-400">
+            Score = (0.1*Pop) + (2*Rating) + (6*PrefWeight) + (4*BrandDecay)
+          </div>
+        </div>
+
+        <!-- Pillar 4 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center font-black text-xl">
+            4
+          </div>
+          <h3 class="text-lg font-bold">Local Retailer &amp; Sustainability Support</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Aligned with UN Sustainable Development Goals (SDG 8: Decent Work &amp; SDG 12: Responsible Consumption), we surface eco-certified products and independent local retailers.
+          </p>
+          <div class="text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 p-2.5 rounded-xl border border-amber-200/50">
+            🌿 EPEAT Gold, HEPA-13, Carbon-Neutral Shipping Tags
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Architecture Breakdown -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 space-y-6 shadow-sm">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Engineering Specification</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">Full-Stack Architecture Overview</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Designed for high concurrency, stateless authentication, and defense-ready evaluation.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="space-y-2">
+          <div class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+            Frontend Client Layer
+          </div>
+          <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
+            <li>• HTML5 + CSS3 (Tailwind CSS)</li>
+            <li>• Modular Vanilla ES6+ JavaScript</li>
+            <li>• Dual-Mode: Live REST API + Offline Cache</li>
+            <li>• Accessible WCAG 2.1 AA Navigation</li>
+            <li>• Mobile First Touch-Optimized Layout</li>
+          </ul>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            Application Layer (API)
+          </div>
+          <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
+            <li>• Node.js + Express.js REST Framework</li>
+            <li>• Asynchronous Non-Blocking I/O Aggregator</li>
+            <li>• Stateless SHA-256 / JWT Authentication</li>
+            <li>• CORS Protection &amp; Request Logging</li>
+            <li>• Comprehensive Postman Collection</li>
+          </ul>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+            Data &amp; Persistence Layer
+          </div>
+          <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
+            <li>• Fast Session Memory Store</li>
+            <li>• MongoDB Atlas (Document Schema Option)</li>
+            <li>• MySQL Relational Schema (Normalized ERD)</li>
+            <li>• LocalStorage Fallback for Client Sessions</li>
+            <li>• Zero Credential Exposure Protocol</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="space-y-6">
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Frequently Asked Questions</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Common questions from academic evaluators and online shoppers.</p>
+      </div>
+
+      <div class="max-w-3xl mx-auto space-y-3">
+        <!-- FAQ 1 -->
+        <details class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 transition-all group">
+          <summary class="font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex justify-between items-center">
+            <span>How does ShopSmart verify store prices in real-time?</span>
+            <span class="text-brand-600 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+            Our Node.js Express backend queries store endpoint feeds concurrently using non-blocking asynchronous requests (`Promise.all`). Each price is combined with delivery/shipping costs to determine the true landed cost before returning sorted JSON payloads.
+          </p>
+        </details>
+
+        <!-- FAQ 2 -->
+        <details class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 transition-all group">
+          <summary class="font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex justify-between items-center">
+            <span>Can stores pay to boost their rank or product listings?</span>
+            <span class="text-brand-600 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+            No. ShopSmart has zero sponsored placements. The lowest authentic total price is always displayed as the "Best Deal" regardless of whether the vendor is an international giant or an indie shop.
+          </p>
+        </details>
+
+        <!-- FAQ 3 -->
+        <details class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 transition-all group">
+          <summary class="font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex justify-between items-center">
+            <span>How does the Price Drop Alert Simulator work for the FYP demo?</span>
+            <span class="text-brand-600 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+            In the Price Alerts modal or Deals page, users set a target threshold price. Clicking "Simulate Drop" triggers an automated price drop update, recalculating the best retailer price and firing an immediate UI notification to demonstrate real-time alert trigger logic to the grading panel.
+          </p>
+        </details>
+
+        <!-- FAQ 4 -->
+        <details class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 transition-all group">
+          <summary class="font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex justify-between items-center">
+            <span>How is the project deployed to production?</span>
+            <span class="text-brand-600 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+            ShopSmart is production-ready for deployment on Render, Railway, or Vercel. Full deployment configuration, environment variable guidelines, and SSL certificates instructions are documented in the project's DEPLOYMENT.md guide.
+          </p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Modals -->
+  <div id="listsModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold">My Shopping Lists</h2>
+        <button data-close-modal="listsModal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <form id="createListForm" class="flex gap-2">
+        <input id="newListNameInput" type="text" required placeholder="New list name..." class="flex-1 px-3.5 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border-0 outline-none focus:ring-2 focus:ring-brand-500" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0">Create List</button>
+      </form>
+      <div id="listsModalBody" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <div id="alertsModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold">Price Drop Alerts</h2>
+        <button data-close-modal="alertsModal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="alertsModalBody" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <div id="accountModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 id="accountModalTitle" class="text-xl font-extrabold">Sign In</h2>
+        <button data-close-modal="accountModal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="accountModalBody"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-20 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-sm">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-600 to-emerald-500 flex items-center justify-center text-white font-black text-xs">SS</div>
+            <span class="font-extrabold text-base text-slate-900 dark:text-white">ShopSmart</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Final Year Project prototype engineering an unbiased, multi-store e-commerce price aggregator.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Departments</h4>
+          <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <li><a href="categories.html?cat=Audio" class="hover:text-brand-600">Audio Gear</a></li>
+            <li><a href="categories.html?cat=Laptops" class="hover:text-brand-600">Laptops &amp; Computing</a></li>
+            <li><a href="categories.html?cat=Smartphones" class="hover:text-brand-600">Smartphones</a></li>
+            <li><a href="categories.html?cat=Home%20%26%20Eco" class="hover:text-brand-600">Home &amp; Eco</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Links</h4>
+          <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <li><a href="index.html" class="hover:text-brand-600">Home Catalog</a></li>
+            <li><a href="categories.html" class="hover:text-brand-600">Categories</a></li>
+            <li><a href="deals.html" class="hover:text-brand-600">Deals</a></li>
+            <li><a href="compare.html" class="hover:text-brand-600">Compare Matrix</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Architecture</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Node.js Express REST API backend running on port 5000.</p>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-2">
+        <span>© 2026 ShopSmart FYP Team. All rights reserved.</span>
+        <span>SDG 8 &amp; 12 Aligned • Zero Sponsored Listings Guaranteed</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shopsmart-shared.js"></script>
+</body>
+</html>

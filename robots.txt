@@ -1,0 +1,7 @@
+# ShopSmart Robots Configuration
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Production Sitemap
+Sitemap: https://shopsmart.example.com/sitemap.xml

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Side-by-Side Comparison Matrix — ShopSmart Unbiased Analysis</title>
+  <meta name="description" content="Compare electronics, laptops, smartphones, and audio gear side by side. Inspect technical specifications, verified ratings, and landed pricing across 6+ competing stores." />
+  <link rel="canonical" href="https://shopsmart.example.com/compare.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Side-by-Side Comparison Matrix — ShopSmart" />
+  <meta property="og:description" content="Detailed multi-store technical and pricing comparison with zero commercial bias." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shopsmart.example.com/compare.html" />
+  <meta property="og:site_name" content="ShopSmart" />
+
+  <!-- Tailwind & Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shopsmart-styles.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1',
+              600: '#4f46e5', 700: '#4338ca', 900: '#312e81'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Breadcrumbs JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://shopsmart.example.com/index.html" },
+      { "@type": "ListItem", "position": 2, "name": "Compare", "item": "https://shopsmart.example.com/compare.html" }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 overflow-x-hidden min-h-screen flex flex-col justify-between">
+
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only bg-brand-600 text-white font-bold z-50">Skip to content</a>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Logo & Primary Nav -->
+        <div class="flex items-center gap-6">
+          <a href="index.html" class="flex items-center gap-2.5 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-xl" aria-label="ShopSmart Home">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-emerald-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+            </div>
+            <div class="text-left hidden sm:block">
+              <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">Shop<span class="text-brand-600 dark:text-brand-500">Smart</span></span>
+              <p class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400 leading-none">Unbiased Price Engine</p>
+            </div>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-1 text-sm font-semibold" aria-label="Main Navigation">
+            <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</a>
+            <a href="categories.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Categories</a>
+            <a href="deals.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors flex items-center gap-1.5">
+              <span>Deals</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-rose-500 text-white font-bold leading-none">Hot</span>
+            </a>
+            <a href="compare.html" class="px-3 py-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 font-bold" aria-current="page">Compare</a>
+            <a href="about.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
+          </nav>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="openListsBtn" class="relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Shopping Lists">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+            <span id="listsBadge" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <button id="openAlertsBtn" class="relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Price Drop Alerts">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+            <span id="alertsBadge" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <button id="themeToggleBtn" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Toggle Theme">
+            <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+          </button>
+          <button id="accountBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-brand-600 text-white hover:opacity-90 text-xs sm:text-sm font-semibold transition-all touch-target">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+            <span id="accountBtnLabel" class="hidden sm:inline">Sign In</span>
+          </button>
+          <button id="mobileMenuToggleBtn" class="md:hidden p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" aria-label="Open Mobile Menu" aria-expanded="false">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileNavDrawer" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm md:hidden" aria-hidden="true">
+    <div class="fixed top-0 right-0 w-3/4 max-w-xs h-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between shadow-2xl">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-lg text-slate-900 dark:text-white">Navigation</span>
+          <button id="closeMobileNavBtn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 touch-target" aria-label="Close menu">✕</button>
+        </div>
+        <nav class="flex flex-col space-y-2 text-base font-semibold">
+          <a href="index.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+          <a href="categories.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Categories</a>
+          <a href="deals.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between">
+            <span>Deals &amp; Price Drops</span>
+            <span class="px-2 py-0.5 rounded-full text-xs bg-rose-500 text-white font-bold">Hot</span>
+          </a>
+          <a href="compare.html" class="px-4 py-3 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 font-bold" aria-current="page">Compare Products</a>
+          <a href="about.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About &amp; Methodology</a>
+        </nav>
+      </div>
+      <div class="pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+        <p class="font-semibold text-slate-700 dark:text-slate-300">ShopSmart FYP Platform</p>
+        <p>Unbiased Price Comparison Engine</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="main-content" class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+
+    <!-- Header Section -->
+    <section class="space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 text-xs font-bold">
+        <span>Head-to-Head Spec &amp; Price Breakdown</span> • <span>Up to 3 Products</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Side-by-Side Product Comparison</h1>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl">
+        Select products below to compare technical specifications, real-time store pricing (including shipping fees), sustainability credentials, and verified buyer reviews.
+      </p>
+    </section>
+
+    <!-- Preset Matchup Pills -->
+    <section class="space-y-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Popular Head-to-Head Comparisons:</span>
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 text-xs">
+        <button data-load-preset="p2,p5" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-950 font-semibold transition-colors shrink-0">
+          MacBook Air M3 vs Dell XPS 14 OLED
+        </button>
+        <button data-load-preset="p3,p11" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-950 font-semibold transition-colors shrink-0">
+          Galaxy S25 vs Pixel 9 Pro
+        </button>
+        <button data-load-preset="p4,p8" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-950 font-semibold transition-colors shrink-0">
+          Garmin 265 vs Apple Watch Series 10
+        </button>
+        <button data-load-preset="p1,p9" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-950 font-semibold transition-colors shrink-0">
+          Sony WH-1000XM5 vs Sonos Era 100
+        </button>
+      </div>
+    </section>
+
+    <!-- Selector Bar -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Slot 1 -->
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Product 1</label>
+          <select id="slot1Select" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border-0 outline-none focus:ring-2 focus:ring-brand-500 font-semibold"></select>
+        </div>
+        <!-- Slot 2 -->
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Product 2</label>
+          <select id="slot2Select" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border-0 outline-none focus:ring-2 focus:ring-brand-500 font-semibold"></select>
+        </div>
+        <!-- Slot 3 (Optional) -->
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Product 3 (Optional)</label>
+          <select id="slot3Select" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border-0 outline-none focus:ring-2 focus:ring-brand-500 font-semibold">
+            <option value="">None (Compare 2)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Matrix Table -->
+    <section id="matrixContainer" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <!-- Generated dynamically -->
+    </section>
+
+  </main>
+
+  <!-- Checkout Handoff Modal -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-md shadow-2xl p-6 space-y-4 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </div>
+      <h3 class="text-lg font-extrabold">External Retailer Checkout</h3>
+      <p id="checkoutModalDesc" class="text-sm text-slate-600 dark:text-slate-300"></p>
+      <div class="flex gap-2.5 pt-2">
+        <button data-close-modal="checkoutModal" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-semibold text-sm">Cancel</button>
+        <button id="confirmExternalCheckoutBtn" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Proceed to Store</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Modals -->
+  <div id="listsModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold">My Shopping Lists</h2>
+        <button data-close-modal="listsModal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <form id="createListForm" class="flex gap-2">
+        <input id="newListNameInput" type="text" required placeholder="New list name..." class="flex-1 px-3.5 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border-0 outline-none focus:ring-2 focus:ring-brand-500" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0">Create List</button>
+      </form>
+      <div id="listsModalBody" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <div id="alertsModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold">Price Drop Alerts</h2>
+        <button data-close-modal="alertsModal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="alertsModalBody" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <div id="accountModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 id="accountModalTitle" class="text-xl font-extrabold">Sign In</h2>
+        <button data-close-modal="accountModal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="accountModalBody"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-20 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-sm">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-600 to-emerald-500 flex items-center justify-center text-white font-black text-xs">SS</div>
+            <span class="font-extrabold text-base text-slate-900 dark:text-white">ShopSmart</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Head-to-head multi-store price and spec comparison tool.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Departments</h4>
+          <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <li><a href="categories.html?cat=Audio" class="hover:text-brand-600">Audio Gear</a></li>
+            <li><a href="categories.html?cat=Laptops" class="hover:text-brand-600">Laptops &amp; Computing</a></li>
+            <li><a href="categories.html?cat=Smartphones" class="hover:text-brand-600">Smartphones</a></li>
+            <li><a href="categories.html?cat=Home%20%26%20Eco" class="hover:text-brand-600">Home &amp; Eco</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Links</h4>
+          <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <li><a href="index.html" class="hover:text-brand-600">Home Catalog</a></li>
+            <li><a href="categories.html" class="hover:text-brand-600">Categories</a></li>
+            <li><a href="deals.html" class="hover:text-brand-600">Deals</a></li>
+            <li><a href="about.html" class="hover:text-brand-600">About &amp; Methodology</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Verification</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">All prices include base item cost plus calculated shipping fees.</p>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-2">
+        <span>© 2026 ShopSmart FYP Prototype. All rights reserved.</span>
+        <span>Unbiased • Head-to-Head Multi-Store Analysis</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shopsmart-shared.js"></script>
+  <script>
+    let selectedIds = ['p2', 'p5'];
+    let pendingCheckout = null;
+
+    function populateSelectors() {
+      const s1 = document.getElementById('slot1Select');
+      const s2 = document.getElementById('slot2Select');
+      const s3 = document.getElementById('slot3Select');
+
+      const options = SHOP_PRODUCTS.map(p => `<option value="${p.id}">${p.brand} — ${p.name}</option>`).join('');
+      s1.innerHTML = options;
+      s2.innerHTML = options;
+      s3.innerHTML = `<option value="">None (Compare 2)</option>` + options;
+
+      s1.value = selectedIds[0] || 'p2';
+      s2.value = selectedIds[1] || 'p5';
+      s3.value = selectedIds[2] || '';
+    }
+
+    function renderMatrix() {
+      const activeProds = selectedIds.map(id => SHOP_PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      const container = document.getElementById('matrixContainer');
+
+      if (activeProds.length < 2) {
+        container.innerHTML = `<div class="p-8 text-center text-slate-500">Please select at least 2 products above to compare.</div>`;
+        return;
+      }
+
+      // Collect all unique specs across selected items
+      const allSpecKeys = [...new Set(activeProds.flatMap(p => Object.keys(p.specs || {})))];
+
+      container.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800">
+                <th class="p-4 w-44 font-bold text-xs uppercase tracking-wider text-slate-500">Attribute</th>
+                ${activeProds.map(p => `
+                  <th class="p-4 font-extrabold text-base align-top min-w-[240px]">
+                    <div class="space-y-2">
+                      ${getProductArtwork(p.artwork, p.color)}
+                      <div>
+                        <span class="text-xs text-brand-600 font-semibold">${p.brand}</span>
+                        <div class="text-slate-900 dark:text-white line-clamp-2">${p.name}</div>
+                      </div>
+                    </div>
+                  </th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+
+              <!-- Best Price Row -->
+              <tr class="bg-emerald-50/40 dark:bg-emerald-950/20">
+                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Smart Best Price</td>
+                ${activeProds.map(p => {
+                  const b = getBestStore(p);
+                  return `
+                    <td class="p-4">
+                      <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400">${formatCurrency(b.price + b.shipping)}</div>
+                      <div class="text-xs text-slate-500">at <strong>${b.name}</strong> ${b.shipping === 0 ? '(Free Shipping)' : `(+${formatCurrency(b.shipping)} ship)`}</div>
+                    </td>
+                  `;
+                }).join('')}
+              </tr>
+
+              <!-- Savings Row -->
+              <tr>
+                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Maximum Savings</td>
+                ${activeProds.map(p => {
+                  const s = getSavings(p);
+                  return `
+                    <td class="p-4 font-bold text-brand-600 dark:text-brand-400">
+                      ${s > 0 ? `Save ${formatCurrency(s)} vs. peak retailer` : 'Standard Pricing'}
+                    </td>
+                  `;
+                }).join('')}
+              </tr>
+
+              <!-- Verified Rating -->
+              <tr>
+                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Verified Rating</td>
+                ${activeProds.map(p => {
+                  const r = getAverageRating(p);
+                  return `
+                    <td class="p-4">
+                      <div class="flex items-center gap-1.5">
+                        ${renderStars(r)}
+                        <span class="font-bold">${r}</span>
+                        <span class="text-xs text-slate-400">(${p.reviews.length} reviews)</span>
+                      </div>
+                    </td>
+                  `;
+                }).join('')}
+              </tr>
+
+              <!-- Sustainability -->
+              <tr>
+                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Sustainability</td>
+                ${activeProds.map(p => `
+                  <td class="p-4">
+                    ${p.ecoFriendly
+                      ? `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">🌿 ${p.ecoNote}</span>`
+                      : `<span class="text-xs text-slate-400">Standard packaging</span>`
+                    }
+                  </td>
+                `).join('')}
+              </tr>
+
+              <!-- Multi-Store Price Comparison Breakdown -->
+              <tr class="bg-slate-50/50 dark:bg-slate-800/30">
+                <td class="p-4 font-bold text-slate-700 dark:text-slate-300 align-top">Store Breakdown</td>
+                ${activeProds.map(p => `
+                  <td class="p-4 space-y-1.5 align-top">
+                    ${p.stores.map(s => {
+                      const total = s.price + s.shipping;
+                      const isBest = s.name === getBestStore(p).name;
+                      return `
+                        <div class="flex items-center justify-between text-xs p-2 rounded-lg ${isBest ? 'bg-emerald-100/70 dark:bg-emerald-950/60 font-bold text-emerald-900 dark:text-emerald-200 ring-1 ring-emerald-400' : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300'}">
+                          <span>${s.name} ${s.niche ? '🏠' : ''}</span>
+                          <span>${formatCurrency(total)}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </td>
+                `).join('')}
+              </tr>
+
+              <!-- Technical Specifications Rows -->
+              ${allSpecKeys.map(specKey => `
+                <tr>
+                  <td class="p-4 font-semibold text-slate-500 dark:text-slate-400 text-xs">${specKey}</td>
+                  ${activeProds.map(p => `
+                    <td class="p-4 text-xs font-medium text-slate-800 dark:text-slate-200">
+                      ${p.specs?.[specKey] || '<span class="text-slate-400">—</span>'}
+                    </td>
+                  `).join('')}
+                </tr>
+              `).join('')}
+
+              <!-- Action Row -->
+              <tr class="bg-slate-50 dark:bg-slate-800/50">
+                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Checkout Handoff</td>
+                ${activeProds.map(p => {
+                  const b = getBestStore(p);
+                  const total = b.price + b.shipping;
+                  return `
+                    <td class="p-4">
+                      <button data-checkout-store="${b.name}" data-checkout-product="${p.name}" data-checkout-price="${total}" data-checkout-url="${b.url}" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-sm transition-colors">
+                        Go to ${b.name} (${formatCurrency(total)}) ↗
+                      </button>
+                    </td>
+                  `;
+                }).join('')}
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Read URL Query params (e.g. ?id=p1 or ?vs=p2,p5)
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const vs = params.get('vs');
+
+      if (id && SHOP_PRODUCTS.some(p => p.id === id)) {
+        selectedIds[0] = id;
+        if (id === 'p5') selectedIds[1] = 'p2';
+      }
+      if (vs) {
+        const split = vs.split(',').filter(x => SHOP_PRODUCTS.some(p => p.id === x));
+        if (split.length >= 2) selectedIds = split.slice(0, 3);
+      }
+
+      populateSelectors();
+      renderMatrix();
+
+      // Selector change handlers
+      const s1 = document.getElementById('slot1Select');
+      const s2 = document.getElementById('slot2Select');
+      const s3 = document.getElementById('slot3Select');
+
+      function onSelectChange() {
+        selectedIds = [s1.value, s2.value, s3.value].filter(Boolean);
+        // Avoid duplicate in first 2
+        if (selectedIds[0] === selectedIds[1]) {
+          selectedIds[1] = SHOP_PRODUCTS.find(p => p.id !== selectedIds[0])?.id || 'p5';
+          s2.value = selectedIds[1];
+        }
+        renderMatrix();
+      }
+
+      s1.addEventListener('change', onSelectChange);
+      s2.addEventListener('change', onSelectChange);
+      s3.addEventListener('change', onSelectChange);
+
+      // Preset pills
+      document.addEventListener('click', (e) => {
+        const presetBtn = e.target.closest('[data-load-preset]');
+        if (presetBtn) {
+          selectedIds = presetBtn.dataset.loadPreset.split(',');
+          s1.value = selectedIds[0] || 'p2';
+          s2.value = selectedIds[1] || 'p5';
+          s3.value = selectedIds[2] || '';
+          renderMatrix();
+        }
+
+        // External Checkout Trigger
+        const checkoutTrigger = e.target.closest('[data-checkout-store]');
+        if (checkoutTrigger) {
+          pendingCheckout = {
+            store: checkoutTrigger.dataset.checkoutStore,
+            product: checkoutTrigger.dataset.checkoutProduct,
+            price: Number(checkoutTrigger.dataset.checkoutPrice),
+            url: checkoutTrigger.dataset.checkoutUrl
+          };
+          document.getElementById('checkoutModalDesc').innerHTML =
+            `You are proceeding to <strong>${pendingCheckout.store}</strong> to purchase <strong>${pendingCheckout.product}</strong> for <strong>${formatCurrency(pendingCheckout.price)}</strong>.`;
+          document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+      });
+
+      // Confirm External Checkout
+      const confirmBtn = document.getElementById('confirmExternalCheckoutBtn');
+      if (confirmBtn) {
+        confirmBtn.addEventListener('click', () => {
+          if (pendingCheckout) {
+            showToast(`Redirecting to ${pendingCheckout.store}...`, 'success');
+            window.open(pendingCheckout.url, '_blank', 'noopener,noreferrer');
+          }
+          document.getElementById('checkoutModal').classList.add('hidden');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

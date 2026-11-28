@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSmart — Intelligent Price Comparison & Smart Shopping</title>
+  <meta name="description" content="ShopSmart is an unbiased multi-store e-commerce price comparison aggregator and intelligent recommendation engine. Compare true landed prices across Amazon, BestBuy, Walmart, Daraz, and local niche stores." />
+  <link rel="canonical" href="https://shopsmart.example.com/index.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="ShopSmart — Unbiased Price Engine" />
+  <meta property="og:description" content="Compare true landed prices across major and independent retailers with zero commercial bias." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shopsmart.example.com/index.html" />
+  <meta property="og:site_name" content="ShopSmart" />
+
+  <!-- Schema.org WebSite Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "ShopSmart",
+    "url": "https://shopsmart.example.com",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://shopsmart.example.com/index.html?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shopsmart-styles.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 overflow-x-hidden">
+
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only bg-brand-600 text-white font-bold z-50">Skip to content</a>
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand Logo & Desktop Nav -->
+        <div class="flex items-center gap-4">
+          <button id="logoBtn" class="flex items-center gap-2.5 shrink-0 focus:outline-none group focus-visible:ring-2 focus-visible:ring-brand-500 rounded-xl" aria-label="ShopSmart Home">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-emerald-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <div class="text-left hidden sm:block">
+              <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">Shop<span class="text-brand-600 dark:text-brand-500">Smart</span></span>
+              <p class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400 leading-none">Unbiased Price Engine</p>
+            </div>
+          </button>
+
+          <!-- Desktop Navigation Links -->
+          <nav class="hidden xl:flex items-center gap-1 text-sm font-semibold ml-2" aria-label="Main Navigation">
+            <a href="index.html" class="px-3 py-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 font-bold" aria-current="page">Home</a>
+            <a href="categories.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Categories</a>
+            <a href="deals.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors flex items-center gap-1.5">
+              <span>Deals</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-rose-500 text-white font-bold leading-none">Hot</span>
+            </a>
+            <a href="compare.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Compare</a>
+            <a href="about.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
+          </nav>
+        </div>
+
+        <!-- Smart Global Search Bar -->
+        <div class="flex-1 max-w-xl relative">
+          <div class="relative flex items-center">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+            <input
+              id="globalSearchInput"
+              type="text"
+              placeholder="Search products, brands, or categories (e.g., Sony, Laptop, Eco)..."
+              class="w-full pl-10 pr-20 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all"
+            />
+            <button id="clearSearchBtn" class="hidden absolute right-14 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1" title="Clear search">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <button id="searchActionBtn" class="absolute right-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-colors">
+              Search
+            </button>
+          </div>
+        </div>
+
+        <!-- Header Action Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Shopping Lists Button -->
+          <button id="openListsBtn" class="relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Shopping Lists">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+            <span id="listsBadge" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Price Alerts Button -->
+          <button id="openAlertsBtn" class="relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Price Drop Alerts">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span id="alertsBadge" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Dark Mode Toggle -->
+          <button id="themeToggleBtn" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" title="Toggle Theme">
+            <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Account / Sign In Button -->
+          <button id="accountBtn" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 dark:bg-brand-600 text-white hover:opacity-90 text-xs sm:text-sm font-semibold transition-all touch-target">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span id="accountBtnLabel" class="hidden sm:inline">Sign In</span>
+          </button>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button id="mobileMenuToggleBtn" class="xl:hidden p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-target" aria-label="Open Mobile Menu" aria-expanded="false">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Quick-Select Strip & Live API Status -->
+      <div class="flex items-center justify-between gap-4 py-2.5 border-t border-slate-100 dark:border-slate-800/80 overflow-x-auto no-scrollbar">
+        <div id="categoryPills" class="flex items-center gap-2 shrink-0">
+          <!-- Populated dynamically by JS -->
+        </div>
+        <div class="hidden lg:flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 shrink-0">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-medium border border-emerald-200/70 dark:border-emerald-800/60">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Live APIs: 6 Stores Synced • Zero Paid Ads
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobileNavDrawer" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm xl:hidden" aria-hidden="true">
+    <div class="fixed top-0 right-0 w-3/4 max-w-xs h-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between shadow-2xl">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-lg text-slate-900 dark:text-white">Navigation</span>
+          <button id="closeMobileNavBtn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 touch-target" aria-label="Close menu">✕</button>
+        </div>
+        <nav class="flex flex-col space-y-2 text-base font-semibold">
+          <a href="index.html" class="px-4 py-3 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 font-bold" aria-current="page">Home</a>
+          <a href="categories.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Categories</a>
+          <a href="deals.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between">
+            <span>Deals &amp; Price Drops</span>
+            <span class="px-2 py-0.5 rounded-full text-xs bg-rose-500 text-white font-bold">Hot</span>
+          </a>
+          <a href="compare.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Compare Products</a>
+          <a href="about.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About &amp; Methodology</a>
+        </nav>
+      </div>
+      <div class="pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+        <p class="font-semibold text-slate-700 dark:text-slate-300">ShopSmart FYP Platform</p>
+        <p>Unbiased Price Comparison Engine</p>
+      </div>
+    </div>
+  </div>
+
+      <!-- Category Quick-Select Strip & Live API Status -->
+      <div class="flex items-center justify-between gap-4 py-2.5 border-t border-slate-100 dark:border-slate-800/80 overflow-x-auto no-scrollbar">
+        <div id="categoryPills" class="flex items-center gap-2 shrink-0">
+          <!-- Populated dynamically by JS -->
+        </div>
+        <div class="hidden lg:flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 shrink-0">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-medium border border-emerald-200/70 dark:border-emerald-800/60">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Live APIs: 6 Stores Synced • Zero Paid Ads
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER (COMPACT & FUNCTIONAL) ==================== -->
+  <section class="bg-gradient-to-r from-brand-900 via-brand-700 to-indigo-800 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-xs font-medium text-indigo-100 mb-2">
+            <span>SDG 8 & 12 Aligned</span>
+            <span>•</span>
+            <span>Verified Reviews</span>
+            <span>•</span>
+            <span>Major + Local Retailers</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Compare Prices Instantly. Shop Smarter.</h1>
+          <p class="text-sm sm:text-base text-indigo-100 mt-1">
+            Unified search across Amazon, BestBuy, Walmart, Target, Daraz &amp; Independent Eco-Retailers—with zero sponsored bias.
+          </p>
+        </div>
+        <!-- Live Metrics -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 text-center border border-white/10">
+            <div id="statProductsCount" class="text-lg sm:text-xl font-extrabold">12</div>
+            <div class="text-[11px] text-indigo-200">Products</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 text-center border border-white/10">
+            <div class="text-lg sm:text-xl font-extrabold">6</div>
+            <div class="text-[11px] text-indigo-200">Live Stores</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 text-center border border-white/10">
+            <div class="text-lg sm:text-xl font-extrabold text-emerald-300">24%</div>
+            <div class="text-[11px] text-indigo-200">Avg. Savings</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- PERSONALIZED RECOMMENDATIONS SHELF -->
+    <section id="recommendationsSection" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300 text-[11px] font-bold uppercase tracking-wider">AI Personalized</span>
+            <h2 class="text-lg font-bold">Recommended For You</h2>
+          </div>
+          <p id="recommendationReason" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Tailored dynamically from your browsing activity, clicked items, and account preferences.
+          </p>
+        </div>
+        <button id="customizePrefsBtn" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline self-start sm:self-center">
+          Tune Preferences →
+        </button>
+      </div>
+      <div id="recommendationsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- Populated dynamically by Recommendation Engine -->
+      </div>
+    </section>
+
+    <!-- FILTER SIDEBAR + PRODUCT CATALOG GRID -->
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+      <!-- Mobile Filter Toggle Button -->
+      <div class="w-full flex items-center justify-between lg:hidden">
+        <button id="mobileFilterToggle" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold shadow-sm">
+          <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+          </svg>
+          Filters
+        </button>
+        <span id="mobileResultCount" class="text-xs font-medium text-slate-500 dark:text-slate-400"></span>
+      </div>
+
+      <!-- LEFT SIDEBAR: ADVANCED FILTERS -->
+      <aside id="filterSidebar" class="hidden lg:block w-full lg:w-64 shrink-0 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm lg:sticky lg:top-32 space-y-5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-base">Advanced Filters</h3>
+          <button id="resetFiltersBtn" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Reset All</button>
+        </div>
+
+        <!-- Max Price Slider -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span>Max Best Price</span>
+            <span id="priceRangeLabel" class="text-brand-600 dark:text-brand-400">$2,000</span>
+          </div>
+          <input id="maxPriceSlider" type="range" min="50" max="2000" step="25" value="2000" class="w-full accent-brand-600 cursor-pointer" />
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>$50</span>
+            <span>$2,000</span>
+          </div>
+        </div>
+
+        <!-- Brand Checkboxes -->
+        <div class="space-y-2 border-t border-slate-100 dark:border-slate-800 pt-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Brands</h4>
+          <div id="brandFilterList" class="space-y-1.5 max-h-40 overflow-y-auto pr-1 text-sm">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Minimum Verified Rating -->
+        <div class="space-y-2 border-t border-slate-100 dark:border-slate-800 pt-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Min. Verified Rating</h4>
+          <select id="minRatingSelect" class="w-full text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border-0 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="0">Any Rating</option>
+            <option value="4.5">4.5★ &amp; Up</option>
+            <option value="4.0">4.0★ &amp; Up</option>
+            <option value="3.5">3.5★ &amp; Up</option>
+          </select>
+        </div>
+
+        <!-- Toggles: In Stock & Eco-Friendly (SDG 12/13) -->
+        <div class="space-y-3 border-t border-slate-100 dark:border-slate-800 pt-4">
+          <label class="flex items-center justify-between cursor-pointer text-sm">
+            <span class="font-medium">In Stock Only</span>
+            <input id="inStockOnlyToggle" type="checkbox" class="w-4 h-4 accent-brand-600 rounded" />
+          </label>
+          <label class="flex items-center justify-between cursor-pointer text-sm">
+            <span class="font-medium flex items-center gap-1.5">
+              <span class="text-emerald-600">🌿</span> Eco-Friendly
+            </span>
+            <input id="ecoOnlyToggle" type="checkbox" class="w-4 h-4 accent-emerald-600 rounded" />
+          </label>
+          <label class="flex items-center justify-between cursor-pointer text-sm">
+            <span class="font-medium flex items-center gap-1.5">
+              <span class="text-indigo-500">🏪</span> Local / Niche Store
+            </span>
+            <input id="nicheStoreToggle" type="checkbox" class="w-4 h-4 accent-brand-600 rounded" />
+          </label>
+        </div>
+      </aside>
+
+      <!-- RIGHT CONTENT: SORT BAR + PRODUCT CARDS -->
+      <section class="flex-1 w-full space-y-4">
+        <!-- Toolbar: Result Count, API Sync Indicator, Sort Dropdown -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 px-4 py-3 shadow-sm">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span id="resultsCountText" class="text-sm font-semibold">Showing 12 products</span>
+            <span id="backendStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Checking REST API...
+            </span>
+            <span id="apiSyncBadge" class="hidden inline-flex items-center gap-1.5 text-xs text-brand-600 dark:text-brand-400 font-medium">
+              <svg class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+              </svg>
+              Fetching store APIs...
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="sortSelect" class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">Sort by:</label>
+            <select id="sortSelect" class="text-sm font-medium rounded-xl bg-slate-100 dark:bg-slate-800 border-0 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="relevance">Best Match</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Highest Rated</option>
+              <option value="popular-desc">Most Popular</option>
+              <option value="savings-desc">Biggest Savings</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- Dynamically populated product cards -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto text-slate-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
+          </div>
+          <h3 class="font-bold text-base">No matching products found</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">Try adjusting your search keywords, expanding the max price slider, or resetting your active filters.</p>
+          <button id="emptyResetBtn" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Reset All Filters</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== FLOATING SIDE-BY-SIDE COMPARE BAR ==================== -->
+  <div id="compareTray" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92vw] max-w-2xl bg-slate-900 dark:bg-slate-800 text-white rounded-2xl shadow-2xl border border-slate-700 px-4 py-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 overflow-x-auto no-scrollbar">
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-400 shrink-0">Compare (<span id="compareCount">0</span>/3)</span>
+      <div id="compareTrayItems" class="flex items-center gap-2"></div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="clearCompareBtn" class="px-2.5 py-1.5 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-slate-700">Clear</button>
+      <button id="openCompareModalBtn" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-xs font-bold shadow">Compare Now</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 1: PRODUCT DETAIL & MULTI-STORE COMPARISON ==================== -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div id="productModalContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: SIDE-BY-SIDE PRODUCT COMPARISON ==================== -->
+  <div id="compareModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-5xl max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-xl font-extrabold">Side-by-Side Product Comparison</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Compare best prices, specs, ratings, and sustainability side by side.</p>
+        </div>
+        <button data-close-modal="compareModal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="compareModalBody" class="overflow-x-auto"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: SHOPPING LISTS ORGANIZER ==================== -->
+  <div id="listsModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-extrabold">My Shopping Lists</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Organize items and automatically calculate the lowest multi-store total.</p>
+        </div>
+        <button data-close-modal="listsModal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+
+      <!-- Create New List Form -->
+      <form id="createListForm" class="flex gap-2">
+        <input id="newListNameInput" type="text" required placeholder="New list name (e.g., Dorm Setup, Gifts)..." class="flex-1 px-3.5 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border-0 outline-none focus:ring-2 focus:ring-brand-500" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shrink-0">+ Create List</button>
+      </form>
+
+      <div id="listsModalBody" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: PRICE DROP ALERTS ==================== -->
+  <div id="alertsModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-extrabold">Price Drop Alerts</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Track target prices across all 6 stores in real time.</p>
+        </div>
+        <button data-close-modal="alertsModal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="alertsModalBody" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: USER ACCOUNT / AUTH / PREFERENCES ==================== -->
+  <div id="accountModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 id="accountModalTitle" class="text-xl font-extrabold">Sign In to ShopSmart</h2>
+        <button data-close-modal="accountModal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="accountModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: EXTERNAL VENDOR CHECKOUT HANDOFF ==================== -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-md shadow-2xl p-6 space-y-4 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </div>
+      <h3 class="text-lg font-extrabold">External Vendor Checkout</h3>
+      <p id="checkoutModalDesc" class="text-sm text-slate-600 dark:text-slate-300"></p>
+      <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-3 text-xs text-slate-500 dark:text-slate-400">
+        ShopSmart verifies store pricing in real time and hands off securely to the retailer with zero hidden markup.
+      </div>
+      <div class="flex gap-2.5 pt-2">
+        <button data-close-modal="checkoutModal" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-semibold text-sm">Cancel</button>
+        <button id="confirmExternalCheckoutBtn" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Proceed to Store</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-20 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-sm">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-600 to-emerald-500 flex items-center justify-center text-white font-black text-xs">SS</div>
+            <span class="font-extrabold text-base text-slate-900 dark:text-white">ShopSmart</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            FYP prototype engineering an unbiased, multi-store e-commerce price aggregator with real-time landing cost calculations and weighted recommendations.
+          </p>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold border border-emerald-200/60 dark:border-emerald-800/50">
+            🌿 SDG 8 &amp; 12 Aligned
+          </span>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Departments</h4>
+          <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <li><a href="categories.html?cat=Audio" class="hover:text-brand-600">Audio Gear</a></li>
+            <li><a href="categories.html?cat=Laptops" class="hover:text-brand-600">Laptops &amp; Computing</a></li>
+            <li><a href="categories.html?cat=Smartphones" class="hover:text-brand-600">Smartphones</a></li>
+            <li><a href="categories.html?cat=Wearables" class="hover:text-brand-600">Wearables &amp; Watches</a></li>
+            <li><a href="categories.html?cat=Home%20%26%20Eco" class="hover:text-brand-600">Home &amp; Eco</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Quick Navigation</h4>
+          <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <li><a href="index.html" class="hover:text-brand-600">Home Catalog</a></li>
+            <li><a href="categories.html" class="hover:text-brand-600">Categories Hub</a></li>
+            <li><a href="deals.html" class="hover:text-brand-600">Deals &amp; Price Drops</a></li>
+            <li><a href="compare.html" class="hover:text-brand-600">Compare Matrix</a></li>
+            <li><a href="about.html" class="hover:text-brand-600">About &amp; Methodology</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">FYP Defense Info</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-2">
+            Node.js Express REST API backend running on port 5000 with CORS and Postman suite.
+          </p>
+          <div class="text-[11px] text-slate-400">
+            Zero sponsored listings.
+          </div>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-2">
+        <span>© 2026 ShopSmart FYP Prototype. All rights reserved.</span>
+        <span>SDG 8 &amp; 12 Aligned • Zero Paid Ads</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    /**
+     * ShopSmart Core Application
+     * Implements:
+     * 1. Smart Search & Simulated Multi-Store API Fetching
+     * 2. Multi-Store Price Comparison (Major + Niche Retailers)
+     * 3. Advanced Filtering & Unbiased Sorting
+     * 4. Personalized Recommendation Engine (History + Preferences)
+     * 5. Trusted & Verified Reviews System
+     * 6. Shopping Lists Organizer with Multi-Store Savings Calculator
+     * 7. Price Drop Alerts with Live Demo Trigger
+     * 8. Secure Simulated Authentication & Profile Persistence
+     */
+
+    // ==================== 1. SVG PRODUCT ARTWORK GENERATOR ====================
+    // Generates crisp, zero-broken-image vector illustrations for each product
+    function getProductArtwork(type, accentColor) {
+      const icons = {
+        headphones: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 13a8 8 0 0116 0v5a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3M4 13v5a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H4"/>`,
+        laptop: `<rect x="3" y="4" width="18" height="12" rx="2"/><path stroke-linecap="round" d="M2 20h20"/>`,
+        phone: `<rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5" stroke-linecap="round"/>`,
+        watch: `<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3"/>`,
+        camera: `<path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/>`,
+        home: `<path d="M3 10l9-7 9 7v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/>`,
+        eco: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 22c4-4 8-7.5 8-13a8 8 0 10-16 0c0 5.5 4 9 8 13z"/><path stroke-linecap="round" d="M12 22V11"/>`,
+        speaker: `<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="14" r="3.5"/><circle cx="12" cy="7.5" r="1"/>`
+      };
+      return `
+        <div class="w-full h-40 rounded-xl flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, ${accentColor}18 0%, ${accentColor}35 100%);">
+          <svg class="w-16 h-16 transition-transform duration-300 group-hover:scale-110" style="color: ${accentColor};" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            ${icons[type] || icons.home}
+          </svg>
+        </div>
+      `;
+    }
+
+    // ==================== 2. MOCK MULTI-STORE E-COMMERCE DATASET ====================
+    const INITIAL_PRODUCTS = [
+      {
+        id: 'p1',
+        name: 'Sony WH-1000XM5 Wireless ANC Headphones',
+        brand: 'Sony',
+        category: 'Audio',
+        artwork: 'headphones',
+        color: '#4f46e5',
+        popularity: 98,
+        ecoFriendly: true,
+        ecoNote: 'Made with recycled automotive plastics & plastic-free packaging',
+        specs: { Battery: '30 Hours', Connectivity: 'Bluetooth 5.2 / Multipoint', Weight: '250g', Warranty: '1 Year' },
+        priceHistory: [399, 385, 379, 368, 349, 329],
+        stores: [
+          { name: 'Amazon', price: 348, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+          { name: 'BestBuy', price: 349, shipping: 0, inStock: true, niche: false, url: 'https://bestbuy.com' },
+          { name: 'SoundCraft Local', price: 329, shipping: 0, inStock: true, niche: true, url: 'https://soundcraft.example.com' },
+          { name: 'Walmart', price: 359, shipping: 0, inStock: true, niche: false, url: 'https://walmart.com' },
+          { name: 'Daraz Mall', price: 365, shipping: 5, inStock: false, niche: false, url: 'https://daraz.pk' }
+        ],
+        reviews: [
+          { user: 'Ayesha K.', rating: 5, verified: true, date: '2026-11-10', comment: 'Best noise cancellation for studying and flights. Found it $20 cheaper at SoundCraft Local via ShopSmart!' },
+          { user: 'Bilal M.', rating: 4.5, verified: true, date: '2026-11-02', comment: 'Super comfortable for 8-hour coding sessions. Call quality is crystal clear.' }
+        ]
+      },
+      {
+        id: 'p2',
+        name: 'MacBook Air 13" M3 (16GB RAM, 512GB SSD)',
+        brand: 'Apple',
+        category: 'Laptops',
+        artwork: 'laptop',
+        color: '#0f172a',
+        popularity: 99,
+        ecoFriendly: true,
+        ecoNote: '100% recycled aluminum enclosure & carbon-neutral shipping',
+        specs: { Processor: 'Apple M3 8-Core', Memory: '16GB Unified', Storage: '512GB SSD', Battery: '18 Hours' },
+        priceHistory: [1299, 1299, 1249, 1199, 1179, 1149],
+        stores: [
+          { name: 'Apple Store', price: 1299, shipping: 0, inStock: true, niche: false, url: 'https://apple.com' },
+          { name: 'BestBuy', price: 1149, shipping: 0, inStock: true, niche: false, url: 'https://bestbuy.com' },
+          { name: 'Amazon', price: 1169, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+          { name: 'TechBazaar Indie', price: 1185, shipping: 0, inStock: true, niche: true, url: 'https://techbazaar.example.com' }
+        ],
+        reviews: [
+          { user: 'Usman T.', rating: 5, verified: true, date: '2026-11-18', comment: 'Silent, fast, and saved $150 instantly by comparing BestBuy against the official store.' },
+          { user: 'Sara R.', rating: 5, verified: true, date: '2026-10-29', comment: 'Handles full-stack development and Figma smoothly without heating up.' }
+        ]
+      },
+      {
+        id: 'p3',
+        name: 'Samsung Galaxy S25 5G (256GB)',
+        brand: 'Samsung',
+        category: 'Smartphones',
+        artwork: 'phone',
+        color: '#2563eb',
+        popularity: 95,
+        ecoFriendly: true,
+        ecoNote: 'Recycled ocean-bound plastics & 7 years of OS updates',
+        specs: { Display: '6.2" 120Hz AMOLED', Camera: '50MP Triple AI', Storage: '256GB', Battery: '4000mAh' },
+        priceHistory: [859, 849, 829, 799, 789, 769],
+        stores: [
+          { name: 'Samsung Direct', price: 859, shipping: 0, inStock: true, niche: false, url: 'https://samsung.com' },
+          { name: 'Amazon', price: 789, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+          { name: 'Daraz Mall', price: 769, shipping: 8, inStock: true, niche: false, url: 'https://daraz.pk' },
+          { name: 'BestBuy', price: 799, shipping: 0, inStock: true, niche: false, url: 'https://bestbuy.com' }
+        ],
+        reviews: [
+          { user: 'Hamza A.', rating: 4.5, verified: true, date: '2026-11-14', comment: 'Compact flagship with an awesome camera. Price comparison saved me almost $80.' }
+        ]
+      },
+      {
+        id: 'p4',
+        name: 'Garmin Forerunner 265 GPS Running Watch',
+        brand: 'Garmin',
+        category: 'Wearables',
+        artwork: 'watch',
+        color: '#059669',
+        popularity: 86,
+        ecoFriendly: false,
+        ecoNote: 'Standard retail packaging',
+        specs: { Display: '1.3" AMOLED', GPS: 'Multi-Band GNSS', Battery: '13 Days', WaterRating: '5 ATM' },
+        priceHistory: [449, 449, 439, 429, 399, 389],
+        stores: [
+          { name: 'Amazon', price: 419, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+          { name: 'RunGear Niche', price: 389, shipping: 0, inStock: true, niche: true, url: 'https://rungear.example.com' },
+          { name: 'Target', price: 449, shipping: 0, inStock: true, niche: false, url: 'https://target.com' },
+          { name: 'Walmart', price: 425, shipping: 0, inStock: false, niche: false, url: 'https://walmart.com' }
+        ],
+        reviews: [
+          { user: 'Zainab N.', rating: 5, verified: true, date: '2026-11-05', comment: 'Incredibly accurate GPS and training readiness stats. RunGear Niche had the best deal.' }
+        ]
+      },
+      {
+        id: 'p5',
+        name: 'Dell XPS 14 OLED Creator Laptop (16GB, 1TB)',
+        brand: 'Dell',
+        category: 'Laptops',
+        artwork: 'laptop',
+        color: '#475569',
+        popularity: 88,
+        ecoFriendly: true,
+        ecoNote: 'EPEAT Gold certified with low-emissions recycled aluminum',
+        specs: { Display: '14.5" 3.2K OLED', Processor: 'Intel Core Ultra 7', Storage: '1TB NVMe', Weight: '1.68kg' },
+        priceHistory: [1699, 1649, 1599, 1549, 1499, 1479],
+        stores: [
+          { name: 'Dell Official', price: 1599, shipping: 0, inStock: true, niche: false, url: 'https://dell.com' },
+          { name: 'BestBuy', price: 1499, shipping: 0, inStock: true, niche: false, url: 'https://bestbuy.com' },
+          { name: 'Amazon', price: 1479, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+          { name: 'TechBazaar Indie', price: 1510, shipping: 0, inStock: true, niche: true, url: 'https://techbazaar.example.com' }
+        ],
+        reviews: [
+          { user: 'Kamran S.', rating: 4.5, verified: true, date: '2026-10-21', comment: 'Stunning OLED screen for video editing and UI design.' }
+        ]
+      },
+      {
+        id: 'p6',
+        name: 'EcoFlow Smart Air Purifier HEPA-13',
+        brand: 'EcoFlow',
+        category: 'Home & Eco',
+        artwork: 'eco',
+        color: '#10b981',
+        popularity: 84,
+        ecoFriendly: true,
+        ecoNote: 'Energy Star Ultra-Low Wattage + Biodegradable Filter Frame',
+        specs: { Coverage: '650 sq ft', Noise: '22dB Sleep Mode', Filter: 'True HEPA-13', Power: '18W Eco' },
+        priceHistory: [249, 239, 229, 219, 199, 189],
+        stores: [
+          { name: 'GreenHome Co-op', price: 189, shipping: 0, inStock: true, niche: true, url: 'https://greenhome.example.com' },
+          { name: 'Amazon', price: 215, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+          { name: 'Target', price: 229, shipping: 0, inStock: true, niche: false, url: 'https://target.com' },
+          { name: 'Walmart', price: 219, shipping: 6, inStock: true, niche: false, url: 'https://walmart.com' }
+        ],
+        reviews: [
+          { user: 'Hina F.', rating: 5, verified: true, date: '2026-11-12', comment: 'Whisper quiet and noticeably improved air quality. Love supporting GreenHome Co-op!' }
+        ]
+      },
+      {
+        id: 'p7',
+        name: 'Fujifilm X-S20 Mirrorless Camera Kit',
+        brand: 'Fujifilm',
+        category: 'Cameras',
+        artwork: 'camera',
+        color: '#dc2626',
+        popularity: 82,
+        ecoFriendly: false,
+        ecoNote: 'Standard manufacturer packaging',
+        specs: { Sensor: '26.1MP X-Trans 4', Video: '6.2K/30p Open Gate', IBIS: '7-Stop Stabilization', Weight: '491g' },
+        priceHistory: [1399, 1399, 1349, 1329, 1299, 1269],
+        stores: [
+          { name: 'Amazon', price: 1349, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+          { name: 'LensCraft Local', price: 1269, shipping: 0, inStock: true, niche: true, url: 'https://lenscraft.example.com' },
+          { name: 'BestBuy', price: 1399, shipping: 0, inStock: false, niche: false, url: 'https://bestbuy.com' }
+        ],
+        reviews: [
+          { user: 'Omar D.', rating: 5, verified: true, date: '2026-11-01', comment: 'Film simulations are gorgeous straight out of camera. Saved $130 with LensCraft Local.' }
+        ]
+      },
+      {
+        id: 'p8',
+        name: 'Apple Watch Series 10 GPS (42mm)',
+        brand: 'Apple',
+        category: 'Wearables',
+        artwork: 'watch',
+        color: '#7c3aed',
+        popularity: 94,
+        ecoFriendly: true,
+        ecoNote: 'Carbon Neutral certified with 100% recycled cobalt battery',
+        specs: { Display: 'Wide-Angle OLED', Sensors: 'ECG, Sleep Apnea, Temp', WaterRating: '50m Swimproof', Charging: 'Fast Charge 30m' },
+        priceHistory: [399, 399, 389, 379, 359, 349],
+        stores: [
+          { name: 'Apple Store', price: 399, shipping: 0, inStock: true, niche: false, url: 'https://apple.com' },
+          { name: 'Walmart', price: 349, shipping: 0, inStock: true, niche: false, url: 'https://walmart.com' },
+          { name: 'Amazon', price: 359, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+          { name: 'Target', price: 369, shipping: 0, inStock: true, niche: false, url: 'https://target.com' }
+        ],
+        reviews: [
+          { user: 'Fatima Z.', rating: 4.5, verified: true, date: '2026-11-16', comment: 'Thinner design feels great all day. Fast charging is a huge upgrade.' }
+        ]
+      },
+      {
+        id: 'p9',
+        name: 'Sonos Era 100 Smart Wireless Speaker',
+        brand: 'Sonos',
+        category: 'Audio',
+        artwork: 'speaker',
+        color: '#ea580c',
+        popularity: 85,
+        ecoFriendly: true,
+        ecoNote: 'Post-consumer recycled plastic & low idle power draw',
+        specs: { Audio: 'Dual-Tweeter Stereo', Connectivity: 'Wi-Fi 6, Bluetooth, AirPlay 2', Voice: 'Alexa & Sonos Voice', Tuning: 'Trueplay' },
+        priceHistory: [249, 249, 229, 219, 199, 199],
+        stores: [
+          { name: 'BestBuy', price: 219, shipping: 0, inStock: true, niche: false, url: 'https://bestbuy.com' },
+          { name: 'SoundCraft Local', price: 199, shipping: 0, inStock: true, niche: true, url: 'https://soundcraft.example.com' },
+          { name: 'Amazon', price: 219, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+          { name: 'Target', price: 249, shipping: 0, inStock: true, niche: false, url: 'https://target.com' }
+        ],
+        reviews: [
+          { user: 'Tariq W.', rating: 4.5, verified: true, date: '2026-10-19', comment: 'Rich room-filling sound for its compact footprint.' }
+        ]
+      },
+      {
+        id: 'p10',
+        name: 'Breville Barista Express Espresso Machine',
+        brand: 'Breville',
+        category: 'Home & Eco',
+        artwork: 'home',
+        color: '#b45309',
+        popularity: 91,
+        ecoFriendly: false,
+        ecoNote: 'Durable stainless steel design built for 10+ year lifespan',
+        specs: { Grinder: 'Built-in Conical Burr', Pressure: '15-Bar Italian Pump', Heating: 'PID Temp Control', Tank: '2L Removable' },
+        priceHistory: [749, 749, 699, 679, 649, 629],
+        stores: [
+          { name: 'Amazon', price: 649, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+          { name: 'Target', price: 699, shipping: 0, inStock: true, niche: false, url: 'https://target.com' },
+          { name: 'RoastHouse Niche', price: 629, shipping: 0, inStock: true, niche: true, url: 'https://roasthouse.example.com' },
+          { name: 'Walmart', price: 679, shipping: 0, inStock: true, niche: false, url: 'https://walmart.com' }
+        ],
+        reviews: [
+          { user: 'Nadia P.', rating: 5, verified: true, date: '2026-11-08', comment: 'Cafe-grade lattes at home every morning. Saved $120 off MSRP!' }
+        ]
+      },
+      {
+        id: 'p11',
+        name: 'Google Pixel 9 Pro (256GB Unlocked)',
+        brand: 'Google',
+        category: 'Smartphones',
+        artwork: 'phone',
+        color: '#0d9488',
+        popularity: 90,
+        ecoFriendly: true,
+        ecoNote: '100% recycled aluminum frame & plastic-free box',
+        specs: { Display: '6.3" Super Actua', Camera: '50MP + 48MP Telephoto', Chip: 'Google Tensor G4', Updates: '7 Years OS' },
+        priceHistory: [1099, 1049, 999, 949, 919, 899],
+        stores: [
+          { name: 'Google Store', price: 999, shipping: 0, inStock: true, niche: false, url: 'https://store.google.com' },
+          { name: 'BestBuy', price: 899, shipping: 0, inStock: true, niche: false, url: 'https://bestbuy.com' },
+          { name: 'Amazon', price: 919, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+          { name: 'Daraz Mall', price: 945, shipping: 5, inStock: true, niche: false, url: 'https://daraz.pk' }
+        ],
+        reviews: [
+          { user: 'Salman H.', rating: 4.5, verified: true, date: '2026-11-11', comment: 'Unmatched still photography and clean Android experience.' }
+        ]
+      },
+      {
+        id: 'p12',
+        name: 'EcoWatt Solar Portable Power Station 500Wh',
+        brand: 'EcoFlow',
+        category: 'Home & Eco',
+        artwork: 'eco',
+        color: '#16a34a',
+        popularity: 87,
+        ecoFriendly: true,
+        ecoNote: 'Solar-ready LiFePO4 battery (3,000+ cycles) for clean backup power',
+        specs: { Capacity: '512Wh LiFePO4', Output: '600W AC Pure Sine', ChargeTime: '60 Min Fast Charge', Weight: '6.1kg' },
+        priceHistory: [499, 479, 449, 429, 399, 379],
+        stores: [
+          { name: 'GreenHome Co-op', price: 379, shipping: 0, inStock: true, niche: true, url: 'https://greenhome.example.com' },
+          { name: 'Amazon', price: 399, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+          { name: 'Walmart', price: 429, shipping: 0, inStock: true, niche: false, url: 'https://walmart.com' },
+          { name: 'Daraz Mall', price: 415, shipping: 10, inStock: true, niche: false, url: 'https://daraz.pk' }
+        ],
+        reviews: [
+          { user: 'Imran Q.', rating: 5, verified: true, date: '2026-11-19', comment: 'Lifesaver during load-shedding for my laptop and Wi-Fi router. Charges super fast!' }
+        ]
+      }
+    ];
+
+    // ==================== 3. APPLICATION STATE & STORAGE ====================
+    const STORAGE_KEY = 'shopsmart_fyp_state_v1';
+
+    const state = {
+      products: JSON.parse(JSON.stringify(INITIAL_PRODUCTS)),
+      searchQuery: '',
+      selectedCategory: 'All',
+      selectedBrands: new Set(),
+      maxPrice: 2000,
+      minRating: 0,
+      inStockOnly: false,
+      ecoOnly: false,
+      nicheOnly: false,
+      sortBy: 'relevance',
+      compareIds: [],
+      user: null, // { name, email, preferredCategories: [] }
+      browsingHistory: [], // array of product IDs most recently viewed
+      shoppingLists: [
+        { id: 'list-default', name: 'My Wishlist', items: [{ productId: 'p1', checked: false }] }
+      ],
+      priceAlerts: [
+        { id: 'alert-1', productId: 'p2', targetPrice: 1120, triggered: false }
+      ],
+      pendingCheckout: null
+    };
+
+    // Safely load persisted user data from localStorage
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved.user) state.user = saved.user;
+        if (Array.isArray(saved.browsingHistory)) state.browsingHistory = saved.browsingHistory;
+        if (Array.isArray(saved.shoppingLists)) state.shoppingLists = saved.shoppingLists;
+        if (Array.isArray(saved.priceAlerts)) state.priceAlerts = saved.priceAlerts;
+        if (saved.customReviews) {
+          Object.entries(saved.customReviews).forEach(([pid, revs]) => {
+            const p = state.products.find(x => x.id === pid);
+            if (p && Array.isArray(revs)) p.reviews = [...revs, ...p.reviews];
+          });
+        }
+      } catch (err) {
+        console.warn('Could not load saved ShopSmart state:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        // Persist user reviews separately so initial catalog stays clean
+        const customReviews = {};
+        state.products.forEach(p => {
+          const orig = INITIAL_PRODUCTS.find(o => o.id === p.id);
+          if (orig && p.reviews.length > orig.reviews.length) {
+            customReviews[p.id] = p.reviews.slice(0, p.reviews.length - orig.reviews.length);
+          }
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          user: state.user,
+          browsingHistory: state.browsingHistory.slice(0, 12),
+          shoppingLists: state.shoppingLists,
+          priceAlerts: state.priceAlerts,
+          customReviews
+        }));
+      } catch (err) {
+        console.warn('Could not save ShopSmart state:', err);
+      }
+    }
+
+    // ==================== 4. UTILITY & CALCULATION HELPERS ====================
+    function getBestStore(product) {
+      const inStockStores = product.stores.filter(s => s.inStock);
+      const pool = inStockStores.length ? inStockStores : product.stores;
+      return pool.reduce((best, cur) => (cur.price + cur.shipping < best.price + best.shipping ? cur : best), pool[0]);
+    }
+
+    function getHighestPrice(product) {
+      return Math.max(...product.stores.map(s => s.price + s.shipping));
+    }
+
+    function getSavings(product) {
+      const best = getBestStore(product);
+      const high = getHighestPrice(product);
+      return Math.max(0, high - (best.price + best.shipping));
+    }
+
+    function getAverageRating(product) {
+      if (!product.reviews.length) return 0;
+      const sum = product.reviews.reduce((acc, r) => acc + r.rating, 0);
+      return Number((sum / product.reviews.length).toFixed(1));
+    }
+
+    function formatCurrency(num) {
+      return '$' + Number(num).toLocaleString('en-US', { maximumFractionDigits: 0 });
+    }
+
+    function renderStars(rating) {
+      const full = Math.floor(rating);
+      const half = rating - full >= 0.4 ? 1 : 0;
+      const empty = 5 - full - half;
+      return `<span class="text-amber-400 tracking-tight" aria-label="${rating} out of 5 stars">${'★'.repeat(full)}${half ? '★' : ''}<span class="text-slate-300 dark:text-slate-600">${'★'.repeat(empty)}</span></span>`;
+    }
+
+    function showToast(message, type = 'info') {
+      const colors = {
+        info: 'bg-slate-900 dark:bg-slate-800 text-white border-slate-700',
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        warning: 'bg-amber-500 text-slate-950 border-amber-400'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      const container = document.getElementById('toastContainer');
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-1');
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    // ==================== 5. PERSONALIZED RECOMMENDATION ENGINE ====================
+    // Scores every product using browsing history, user category preferences, and eco/rating signals
+    function getRecommendedProducts() {
+      const categoryWeights = {};
+      const brandWeights = {};
+
+      // Signal 1: Explicit user preferences
+      if (state.user && Array.isArray(state.user.preferredCategories)) {
+        state.user.preferredCategories.forEach(cat => {
+          categoryWeights[cat] = (categoryWeights[cat] || 0) + 5;
+        });
+      }
+
+      // Signal 2: Browsing history (most recent has highest weight)
+      state.browsingHistory.forEach((pid, idx) => {
+        const prod = state.products.find(p => p.id === pid);
+        if (!prod) return;
+        const decay = Math.max(1, 5 - idx);
+        categoryWeights[prod.category] = (categoryWeights[prod.category] || 0) + decay;
+        brandWeights[prod.brand] = (brandWeights[prod.brand] || 0) + decay;
+      });
+
+      const hasSignals = Object.keys(categoryWeights).length > 0;
+
+      const scored = state.products.map(p => {
+        let score = p.popularity * 0.1 + getAverageRating(p) * 2;
+        let reason = 'Top Rated Deal';
+
+        if (categoryWeights[p.category]) {
+          score += categoryWeights[p.category] * 6;
+          reason = `Matches your ${p.category} interest`;
+        }
+        if (brandWeights[p.brand]) {
+          score += brandWeights[p.brand] * 4;
+          reason = `Because you viewed ${p.brand}`;
+        }
+        if (p.ecoFriendly && !hasSignals) {
+          score += 3;
+          reason = 'Sustainable & High Savings';
+        }
+        return { product: p, score, reason };
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+      return { items: scored.slice(0, 4), hasSignals };
+    }
+
+    function recordBrowsingActivity(productId) {
+      state.browsingHistory = [productId, ...state.browsingHistory.filter(id => id !== productId)].slice(0, 12);
+      saveState();
+      renderRecommendations();
+    }
+
+    // ==================== 6. BACKEND REST API CONNECTIVITY & SYNC ====================
+    const API_BASE = 'http://localhost:5000/api';
+    let isBackendOnline = false;
+
+    async function checkBackendStatus() {
+      const badge = document.getElementById('backendStatusBadge');
+      try {
+        const res = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(2000) });
+        if (res.ok) {
+          isBackendOnline = true;
+          if (badge) {
+            badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+            badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> REST API Online (:5000)`;
+            badge.title = 'Connected to Node.js Express REST API backend';
+          }
+          return;
+        }
+      } catch (e) {
+        isBackendOnline = false;
+      }
+      if (badge) {
+        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400';
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Standalone Mode`;
+        badge.title = 'Run "npm start" in terminal to connect live REST API';
+      }
+    }
+
+    let syncTimer = null;
+    function triggerApiSyncAndRender() {
+      const badge = document.getElementById('apiSyncBadge');
+      if (badge) badge.classList.remove('hidden');
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(async () => {
+        if (isBackendOnline) {
+          try {
+            const params = new URLSearchParams();
+            if (state.searchQuery) params.append('q', state.searchQuery);
+            if (state.selectedCategory !== 'All') params.append('category', state.selectedCategory);
+            params.append('maxPrice', state.maxPrice);
+            if (state.minRating > 0) params.append('minRating', state.minRating);
+            if (state.ecoOnly) params.append('eco', 'true');
+            if (state.inStockOnly) params.append('inStock', 'true');
+            if (state.nicheOnly) params.append('niche', 'true');
+            if (state.sortBy) params.append('sort', state.sortBy);
+
+            const res = await fetch(`${API_BASE}/products?${params.toString()}`);
+            if (res.ok) {
+              const result = await res.json();
+              if (result && Array.isArray(result.data)) {
+                let filtered = result.data;
+                if (state.selectedBrands.size > 0) {
+                  filtered = filtered.filter(p => state.selectedBrands.has(p.brand));
+                }
+                renderCatalogWithList(filtered);
+                if (badge) badge.classList.add('hidden');
+                return;
+              }
+            }
+          } catch (err) {
+            console.warn('API sync fallback to client catalog:', err);
+          }
+        }
+        if (badge) badge.classList.add('hidden');
+        renderCatalog();
+      }, 200);
+    }
+
+    function getFilteredProducts() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.products.filter(p => {
+        const best = getBestStore(p);
+        const bestTotal = best.price + best.shipping;
+        const avgRating = getAverageRating(p);
+        const hasStock = p.stores.some(s => s.inStock);
+        const hasNiche = p.stores.some(s => s.niche && s.inStock);
+
+        if (q) {
+          const hay = `${p.name} ${p.brand} ${p.category} ${p.ecoNote}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (state.selectedCategory !== 'All' && p.category !== state.selectedCategory) return false;
+        if (state.selectedBrands.size > 0 && !state.selectedBrands.has(p.brand)) return false;
+        if (bestTotal > state.maxPrice) return false;
+        if (avgRating < state.minRating) return false;
+        if (state.inStockOnly && !hasStock) return false;
+        if (state.ecoOnly && !p.ecoFriendly) return false;
+        if (state.nicheOnly && !hasNiche) return false;
+
+        return true;
+      }).sort((a, b) => {
+        const bestA = getBestStore(a);
+        const bestB = getBestStore(b);
+        const priceA = bestA.price + bestA.shipping;
+        const priceB = bestB.price + bestB.shipping;
+
+        switch (state.sortBy) {
+          case 'price-asc': return priceA - priceB;
+          case 'price-desc': return priceB - priceA;
+          case 'rating-desc': return getAverageRating(b) - getAverageRating(a);
+          case 'popular-desc': return b.popularity - a.popularity;
+          case 'savings-desc': return getSavings(b) - getSavings(a);
+          default: return b.popularity - a.popularity;
+        }
+      });
+    }
+
+    // ==================== 7. UI RENDERING FUNCTIONS ====================
+    function renderCategoryPills() {
+      const categories = ['All', ...new Set(state.products.map(p => p.category))];
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = categories.map(cat => {
+        const active = state.selectedCategory === cat;
+        return `
+          <button data-category="${cat}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+            active
+              ? 'bg-brand-600 text-white shadow-sm'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderBrandFilters() {
+      const brands = [...new Set(state.products.map(p => p.brand))].sort();
+      const container = document.getElementById('brandFilterList');
+      container.innerHTML = brands.map(brand => `
+        <label class="flex items-center gap-2 cursor-pointer py-0.5">
+          <input type="checkbox" value="${brand}" ${state.selectedBrands.has(brand) ? 'checked' : ''} class="brand-checkbox w-4 h-4 accent-brand-600 rounded" />
+          <span class="text-slate-700 dark:text-slate-300">${brand}</span>
+        </label>
+      `).join('');
+    }
+
+    function renderRecommendations() {
+      const { items, hasSignals } = getRecommendedProducts();
+      const reasonEl = document.getElementById('recommendationReason');
+      reasonEl.textContent = hasSignals
+        ? 'Updated live based on your recent views and saved category preferences.'
+        : 'Popular high-savings picks — click any product to personalize this shelf in real time.';
+
+      const grid = document.getElementById('recommendationsGrid');
+      grid.innerHTML = items.map(({ product: p, reason }) => {
+        const best = getBestStore(p);
+        const savings = getSavings(p);
+        return `
+          <div data-open-product="${p.id}" class="group cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-brand-500 dark:hover:border-brand-500 p-3 transition-all flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300 truncate">${reason}</span>
+                ${savings > 0 ? `<span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0">Save ${formatCurrency(savings)}</span>` : ''}
+              </div>
+              <h3 class="font-bold text-sm line-clamp-1 group-hover:text-brand-600 dark:group-hover:text-brand-400">${p.name}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${p.brand} • ${p.stores.length} stores</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 dark:border-slate-700/60">
+              <div>
+                <span class="text-base font-extrabold text-slate-900 dark:text-white">${formatCurrency(best.price + best.shipping)}</span>
+                <span class="text-[10px] text-slate-500 block leading-none">at ${best.name}</span>
+              </div>
+              <span class="text-xs font-semibold text-brand-600 dark:text-brand-400">Compare →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCatalog() {
+      renderCatalogWithList(getFilteredProducts());
+    }
+
+    function renderCatalogWithList(list) {
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+      const countText = `Showing ${list.length} of ${state.products.length} products`;
+      document.getElementById('resultsCountText').textContent = countText;
+      document.getElementById('mobileResultCount').textContent = countText;
+      document.getElementById('statProductsCount').textContent = state.products.length;
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(p => {
+        const best = getBestStore(p);
+        const bestTotal = best.price + best.shipping;
+        const savings = getSavings(p);
+        const rating = getAverageRating(p);
+        const isCompared = state.compareIds.includes(p.id);
+        const hasAlert = state.priceAlerts.some(a => a.productId === p.id);
+
+        return `
+          <article class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 shadow-sm hover:shadow-md transition-all p-4 flex flex-col justify-between gap-3">
+            <div>
+              <!-- Top Badges -->
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${p.category}</span>
+                  ${p.ecoFriendly ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300" title="${p.ecoNote}">🌿 Eco</span>` : ''}
+                </div>
+                ${savings > 0 ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white shrink-0">Save ${formatCurrency(savings)}</span>` : ''}
+              </div>
+
+              <!-- Clickable Artwork & Title -->
+              <div data-open-product="${p.id}" class="cursor-pointer space-y-2.5">
+                ${getProductArtwork(p.artwork, p.color)}
+                <div>
+                  <div class="text-xs font-semibold text-brand-600 dark:text-brand-400">${p.brand}</div>
+                  <h3 class="font-bold text-sm sm:text-base leading-snug line-clamp-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">${p.name}</h3>
+                </div>
+              </div>
+
+              <!-- Verified Rating -->
+              <div class="flex items-center gap-1.5 mt-2 text-xs">
+                ${renderStars(rating)}
+                <span class="font-bold">${rating}</span>
+                <span class="text-slate-400">(${p.reviews.length} verified)</span>
+              </div>
+            </div>
+
+            <!-- Pricing & Actions -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+              <div class="flex items-end justify-between">
+                <div>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Best price across ${p.stores.length} stores</span>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-xl font-extrabold text-slate-900 dark:text-white">${formatCurrency(bestTotal)}</span>
+                    <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400">at ${best.name}</span>
+                  </div>
+                </div>
+                ${best.niche ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300">Local Retailer</span>` : ''}
+              </div>
+
+              <!-- Action Row -->
+              <div class="flex items-center gap-2">
+                <button data-open-product="${p.id}" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors">
+                  Compare ${p.stores.length} Stores
+                </button>
+                <button data-quick-list="${p.id}" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/50 text-slate-700 dark:text-slate-200 transition-colors" title="Add to Shopping List">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                </button>
+                <button data-toggle-alert="${p.id}" class="p-2 rounded-xl ${hasAlert ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'} hover:bg-amber-100 transition-colors" title="Set Price Drop Alert">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                </button>
+                <button data-toggle-compare="${p.id}" class="p-2 rounded-xl text-xs font-bold transition-colors ${isCompared ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200'}" title="Compare Side-by-Side">
+                  VS
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== 8. PRODUCT DETAIL & MULTI-STORE COMPARISON MODAL ====================
+    function buildPriceSparkline(history) {
+      const max = Math.max(...history);
+      const min = Math.min(...history);
+      const range = max - min || 1;
+      const points = history.map((val, idx) => {
+        const x = (idx / (history.length - 1)) * 220 + 10;
+        const y = 55 - ((val - min) / range) * 40;
+        return `${x},${y}`;
+      }).join(' ');
+      return `
+        <svg viewBox="0 0 240 65" class="w-full h-16">
+          <polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${points}" />
+          ${history.map((val, idx) => {
+            const x = (idx / (history.length - 1)) * 220 + 10;
+            const y = 55 - ((val - min) / range) * 40;
+            return `<circle cx="${x}" cy="${y}" r="3" fill="#10b981" />`;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function openProductModal(productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      recordBrowsingActivity(productId);
+
+      const best = getBestStore(p);
+      const rating = getAverageRating(p);
+      const sortedStores = [...p.stores].sort((a, b) => (a.price + a.shipping) - (b.price + b.shipping));
+
+      const modalContent = document.getElementById('productModalContent');
+      modalContent.innerHTML = `
+        <div class="p-5 sm:p-6 space-y-6">
+          <!-- Header -->
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300">${p.category}</span>
+                <span class="text-xs font-semibold text-slate-500">${p.brand}</span>
+                ${p.ecoFriendly ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">🌿 Eco-Certified</span>` : ''}
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold">${p.name}</h2>
+              <div class="flex items-center gap-2 mt-1 text-sm">
+                ${renderStars(rating)}
+                <span class="font-bold">${rating}</span>
+                <span class="text-slate-500">(${p.reviews.length} Verified Reviews)</span>
+              </div>
+            </div>
+            <button data-close-modal="productModal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-lg">✕</button>
+          </div>
+
+          <!-- Top Grid: Visual + Specs + 30-Day Price Trend -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="space-y-3">
+              ${getProductArtwork(p.artwork, p.color)}
+              ${p.ecoFriendly ? `<p class="text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 rounded-xl p-2.5 border border-emerald-200/60 dark:border-emerald-800/50">🌿 ${p.ecoNote}</p>` : ''}
+            </div>
+
+            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 space-y-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Key Specifications</h3>
+              <dl class="space-y-1.5 text-sm">
+                ${Object.entries(p.specs).map(([k, v]) => `
+                  <div class="flex justify-between gap-2 border-b border-slate-200/60 dark:border-slate-700/50 pb-1">
+                    <dt class="text-slate-500 dark:text-slate-400">${k}</dt>
+                    <dd class="font-semibold text-right">${v}</dd>
+                  </div>
+                `).join('')}
+              </dl>
+            </div>
+
+            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 flex flex-col justify-between">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">30-Day Price Trend</h3>
+                <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+                  Down ${formatCurrency(p.priceHistory[0] - p.priceHistory[p.priceHistory.length - 1])} from peak
+                </p>
+              </div>
+              ${buildPriceSparkline(p.priceHistory)}
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>30d ago: ${formatCurrency(p.priceHistory[0])}</span>
+                <span class="font-bold text-emerald-600">Now: ${formatCurrency(best.price + best.shipping)}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- MULTI-STORE REAL-TIME PRICE COMPARISON TABLE -->
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold">Live Multi-Store Price Comparison</h3>
+                <p class="text-xs text-slate-500">Sorted strictly by lowest total price (item + shipping). Zero paid placements.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button data-quick-list="${p.id}" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 text-xs font-semibold">+ Save to List</button>
+                <button data-toggle-alert="${p.id}" class="px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-xs font-semibold">🔔 Price Alert</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase text-slate-500">
+                  <tr>
+                    <th class="px-4 py-3">Retailer</th>
+                    <th class="px-4 py-3">Item Price</th>
+                    <th class="px-4 py-3">Shipping</th>
+                    <th class="px-4 py-3">Total</th>
+                    <th class="px-4 py-3">Availability</th>
+                    <th class="px-4 py-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  ${sortedStores.map((s, idx) => {
+                    const total = s.price + s.shipping;
+                    const isBest = s.name === best.name;
+                    return `
+                      <tr class="${isBest ? 'bg-emerald-50/70 dark:bg-emerald-950/30' : ''}">
+                        <td class="px-4 py-3 font-bold flex items-center gap-2">
+                          <span>${s.name}</span>
+                          ${isBest ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-600 text-white">BEST DEAL</span>` : ''}
+                          ${s.niche ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">Small / Local</span>` : ''}
+                        </td>
+                        <td class="px-4 py-3">${formatCurrency(s.price)}</td>
+                        <td class="px-4 py-3 text-slate-500">${s.shipping === 0 ? 'Free' : formatCurrency(s.shipping)}</td>
+                        <td class="px-4 py-3 font-extrabold">${formatCurrency(total)}</td>
+                        <td class="px-4 py-3">
+                          ${s.inStock
+                            ? `<span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">● In Stock</span>`
+                            : `<span class="text-xs font-semibold text-rose-500">● Out of Stock</span>`
+                          }
+                        </td>
+                        <td class="px-4 py-3 text-right">
+                          <button
+                            data-checkout-store="${s.name}"
+                            data-checkout-product="${p.name}"
+                            data-checkout-price="${total}"
+                            data-checkout-url="${s.url}"
+                            ${!s.inStock ? 'disabled' : ''}
+                            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                              s.inStock
+                                ? 'bg-brand-600 hover:bg-brand-700 text-white'
+                                : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
+                            }">
+                            Go to Store ↗
+                          </button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TRUSTED & VERIFIED USER REVIEWS -->
+          <div class="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <h3 class="text-base font-extrabold">Trusted &amp; Verified User Reviews</h3>
+            <div class="space-y-3">
+              ${p.reviews.map(r => `
+                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-3.5 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-sm">${r.user}</span>
+                      ${r.verified ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">✓ Verified Purchase</span>` : ''}
+                    </div>
+                    <span class="text-xs text-slate-400">${r.date}</span>
+                  </div>
+                  <div class="text-xs">${renderStars(r.rating)} <span class="font-semibold ml-1">${r.rating}/5</span></div>
+                  <p class="text-sm text-slate-600 dark:text-slate-300">${r.comment}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Write a Verified Review Form -->
+            <form id="addReviewForm" data-product-id="${p.id}" class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Write a Review</h4>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <select id="reviewRatingInput" class="px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border-0 outline-none">
+                  <option value="5">5 ★ — Excellent</option>
+                  <option value="4.5">4.5 ★ — Very Good</option>
+                  <option value="4">4 ★ — Good</option>
+                  <option value="3">3 ★ — Average</option>
+                  <option value="2">2 ★ — Below Average</option>
+                </select>
+                <input id="reviewCommentInput" type="text" required placeholder="Share your experience with price accuracy & product quality..." class="flex-1 px-3.5 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border-0 outline-none focus:ring-2 focus:ring-brand-500" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0">Submit Review</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    // ==================== 9. SIDE-BY-SIDE COMPARISON ====================
+    function updateCompareTray() {
+      const tray = document.getElementById('compareTray');
+      const countEl = document.getElementById('compareCount');
+      const itemsEl = document.getElementById('compareTrayItems');
+      countEl.textContent = state.compareIds.length;
+
+      if (state.compareIds.length === 0) {
+        tray.classList.add('hidden');
+        return;
+      }
+      tray.classList.remove('hidden');
+      itemsEl.innerHTML = state.compareIds.map(id => {
+        const p = state.products.find(x => x.id === id);
+        return `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 dark:bg-slate-700 text-xs font-medium shrink-0">
+            <span class="max-w-[110px] truncate">${p.name}</span>
+            <button data-toggle-compare="${p.id}" class="text-slate-400 hover:text-white">✕</button>
+          </span>
+        `;
+      }).join('');
+    }
+
+    function openCompareModal() {
+      if (state.compareIds.length < 2) {
+        showToast('Select at least 2 products using the VS button to compare side by side.', 'warning');
+        return;
+      }
+      const items = state.compareIds.map(id => state.products.find(p => p.id === id));
+      const body = document.getElementById('compareModalBody');
+      body.innerHTML = `
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <th class="p-3 text-xs uppercase text-slate-500 w-36">Attribute</th>
+              ${items.map(p => `<th class="p-3 font-bold">${p.name}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr>
+              <td class="p-3 font-semibold text-slate-500">Best Price</td>
+              ${items.map(p => {
+                const b = getBestStore(p);
+                return `<td class="p-3"><span class="text-lg font-extrabold text-emerald-600">${formatCurrency(b.price + b.shipping)}</span><div class="text-xs text-slate-400">at ${b.name}</div></td>`;
+              }).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-500">Max Savings</td>
+              ${items.map(p => `<td class="p-3 font-bold text-brand-600">${formatCurrency(getSavings(p))}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-500">Verified Rating</td>
+              ${items.map(p => `<td class="p-3">${renderStars(getAverageRating(p))} <strong>${getAverageRating(p)}</strong></td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-500">Sustainability</td>
+              ${items.map(p => `<td class="p-3 text-xs">${p.ecoFriendly ? '🌿 Eco-Certified' : 'Standard'}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-500">Key Specs</td>
+              ${items.map(p => `<td class="p-3 text-xs space-y-1">${Object.entries(p.specs).map(([k, v]) => `<div><strong>${k}:</strong> ${v}</div>`).join('')}</td>`).join('')}
+            </tr>
+          </tbody>
+        </table>
+      `;
+      document.getElementById('compareModal').classList.remove('hidden');
+    }
+
+    // ==================== 10. SHOPPING LISTS ORGANIZER ====================
+    function updateHeaderBadges() {
+      const totalItems = state.shoppingLists.reduce((sum, l) => sum + l.items.length, 0);
+      const listBadge = document.getElementById('listsBadge');
+      listBadge.textContent = totalItems;
+      listBadge.classList.toggle('hidden', totalItems === 0);
+
+      const alertBadge = document.getElementById('alertsBadge');
+      alertBadge.textContent = state.priceAlerts.length;
+      alertBadge.classList.toggle('hidden', state.priceAlerts.length === 0);
+
+      const accLabel = document.getElementById('accountBtnLabel');
+      accLabel.textContent = state.user ? state.user.name.split(' ')[0] : 'Sign In';
+    }
+
+    function addProductToDefaultList(productId) {
+      if (!state.shoppingLists.length) {
+        state.shoppingLists.push({ id: 'list-default', name: 'My Wishlist', items: [] });
+      }
+      const targetList = state.shoppingLists[0];
+      if (targetList.items.some(i => i.productId === productId)) {
+        showToast(`Already in "${targetList.name}"`, 'info');
+        return;
+      }
+      targetList.items.push({ productId, checked: false });
+      saveState();
+      updateHeaderBadges();
+      showToast(`Added to "${targetList.name}"`, 'success');
+    }
+
+    function renderListsModal() {
+      const body = document.getElementById('listsModalBody');
+      if (!state.shoppingLists.length) {
+        body.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">No shopping lists yet. Create one above!</p>`;
+        return;
+      }
+
+      body.innerHTML = state.shoppingLists.map(list => {
+        let bestSum = 0;
+        let highSum = 0;
+        list.items.forEach(item => {
+          const p = state.products.find(x => x.id === item.productId);
+          if (!p) return;
+          const b = getBestStore(p);
+          bestSum += b.price + b.shipping;
+          highSum += getHighestPrice(p);
+        });
+        const totalSaved = Math.max(0, highSum - bestSum);
+
+        return `
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-base">${list.name} <span class="text-xs font-normal text-slate-400">(${list.items.length} items)</span></h3>
+                <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
+                  Smart Lowest Total: ${formatCurrency(bestSum)} ${totalSaved > 0 ? `(Saving ${formatCurrency(totalSaved)} vs. highest retail)` : ''}
+                </p>
+              </div>
+              ${state.shoppingLists.length > 1 ? `<button data-delete-list="${list.id}" class="text-xs text-rose-500 hover:underline">Delete List</button>` : ''}
+            </div>
+
+            ${list.items.length === 0
+              ? `<p class="text-xs text-slate-400 italic">No items in this list yet. Click the + button on any product card.</p>`
+              : `<div class="space-y-2">
+                  ${list.items.map(item => {
+                    const p = state.products.find(x => x.id === item.productId);
+                    if (!p) return '';
+                    const b = getBestStore(p);
+                    return `
+                      <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                        <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+                          <input type="checkbox" data-toggle-list-item="${list.id}:${p.id}" ${item.checked ? 'checked' : ''} class="w-4 h-4 accent-brand-600 rounded" />
+                          <div class="min-w-0">
+                            <div class="text-sm font-semibold truncate ${item.checked ? 'line-through text-slate-400' : ''}">${p.name}</div>
+                            <div class="text-xs text-slate-500">Best: <strong>${formatCurrency(b.price + b.shipping)}</strong> at ${b.name}</div>
+                          </div>
+                        </label>
+                        <button data-remove-list-item="${list.id}:${p.id}" class="text-xs text-slate-400 hover:text-rose-500 px-2 py-1">Remove</button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 11. PRICE DROP ALERTS ====================
+    function togglePriceAlert(productId) {
+      const existing = state.priceAlerts.find(a => a.productId === productId);
+      if (existing) {
+        state.priceAlerts = state.priceAlerts.filter(a => a.productId !== productId);
+        saveState();
+        updateHeaderBadges();
+        renderCatalog();
+        showToast('Price alert removed.', 'info');
+        return;
+      }
+      const p = state.products.find(x => x.id === productId);
+      const best = getBestStore(p);
+      const targetPrice = Math.round((best.price + best.shipping) * 0.92);
+      state.priceAlerts.push({ id: 'alert-' + Date.now(), productId, targetPrice, triggered: false });
+      saveState();
+      updateHeaderBadges();
+      renderCatalog();
+      showToast(`Alert set for ${p.brand} at ${formatCurrency(targetPrice)}!`, 'success');
+    }
+
+    function renderAlertsModal() {
+      const body = document.getElementById('alertsModalBody');
+      if (!state.priceAlerts.length) {
+        body.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">No active price alerts. Click the bell icon on any product to track price drops.</p>`;
+        return;
+      }
+      body.innerHTML = state.priceAlerts.map(a => {
+        const p = state.products.find(x => x.id === a.productId);
+        if (!p) return '';
+        const b = getBestStore(p);
+        const current = b.price + b.shipping;
+        const isHit = current <= a.targetPrice || a.triggered;
+        return `
+          <div class="rounded-xl border ${isHit ? 'border-emerald-400 bg-emerald-50/60 dark:bg-emerald-950/30' : 'border-slate-200 dark:border-slate-800'} p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm">${p.name}</span>
+                ${isHit ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">PRICE DROPPED!</span>` : ''}
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Current Best: <strong>${formatCurrency(current)}</strong> (${b.name}) • Target: <strong class="text-brand-600">${formatCurrency(a.targetPrice)}</strong>
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${!isHit ? `<button data-simulate-drop="${a.id}" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">Simulate Drop</button>` : ''}
+              <button data-remove-alert="${a.id}" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold hover:text-rose-500">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 12. USER ACCOUNT & PREFERENCES MODAL ====================
+    function renderAccountModal() {
+      const title = document.getElementById('accountModalTitle');
+      const body = document.getElementById('accountModalBody');
+      const categories = [...new Set(state.products.map(p => p.category))];
+
+      if (!state.user) {
+        title.textContent = 'Sign In / Create Account';
+        body.innerHTML = `
+          <p class="text-xs text-slate-500 dark:text-slate-400">Save your shopping lists, price alerts, and personalized recommendations across sessions.</p>
+          <form id="authForm" class="space-y-3">
+            <div>
+              <label class="text-xs font-semibold block mb-1">Full Name</label>
+              <input id="authNameInput" type="text" required placeholder="e.g., Ali Hassan" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold block mb-1">Email Address</label>
+              <input id="authEmailInput" type="email" required placeholder="ali@university.edu.pk" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold block mb-1">Password</label>
+              <input id="authPasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow">Continue Securely</button>
+          </form>
+        `;
+      } else {
+        title.textContent = 'My ShopSmart Profile';
+        const prefs = state.user.preferredCategories || [];
+        body.innerHTML = `
+          <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+            <div class="w-11 h-11 rounded-full bg-brand-600 text-white flex items-center justify-center font-extrabold text-lg">
+              ${state.user.name.charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <div class="font-bold text-sm">${state.user.name}</div>
+              <div class="text-xs text-slate-500">${state.user.email}</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Preferred Categories (AI Recommendations)</h3>
+            <div class="flex flex-wrap gap-2">
+              ${categories.map(cat => {
+                const active = prefs.includes(cat);
+                return `
+                  <button data-toggle-pref="${cat}" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                    active ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                  }">
+                    ${active ? '✓ ' : '+ '}${cat}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-1.5 text-xs text-slate-500 border-t border-slate-100 dark:border-slate-800 pt-3">
+            <div>Recently Viewed Items: <strong>${state.browsingHistory.length}</strong></div>
+            <div>Active Price Alerts: <strong>${state.priceAlerts.length}</strong></div>
+          </div>
+
+          <button id="logoutBtn" class="w-full py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-sm font-bold">Sign Out</button>
+        `;
+      }
+    }
+
+    // ==================== 13. GLOBAL EVENT LISTENERS ====================
+    function attachEvents() {
+      // Theme Toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      // Reset to home on logo click
+      document.getElementById('logoBtn').addEventListener('click', resetAllFilters);
+
+      // Search Input
+      const searchInput = document.getElementById('globalSearchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        triggerApiSyncAndRender();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        triggerApiSyncAndRender();
+      });
+      document.getElementById('searchActionBtn').addEventListener('click', () => {
+        state.searchQuery = searchInput.value;
+        triggerApiSyncAndRender();
+      });
+
+      // Mobile Filter Drawer Toggle
+      document.getElementById('mobileFilterToggle').addEventListener('click', () => {
+        document.getElementById('filterSidebar').classList.toggle('hidden');
+      });
+
+      // Filter Controls
+      document.getElementById('maxPriceSlider').addEventListener('input', (e) => {
+        state.maxPrice = Number(e.target.value);
+        document.getElementById('priceRangeLabel').textContent = formatCurrency(state.maxPrice);
+        triggerApiSyncAndRender();
+      });
+
+      document.getElementById('minRatingSelect').addEventListener('change', (e) => {
+        state.minRating = Number(e.target.value);
+        triggerApiSyncAndRender();
+      });
+
+      document.getElementById('inStockOnlyToggle').addEventListener('change', (e) => {
+        state.inStockOnly = e.target.checked;
+        triggerApiSyncAndRender();
+      });
+
+      document.getElementById('ecoOnlyToggle').addEventListener('change', (e) => {
+        state.ecoOnly = e.target.checked;
+        triggerApiSyncAndRender();
+      });
+
+      document.getElementById('nicheStoreToggle').addEventListener('change', (e) => {
+        state.nicheOnly = e.target.checked;
+        triggerApiSyncAndRender();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        triggerApiSyncAndRender();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+      // Header Modal Openers
+      document.getElementById('openListsBtn').addEventListener('click', () => {
+        renderListsModal();
+        document.getElementById('listsModal').classList.remove('hidden');
+      });
+      document.getElementById('openAlertsBtn').addEventListener('click', () => {
+        renderAlertsModal();
+        document.getElementById('alertsModal').classList.remove('hidden');
+      });
+      document.getElementById('accountBtn').addEventListener('click', () => {
+        renderAccountModal();
+        document.getElementById('accountModal').classList.remove('hidden');
+      });
+      document.getElementById('customizePrefsBtn').addEventListener('click', () => {
+        renderAccountModal();
+        document.getElementById('accountModal').classList.remove('hidden');
+      });
+
+      // Compare Tray Actions
+      document.getElementById('clearCompareBtn').addEventListener('click', () => {
+        state.compareIds = [];
+        updateCompareTray();
+        renderCatalog();
+      });
+      document.getElementById('openCompareModalBtn').addEventListener('click', openCompareModal);
+
+      // Create Shopping List Form
+      document.getElementById('createListForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('newListNameInput');
+        const name = input.value.trim();
+        if (!name) return;
+        state.shoppingLists.unshift({ id: 'list-' + Date.now(), name, items: [] });
+        input.value = '';
+        saveState();
+        updateHeaderBadges();
+        renderListsModal();
+        showToast(`Created shopping list "${name}"`, 'success');
+      });
+
+      // External Checkout Confirm
+      document.getElementById('confirmExternalCheckoutBtn').addEventListener('click', () => {
+        if (state.pendingCheckout) {
+          showToast(`Redirecting to ${state.pendingCheckout.store} (${formatCurrency(state.pendingCheckout.price)})...`, 'success');
+          window.open(state.pendingCheckout.url, '_blank', 'noopener,noreferrer');
+        }
+        document.getElementById('checkoutModal').classList.add('hidden');
+      });
+
+      // Delegated Click Events across Document
+      document.addEventListener('click', (e) => {
+        // Close Modals
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) {
+          document.getElementById(closeBtn.dataset.closeModal).classList.add('hidden');
+          return;
+        }
+
+        // Category Pill Click
+        const catBtn = e.target.closest('[data-category]');
+        if (catBtn) {
+          state.selectedCategory = catBtn.dataset.category;
+          renderCategoryPills();
+          triggerApiSyncAndRender();
+          return;
+        }
+
+        // Open Product Comparison Modal
+        const prodTrigger = e.target.closest('[data-open-product]');
+        if (prodTrigger) {
+          openProductModal(prodTrigger.dataset.openProduct);
+          return;
+        }
+
+        // Quick Add to Shopping List
+        const listTrigger = e.target.closest('[data-quick-list]');
+        if (listTrigger) {
+          addProductToDefaultList(listTrigger.dataset.quickList);
+          return;
+        }
+
+        // Toggle Price Alert
+        const alertTrigger = e.target.closest('[data-toggle-alert]');
+        if (alertTrigger) {
+          togglePriceAlert(alertTrigger.dataset.toggleAlert);
+          return;
+        }
+
+        // Toggle Side-by-Side Compare
+        const compTrigger = e.target.closest('[data-toggle-compare]');
+        if (compTrigger) {
+          const pid = compTrigger.dataset.toggleCompare;
+          if (state.compareIds.includes(pid)) {
+            state.compareIds = state.compareIds.filter(id => id !== pid);
+          } else {
+            if (state.compareIds.length >= 3) {
+              showToast('You can compare up to 3 products at once.', 'warning');
+              return;
+            }
+            state.compareIds.push(pid);
+          }
+          updateCompareTray();
+          renderCatalog();
+          return;
+        }
+
+        // External Vendor Checkout Trigger
+        const checkoutTrigger = e.target.closest('[data-checkout-store]');
+        if (checkoutTrigger && !checkoutTrigger.disabled) {
+          state.pendingCheckout = {
+            store: checkoutTrigger.dataset.checkoutStore,
+            product: checkoutTrigger.dataset.checkoutProduct,
+            price: Number(checkoutTrigger.dataset.checkoutPrice),
+            url: checkoutTrigger.dataset.checkoutUrl
+          };
+          document.getElementById('checkoutModalDesc').innerHTML =
+            `You are about to visit <strong>${state.pendingCheckout.store}</strong> to purchase <strong>${state.pendingCheckout.product}</strong> for <strong>${formatCurrency(state.pendingCheckout.price)}</strong>.`;
+          document.getElementById('checkoutModal').classList.remove('hidden');
+          return;
+        }
+
+        // Delete Shopping List
+        const delListBtn = e.target.closest('[data-delete-list]');
+        if (delListBtn) {
+          state.shoppingLists = state.shoppingLists.filter(l => l.id !== delListBtn.dataset.deleteList);
+          saveState();
+          updateHeaderBadges();
+          renderListsModal();
+          return;
+        }
+
+        // Remove Item from Shopping List
+        const remItemBtn = e.target.closest('[data-remove-list-item]');
+        if (remItemBtn) {
+          const [lid, pid] = remItemBtn.dataset.removeListItem.split(':');
+          const list = state.shoppingLists.find(l => l.id === lid);
+          if (list) {
+            list.items = list.items.filter(i => i.productId !== pid);
+            saveState();
+            updateHeaderBadges();
+            renderListsModal();
+          }
+          return;
+        }
+
+        // Simulate Price Drop (FYP Demo Feature)
+        const simDropBtn = e.target.closest('[data-simulate-drop]');
+        if (simDropBtn) {
+          const alertObj = state.priceAlerts.find(a => a.id === simDropBtn.dataset.simulateDrop);
+          if (alertObj) {
+            const p = state.products.find(x => x.id === alertObj.productId);
+            const best = getBestStore(p);
+            best.price = Math.max(20, alertObj.targetPrice - best.shipping);
+            alertObj.triggered = true;
+            saveState();
+            renderAlertsModal();
+            renderCatalog();
+            showToast(`Price dropped on ${p.brand}! Now ${formatCurrency(alertObj.targetPrice)} at ${best.name}`, 'success');
+          }
+          return;
+        }
+
+        // Remove Price Alert
+        const remAlertBtn = e.target.closest('[data-remove-alert]');
+        if (remAlertBtn) {
+          state.priceAlerts = state.priceAlerts.filter(a => a.id !== remAlertBtn.dataset.removeAlert);
+          saveState();
+          updateHeaderBadges();
+          renderAlertsModal();
+          renderCatalog();
+          return;
+        }
+
+        // Toggle Preferred Category in Profile
+        const prefBtn = e.target.closest('[data-toggle-pref]');
+        if (prefBtn && state.user) {
+          const cat = prefBtn.dataset.togglePref;
+          const prefs = state.user.preferredCategories || [];
+          state.user.preferredCategories = prefs.includes(cat) ? prefs.filter(c => c !== cat) : [...prefs, cat];
+          saveState();
+          renderAccountModal();
+          renderRecommendations();
+          showToast('Recommendation preferences updated!', 'success');
+          return;
+        }
+
+        // Logout Button
+        if (e.target.id === 'logoutBtn') {
+          state.user = null;
+          saveState();
+          updateHeaderBadges();
+          renderAccountModal();
+          renderRecommendations();
+          showToast('Signed out safely.', 'info');
+        }
+      });
+
+      // Delegated Change Events (Brand Checkboxes & Shopping List Checkboxes)
+      document.addEventListener('change', (e) => {
+        if (e.target.classList.contains('brand-checkbox')) {
+          const brand = e.target.value;
+          if (e.target.checked) state.selectedBrands.add(brand);
+          else state.selectedBrands.delete(brand);
+          triggerApiSyncAndRender();
+          return;
+        }
+
+        if (e.target.dataset.toggleListItem) {
+          const [lid, pid] = e.target.dataset.toggleListItem.split(':');
+          const list = state.shoppingLists.find(l => l.id === lid);
+          const item = list && list.items.find(i => i.productId === pid);
+          if (item) {
+            item.checked = e.target.checked;
+            saveState();
+            renderListsModal();
+          }
+        }
+      });
+
+      // Delegated Submit Events (Auth Form & Verified Review Form)
+      document.addEventListener('submit', (e) => {
+        if (e.target.id === 'authForm') {
+          e.preventDefault();
+          const name = document.getElementById('authNameInput').value.trim();
+          const email = document.getElementById('authEmailInput').value.trim();
+          const password = document.getElementById('authPasswordInput') ? document.getElementById('authPasswordInput').value : 'SecretPass#2026';
+          state.user = { name, email, preferredCategories: ['Laptops', 'Home & Eco'] };
+          saveState();
+          updateHeaderBadges();
+          renderAccountModal();
+          renderRecommendations();
+          showToast(`Welcome to ShopSmart, ${name}!`, 'success');
+
+          // Async sync with Node.js backend if online
+          if (isBackendOnline) {
+            fetch(`${API_BASE}/auth/register`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, email, password, preferredCategories: state.user.preferredCategories })
+            }).then(r => r.json()).then(res => {
+              if (res.token) localStorage.setItem('shopsmart_token', res.token);
+            }).catch(err => console.warn('Backend sync auth note:', err));
+          }
+          return;
+        }
+
+        if (e.target.id === 'addReviewForm') {
+          e.preventDefault();
+          const pid = e.target.dataset.productId;
+          const rating = Number(document.getElementById('reviewRatingInput').value);
+          const comment = document.getElementById('reviewCommentInput').value.trim();
+          const p = state.products.find(x => x.id === pid);
+          if (!p || !comment) return;
+
+          const author = state.user ? state.user.name : 'Verified Guest';
+          const today = new Date().toISOString().split('T')[0];
+          p.reviews.unshift({ user: author, rating, verified: true, date: today, comment });
+          saveState();
+          openProductModal(pid);
+          renderCatalog();
+          showToast('Thank you! Your verified review has been published.', 'success');
+
+          // Async sync with Node.js backend if online
+          if (isBackendOnline) {
+            fetch(`${API_BASE}/products/${pid}/reviews`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ user: author, rating, comment })
+            }).catch(err => console.warn('Backend sync review note:', err));
+          }
+        }
+      });
+    }
+
+    function resetAllFilters() {
+      state.searchQuery = '';
+      state.selectedCategory = 'All';
+      state.selectedBrands.clear();
+      state.maxPrice = 2000;
+      state.minRating = 0;
+      state.inStockOnly = false;
+      state.ecoOnly = false;
+      state.nicheOnly = false;
+      state.sortBy = 'relevance';
+
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('maxPriceSlider').value = 2000;
+      document.getElementById('priceRangeLabel').textContent = '$2,000';
+      document.getElementById('minRatingSelect').value = '0';
+      document.getElementById('inStockOnlyToggle').checked = false;
+      document.getElementById('ecoOnlyToggle').checked = false;
+      document.getElementById('nicheStoreToggle').checked = false;
+      document.getElementById('sortSelect').value = 'relevance';
+
+      renderCategoryPills();
+      renderBrandFilters();
+      renderCatalog();
+    }
+
+    function initMobileMenu() {
+      const toggleBtn = document.getElementById('mobileMenuToggleBtn');
+      const drawer = document.getElementById('mobileNavDrawer');
+      const closeBtn = document.getElementById('closeMobileNavBtn');
+      if (!toggleBtn || !drawer) return;
+
+      function openDrawer() {
+        drawer.classList.remove('hidden');
+        drawer.setAttribute('aria-hidden', 'false');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeDrawer() {
+        drawer.classList.add('hidden');
+        drawer.setAttribute('aria-hidden', 'true');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        if (drawer.classList.contains('hidden')) openDrawer();
+        else closeDrawer();
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', (e) => {
+        if (e.target === drawer) closeDrawer();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
+          closeDrawer();
+          toggleBtn.focus();
+        }
+      });
+    }
+
+    function initUrlSearch() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q');
+      if (q) {
+        state.searchQuery = q;
+        const input = document.getElementById('globalSearchInput');
+        if (input) input.value = q;
+        const clearBtn = document.getElementById('clearSearchBtn');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+      }
+    }
+
+    // ==================== 14. INITIALIZE APPLICATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initUrlSearch();
+      initMobileMenu();
+      renderCategoryPills();
+      renderBrandFilters();
+      renderRecommendations();
+      renderCatalog();
+      updateHeaderBadges();
+      attachEvents();
+      checkBackendStatus();
+      setInterval(checkBackendStatus, 15000);
+    });
+  </script>
+</body>
+</html>

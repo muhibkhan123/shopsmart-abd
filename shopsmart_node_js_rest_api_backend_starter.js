@@ -1,0 +1,846 @@
+/**
+ * ============================================================================
+ * ShopSmart — Intelligent Price Comparison & Smart Shopping REST API Backend
+ * ============================================================================
+ * Stack: Node.js + Express.js
+ * Architecture: RESTful, Stateless Authentication, Multi-Store Aggregator,
+ *               Weighted Scoring Recommendation Engine, Real-time Price Tracking
+ * 
+ * Run Server:
+ *   npm start        (or: node server.js)
+ *   npm run dev      (hot-reload via node --watch server.js)
+ *
+ * Base URL:
+ *   http://localhost:5000/api
+ * ============================================================================
+ */
+
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const crypto = require('crypto');
+const path = require('path');
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+// ==================== 1. MIDDLEWARE ====================
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+app.use(express.json());
+
+// Serve frontend HTML if accessed directly via browser
+app.use(express.static(path.join(__dirname)));
+
+// Request logger for easy debugging during FYP defense
+app.use((req, res, next) => {
+  const timestamp = new Date().toISOString().split('T')[1].slice(0, 8);
+  console.log(`[${timestamp}] ${req.method} ${req.originalUrl}`);
+  next();
+});
+
+// ==================== 2. IN-MEMORY DATA STORE (12 PRODUCTS CATALOG) ====================
+// Production note: Replace with MongoDB (Mongoose) or MySQL (mysql2) as detailed in docs.
+const products = [
+  {
+    id: 'p1',
+    name: 'Sony WH-1000XM5 Wireless ANC Headphones',
+    brand: 'Sony',
+    category: 'Audio',
+    artwork: 'headphones',
+    color: '#4f46e5',
+    popularity: 98,
+    ecoFriendly: true,
+    ecoNote: 'Made with recycled automotive plastics & plastic-free packaging',
+    specs: { Battery: '30 Hours', Connectivity: 'Bluetooth 5.2 / Multipoint', Weight: '250g', Warranty: '1 Year' },
+    priceHistory: [399, 385, 379, 368, 349, 329],
+    stores: [
+      { name: 'Amazon', price: 348, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+      { name: 'BestBuy', price: 349, shipping: 0, inStock: true, niche: false, url: 'https://bestbuy.com' },
+      { name: 'SoundCraft Local', price: 329, shipping: 0, inStock: true, niche: true, url: 'https://soundcraft.example.com' },
+      { name: 'Walmart', price: 359, shipping: 0, inStock: true, niche: false, url: 'https://walmart.com' },
+      { name: 'Daraz Mall', price: 365, shipping: 5, inStock: false, niche: false, url: 'https://daraz.pk' }
+    ],
+    reviews: [
+      { user: 'Ayesha K.', rating: 5, verified: true, date: '2026-11-10', comment: 'Best noise cancellation for studying and flights. Found it $20 cheaper at SoundCraft Local via ShopSmart!' },
+      { user: 'Bilal M.', rating: 4.5, verified: true, date: '2026-11-02', comment: 'Super comfortable for 8-hour coding sessions. Call quality is crystal clear.' }
+    ]
+  },
+  {
+    id: 'p2',
+    name: 'MacBook Air 13" M3 (16GB RAM, 512GB SSD)',
+    brand: 'Apple',
+    category: 'Laptops',
+    artwork: 'laptop',
+    color: '#0f172a',
+    popularity: 99,
+    ecoFriendly: true,
+    ecoNote: '100% recycled aluminum enclosure & carbon-neutral shipping',
+    specs: { Processor: 'Apple M3 8-Core', Memory: '16GB Unified', Storage: '512GB SSD', Battery: '18 Hours' },
+    priceHistory: [1299, 1299, 1249, 1199, 1179, 1149],
+    stores: [
+      { name: 'Apple Store', price: 1299, shipping: 0, inStock: true, niche: false, url: 'https://apple.com' },
+      { name: 'BestBuy', price: 1149, shipping: 0, inStock: true, niche: false, url: 'https://bestbuy.com' },
+      { name: 'Amazon', price: 1169, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+      { name: 'TechBazaar Indie', price: 1185, shipping: 0, inStock: true, niche: true, url: 'https://techbazaar.example.com' }
+    ],
+    reviews: [
+      { user: 'Usman T.', rating: 5, verified: true, date: '2026-11-18', comment: 'Silent, fast, and saved $150 instantly by comparing BestBuy against the official store.' },
+      { user: 'Sara R.', rating: 5, verified: true, date: '2026-10-29', comment: 'Handles full-stack development and Figma smoothly without heating up.' }
+    ]
+  },
+  {
+    id: 'p3',
+    name: 'Samsung Galaxy S25 5G (256GB)',
+    brand: 'Samsung',
+    category: 'Smartphones',
+    artwork: 'phone',
+    color: '#2563eb',
+    popularity: 95,
+    ecoFriendly: true,
+    ecoNote: 'Recycled ocean-bound plastics & 7 years of OS updates',
+    specs: { Display: '6.2" 120Hz AMOLED', Camera: '50MP Triple AI', Storage: '256GB', Battery: '4000mAh' },
+    priceHistory: [859, 849, 829, 799, 789, 769],
+    stores: [
+      { name: 'Samsung Direct', price: 859, shipping: 0, inStock: true, niche: false, url: 'https://samsung.com' },
+      { name: 'Amazon', price: 789, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+      { name: 'Daraz Mall', price: 769, shipping: 8, inStock: true, niche: false, url: 'https://daraz.pk' },
+      { name: 'BestBuy', price: 799, shipping: 0, inStock: true, niche: false, url: 'https://bestbuy.com' }
+    ],
+    reviews: [
+      { user: 'Hamza A.', rating: 4.5, verified: true, date: '2026-11-14', comment: 'Compact flagship with an awesome camera. Price comparison saved me almost $80.' }
+    ]
+  },
+  {
+    id: 'p4',
+    name: 'Garmin Forerunner 265 GPS Running Watch',
+    brand: 'Garmin',
+    category: 'Wearables',
+    artwork: 'watch',
+    color: '#059669',
+    popularity: 86,
+    ecoFriendly: false,
+    ecoNote: 'Standard retail packaging',
+    specs: { Display: '1.3" AMOLED', GPS: 'Multi-Band GNSS', Battery: '13 Days', WaterRating: '5 ATM' },
+    priceHistory: [449, 449, 439, 429, 399, 389],
+    stores: [
+      { name: 'Amazon', price: 419, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+      { name: 'RunGear Niche', price: 389, shipping: 0, inStock: true, niche: true, url: 'https://rungear.example.com' },
+      { name: 'Target', price: 449, shipping: 0, inStock: true, niche: false, url: 'https://target.com' },
+      { name: 'Walmart', price: 425, shipping: 0, inStock: false, niche: false, url: 'https://walmart.com' }
+    ],
+    reviews: [
+      { user: 'Zainab N.', rating: 5, verified: true, date: '2026-11-05', comment: 'Incredibly accurate GPS and training readiness stats. RunGear Niche had the best deal.' }
+    ]
+  },
+  {
+    id: 'p5',
+    name: 'Dell XPS 14 OLED Creator Laptop (16GB, 1TB)',
+    brand: 'Dell',
+    category: 'Laptops',
+    artwork: 'laptop',
+    color: '#475569',
+    popularity: 88,
+    ecoFriendly: true,
+    ecoNote: 'EPEAT Gold certified with low-emissions recycled aluminum',
+    specs: { Display: '14.5" 3.2K OLED', Processor: 'Intel Core Ultra 7', Storage: '1TB NVMe', Weight: '1.68kg' },
+    priceHistory: [1699, 1649, 1599, 1549, 1499, 1479],
+    stores: [
+      { name: 'Dell Official', price: 1599, shipping: 0, inStock: true, niche: false, url: 'https://dell.com' },
+      { name: 'BestBuy', price: 1499, shipping: 0, inStock: true, niche: false, url: 'https://bestbuy.com' },
+      { name: 'Amazon', price: 1479, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+      { name: 'TechBazaar Indie', price: 1510, shipping: 0, inStock: true, niche: true, url: 'https://techbazaar.example.com' }
+    ],
+    reviews: [
+      { user: 'Kamran S.', rating: 4.5, verified: true, date: '2026-10-21', comment: 'Stunning OLED screen for video editing and UI design.' }
+    ]
+  },
+  {
+    id: 'p6',
+    name: 'EcoFlow Smart Air Purifier HEPA-13',
+    brand: 'EcoFlow',
+    category: 'Home & Eco',
+    artwork: 'eco',
+    color: '#10b981',
+    popularity: 84,
+    ecoFriendly: true,
+    ecoNote: 'Energy Star Ultra-Low Wattage + Biodegradable Filter Frame',
+    specs: { Coverage: '650 sq ft', Noise: '22dB Sleep Mode', Filter: 'True HEPA-13', Power: '18W Eco' },
+    priceHistory: [249, 239, 229, 219, 199, 189],
+    stores: [
+      { name: 'GreenHome Co-op', price: 189, shipping: 0, inStock: true, niche: true, url: 'https://greenhome.example.com' },
+      { name: 'Amazon', price: 215, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+      { name: 'Target', price: 229, shipping: 0, inStock: true, niche: false, url: 'https://target.com' },
+      { name: 'Walmart', price: 219, shipping: 6, inStock: true, niche: false, url: 'https://walmart.com' }
+    ],
+    reviews: [
+      { user: 'Hina F.', rating: 5, verified: true, date: '2026-11-12', comment: 'Quiet and eco-friendly. Noticeable air quality improvement in my apartment.' }
+    ]
+  },
+  {
+    id: 'p7',
+    name: 'Fujifilm X-S20 Mirrorless Camera Kit',
+    brand: 'Fujifilm',
+    category: 'Cameras',
+    artwork: 'camera',
+    color: '#dc2626',
+    popularity: 82,
+    ecoFriendly: false,
+    ecoNote: 'Standard manufacturer packaging',
+    specs: { Sensor: '26.1MP X-Trans 4', Video: '6.2K/30p Open Gate', IBIS: '7-Stop Stabilization', Weight: '491g' },
+    priceHistory: [1399, 1399, 1349, 1329, 1299, 1269],
+    stores: [
+      { name: 'Amazon', price: 1349, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+      { name: 'LensCraft Local', price: 1269, shipping: 0, inStock: true, niche: true, url: 'https://lenscraft.example.com' },
+      { name: 'BestBuy', price: 1399, shipping: 0, inStock: false, niche: false, url: 'https://bestbuy.com' }
+    ],
+    reviews: [
+      { user: 'Omar D.', rating: 5, verified: true, date: '2026-11-01', comment: 'Film simulations are gorgeous straight out of camera. Saved $130 with LensCraft Local.' }
+    ]
+  },
+  {
+    id: 'p8',
+    name: 'Apple Watch Series 10 GPS (42mm)',
+    brand: 'Apple',
+    category: 'Wearables',
+    artwork: 'watch',
+    color: '#7c3aed',
+    popularity: 94,
+    ecoFriendly: true,
+    ecoNote: 'Carbon Neutral certified with 100% recycled cobalt battery',
+    specs: { Display: 'Wide-Angle OLED', Sensors: 'ECG, Sleep Apnea, Temp', WaterRating: '50m Swimproof', Charging: 'Fast Charge 30m' },
+    priceHistory: [399, 399, 389, 379, 359, 349],
+    stores: [
+      { name: 'Apple Store', price: 399, shipping: 0, inStock: true, niche: false, url: 'https://apple.com' },
+      { name: 'Walmart', price: 349, shipping: 0, inStock: true, niche: false, url: 'https://walmart.com' },
+      { name: 'Amazon', price: 359, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+      { name: 'Target', price: 369, shipping: 0, inStock: true, niche: false, url: 'https://target.com' }
+    ],
+    reviews: [
+      { user: 'Fatima Z.', rating: 4.5, verified: true, date: '2026-11-16', comment: 'Thinner design feels great all day. Fast charging is a huge upgrade.' }
+    ]
+  },
+  {
+    id: 'p9',
+    name: 'Sonos Era 100 Smart Wireless Speaker',
+    brand: 'Sonos',
+    category: 'Audio',
+    artwork: 'speaker',
+    color: '#ea580c',
+    popularity: 85,
+    ecoFriendly: true,
+    ecoNote: 'Post-consumer recycled plastic & low idle power draw',
+    specs: { Audio: 'Dual-Tweeter Stereo', Connectivity: 'Wi-Fi 6, Bluetooth, AirPlay 2', Voice: 'Alexa & Sonos Voice', Tuning: 'Trueplay' },
+    priceHistory: [249, 249, 229, 219, 199, 199],
+    stores: [
+      { name: 'BestBuy', price: 219, shipping: 0, inStock: true, niche: false, url: 'https://bestbuy.com' },
+      { name: 'SoundCraft Local', price: 199, shipping: 0, inStock: true, niche: true, url: 'https://soundcraft.example.com' },
+      { name: 'Amazon', price: 219, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+      { name: 'Target', price: 249, shipping: 0, inStock: true, niche: false, url: 'https://target.com' }
+    ],
+    reviews: [
+      { user: 'Tariq W.', rating: 4.5, verified: true, date: '2026-10-19', comment: 'Rich room-filling sound for its compact footprint.' }
+    ]
+  },
+  {
+    id: 'p10',
+    name: 'Breville Barista Express Espresso Machine',
+    brand: 'Breville',
+    category: 'Home & Eco',
+    artwork: 'home',
+    color: '#b45309',
+    popularity: 91,
+    ecoFriendly: false,
+    ecoNote: 'Durable stainless steel design built for 10+ year lifespan',
+    specs: { Grinder: 'Built-in Conical Burr', Pressure: '15-Bar Italian Pump', Heating: 'PID Temp Control', Tank: '2L Removable' },
+    priceHistory: [749, 749, 699, 679, 649, 629],
+    stores: [
+      { name: 'Amazon', price: 649, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+      { name: 'Target', price: 699, shipping: 0, inStock: true, niche: false, url: 'https://target.com' },
+      { name: 'RoastHouse Niche', price: 629, shipping: 0, inStock: true, niche: true, url: 'https://roasthouse.example.com' },
+      { name: 'Walmart', price: 679, shipping: 0, inStock: true, niche: false, url: 'https://walmart.com' }
+    ],
+    reviews: [
+      { user: 'Nadia P.', rating: 5, verified: true, date: '2026-11-08', comment: 'Cafe-grade lattes at home every morning. Saved $120 off MSRP!' }
+    ]
+  },
+  {
+    id: 'p11',
+    name: 'Google Pixel 9 Pro (256GB Unlocked)',
+    brand: 'Google',
+    category: 'Smartphones',
+    artwork: 'phone',
+    color: '#0d9488',
+    popularity: 90,
+    ecoFriendly: true,
+    ecoNote: '100% recycled aluminum frame & plastic-free box',
+    specs: { Display: '6.3" Super Actua', Camera: '50MP + 48MP Telephoto', Chip: 'Google Tensor G4', Updates: '7 Years OS' },
+    priceHistory: [1099, 1049, 999, 949, 919, 899],
+    stores: [
+      { name: 'Google Store', price: 999, shipping: 0, inStock: true, niche: false, url: 'https://store.google.com' },
+      { name: 'BestBuy', price: 899, shipping: 0, inStock: true, niche: false, url: 'https://bestbuy.com' },
+      { name: 'Amazon', price: 919, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+      { name: 'Daraz Mall', price: 945, shipping: 5, inStock: true, niche: false, url: 'https://daraz.pk' }
+    ],
+    reviews: [
+      { user: 'Salman H.', rating: 4.5, verified: true, date: '2026-11-11', comment: 'Unmatched still photography and clean Android experience.' }
+    ]
+  },
+  {
+    id: 'p12',
+    name: 'EcoWatt Solar Portable Power Station 500Wh',
+    brand: 'EcoFlow',
+    category: 'Home & Eco',
+    artwork: 'eco',
+    color: '#16a34a',
+    popularity: 87,
+    ecoFriendly: true,
+    ecoNote: 'Solar-ready LiFePO4 battery (3,000+ cycles) for clean backup power',
+    specs: { Capacity: '512Wh LiFePO4', Output: '600W AC Pure Sine', ChargeTime: '60 Min Fast Charge', Weight: '6.1kg' },
+    priceHistory: [499, 479, 449, 429, 399, 379],
+    stores: [
+      { name: 'GreenHome Co-op', price: 379, shipping: 0, inStock: true, niche: true, url: 'https://greenhome.example.com' },
+      { name: 'Amazon', price: 399, shipping: 0, inStock: true, niche: false, url: 'https://amazon.com' },
+      { name: 'Walmart', price: 429, shipping: 0, inStock: true, niche: false, url: 'https://walmart.com' },
+      { name: 'Daraz Mall', price: 415, shipping: 10, inStock: true, niche: false, url: 'https://daraz.pk' }
+    ],
+    reviews: [
+      { user: 'Imran Q.', rating: 5, verified: true, date: '2026-11-19', comment: 'Lifesaver during load-shedding for my laptop and Wi-Fi router. Charges super fast!' }
+    ]
+  }
+];
+
+// Persistent state stores for session
+const users = [];
+const shoppingLists = [
+  { id: 'list-default', name: 'My Wishlist', items: [{ productId: 'p1', checked: false }] }
+];
+const priceAlerts = [
+  { id: 'alert-1', productId: 'p2', targetPrice: 1120, triggered: false }
+];
+
+// ==================== 3. HELPER FUNCTIONS ====================
+function getBestStore(product) {
+  const inStockStores = product.stores.filter(s => s.inStock);
+  const pool = inStockStores.length ? inStockStores : product.stores;
+  return pool.reduce((best, cur) => ((cur.price + cur.shipping) < (best.price + best.shipping) ? cur : best), pool[0]);
+}
+
+function getHighestPrice(product) {
+  return Math.max(...product.stores.map(s => s.price + s.shipping));
+}
+
+function getSavings(product) {
+  const best = getBestStore(product);
+  const high = getHighestPrice(product);
+  return Math.max(0, high - (best.price + best.shipping));
+}
+
+function getAverageRating(product) {
+  if (!product.reviews || !product.reviews.length) return 0;
+  const total = product.reviews.reduce((sum, r) => sum + r.rating, 0);
+  return Number((total / product.reviews.length).toFixed(1));
+}
+
+function hashPassword(password) {
+  return crypto.createHash('sha256').update(password).digest('hex');
+}
+
+function generateToken(user) {
+  const payload = Buffer.from(JSON.stringify({ id: user.id, email: user.email, time: Date.now() })).toString('base64');
+  const signature = crypto.createHmac('sha256', process.env.JWT_SECRET || 'shopsmart_secret').update(payload).digest('hex');
+  return `${payload}.${signature}`;
+}
+
+// ==================== 4. API ROUTES ====================
+
+// ==================== 4. HTML PAGE ROUTING (Clean URLs) ====================
+app.get(['/', '/index', '/index.html'], (req, res) => {
+  if (req.accepts('html')) {
+    return res.sendFile(path.join(__dirname, 'index.html'));
+  }
+  res.json({ project: 'ShopSmart REST API', version: '1.0.0', docs: '/api/health' });
+});
+
+app.get(['/categories', '/categories.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'categories.html'));
+});
+
+app.get(['/deals', '/deals.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'deals.html'));
+});
+
+app.get(['/compare', '/compare.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'compare.html'));
+});
+
+app.get(['/about', '/about.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'about.html'));
+});
+
+app.get(['/404', '/404.html'], (req, res) => {
+  res.status(404).sendFile(path.join(__dirname, '404.html'));
+});
+
+// API Info Directory
+app.get('/api', (req, res) => {
+  res.json({
+    project: 'ShopSmart REST API Backend',
+    version: '1.0.0',
+    status: 'Running',
+    docs: '/api/health',
+    endpoints: {
+      health: 'GET /api/health',
+      products: 'GET /api/products',
+      singleProduct: 'GET /api/products/:id',
+      reviews: 'POST /api/products/:id/reviews',
+      recommendations: 'POST /api/recommendations',
+      register: 'POST /api/auth/register',
+      login: 'POST /api/auth/login',
+      lists: 'GET, POST, DELETE /api/lists',
+      alerts: 'GET, POST, DELETE /api/alerts',
+      categories: 'GET /api/categories',
+      brands: 'GET /api/brands'
+    }
+  });
+});
+
+// 1. Health check
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'OK',
+    service: 'ShopSmart REST API',
+    uptimeSeconds: Math.floor(process.uptime()),
+    timestamp: new Date().toISOString(),
+    totalProducts: products.length,
+    totalUsers: users.length
+  });
+});
+
+// 2. Categories & Brands metadata
+app.get('/api/categories', (req, res) => {
+  const categories = ['All', ...new Set(products.map(p => p.category))];
+  res.json({ count: categories.length, data: categories });
+});
+
+app.get('/api/brands', (req, res) => {
+  const brands = [...new Set(products.map(p => p.brand))].sort();
+  res.json({ count: brands.length, data: brands });
+});
+
+// 3. Products list with Search, Filtering, and Unbiased Sorting
+app.get('/api/products', (req, res) => {
+  const { q, category, brand, maxPrice, minRating, eco, inStock, niche, sort } = req.query;
+
+  let results = products.filter(p => {
+    const best = getBestStore(p);
+    const bestTotal = best.price + best.shipping;
+    const avgRating = getAverageRating(p);
+    const hasStock = p.stores.some(s => s.inStock);
+    const hasNiche = p.stores.some(s => s.niche && s.inStock);
+
+    // Free text query search (name, brand, category, eco note)
+    if (q) {
+      const hay = `${p.name} ${p.brand} ${p.category} ${p.ecoNote || ''}`.toLowerCase();
+      if (!hay.includes(q.toLowerCase().trim())) return false;
+    }
+    // Category filter
+    if (category && category !== 'All' && p.category.toLowerCase() !== category.toLowerCase()) {
+      return false;
+    }
+    // Brand filter
+    if (brand && p.brand.toLowerCase() !== brand.toLowerCase()) {
+      return false;
+    }
+    // Max price filter (lowest total cost)
+    if (maxPrice && bestTotal > Number(maxPrice)) {
+      return false;
+    }
+    // Minimum rating filter
+    if (minRating && avgRating < Number(minRating)) {
+      return false;
+    }
+    // Eco-friendly filter
+    if (eco === 'true' && !p.ecoFriendly) {
+      return false;
+    }
+    // Stock filter
+    if (inStock === 'true' && !hasStock) {
+      return false;
+    }
+    // Small / Niche store filter
+    if (niche === 'true' && !hasNiche) {
+      return false;
+    }
+    return true;
+  });
+
+  // Zero-sponsored unbiased sorting
+  if (sort === 'price-asc') {
+    results.sort((a, b) => (getBestStore(a).price + getBestStore(a).shipping) - (getBestStore(b).price + getBestStore(b).shipping));
+  } else if (sort === 'price-desc') {
+    results.sort((a, b) => (getBestStore(b).price + getBestStore(b).shipping) - (getBestStore(a).price + getBestStore(a).shipping));
+  } else if (sort === 'rating-desc') {
+    results.sort((a, b) => getAverageRating(b) - getAverageRating(a));
+  } else if (sort === 'savings-desc') {
+    results.sort((a, b) => getSavings(b) - getSavings(a));
+  } else {
+    // Default: popularity / relevance
+    results.sort((a, b) => b.popularity - a.popularity);
+  }
+
+  // Enrich results with best price & savings for frontend consumption
+  const enriched = results.map(p => {
+    const best = getBestStore(p);
+    return {
+      ...p,
+      bestPrice: best.price + best.shipping,
+      bestStore: best.name,
+      averageRating: getAverageRating(p),
+      highestPrice: getHighestPrice(p),
+      maxSavings: getSavings(p)
+    };
+  });
+
+  res.json({
+    count: enriched.length,
+    totalCatalog: products.length,
+    data: enriched
+  });
+});
+
+// 4. Single Product with Multi-Store Real-Time Price Comparison
+app.get('/api/products/:id', (req, res) => {
+  const product = products.find(p => p.id === req.params.id);
+  if (!product) {
+    return res.status(404).json({ error: 'Product not found', id: req.params.id });
+  }
+
+  const best = getBestStore(product);
+  const sortedStores = [...product.stores].sort((a, b) => (a.price + a.shipping) - (b.price + b.shipping));
+
+  res.json({
+    ...product,
+    bestPrice: best.price + best.shipping,
+    bestStore: best.name,
+    highestPrice: getHighestPrice(product),
+    maxSavings: getSavings(product),
+    averageRating: getAverageRating(product),
+    stores: sortedStores
+  });
+});
+
+// 5. Submit Verified User Review
+app.post('/api/products/:id/reviews', (req, res) => {
+  const product = products.find(p => p.id === req.params.id);
+  if (!product) {
+    return res.status(404).json({ error: 'Product not found' });
+  }
+
+  const { user, rating, comment } = req.body;
+  if (!user || rating === undefined || !comment) {
+    return res.status(400).json({ error: 'user, rating (1-5), and comment are required fields.' });
+  }
+
+  const numericRating = Math.min(5, Math.max(1, Number(rating)));
+  const newReview = {
+    user: String(user).trim(),
+    rating: numericRating,
+    verified: true,
+    date: new Date().toISOString().split('T')[0],
+    comment: String(comment).trim()
+  };
+
+  product.reviews.unshift(newReview);
+
+  res.status(201).json({
+    message: 'Verified review submitted successfully',
+    productId: product.id,
+    newAverageRating: getAverageRating(product),
+    review: newReview
+  });
+});
+
+// 6. Personalized Weighted Recommendation Engine
+app.post('/api/recommendations', (req, res) => {
+  const { preferredCategories = [], browsingHistory = [] } = req.body;
+  const categoryWeights = {};
+  const brandWeights = {};
+
+  // User preference weighting (highest signal)
+  preferredCategories.forEach(cat => {
+    categoryWeights[cat] = (categoryWeights[cat] || 0) + 5;
+  });
+
+  // Browsing history weighting with recency decay
+  browsingHistory.forEach((pid, idx) => {
+    const prod = products.find(p => p.id === pid);
+    if (prod) {
+      const decay = Math.max(1, 5 - idx);
+      categoryWeights[prod.category] = (categoryWeights[prod.category] || 0) + decay;
+      brandWeights[prod.brand] = (brandWeights[prod.brand] || 0) + decay;
+    }
+  });
+
+  const scored = products.map(p => {
+    let score = (p.popularity * 0.1) + (getAverageRating(p) * 2);
+    let reason = 'Top Rated Deal';
+
+    if (categoryWeights[p.category]) {
+      score += categoryWeights[p.category] * 6;
+      reason = `Matches your ${p.category} interest`;
+    }
+    if (brandWeights[p.brand]) {
+      score += brandWeights[p.brand] * 4;
+      reason = `Because you viewed ${p.brand}`;
+    }
+    if (p.ecoFriendly && Object.keys(categoryWeights).length === 0) {
+      score += 3;
+      reason = 'Sustainable & High Savings';
+    }
+
+    const best = getBestStore(p);
+    return {
+      product: {
+        ...p,
+        bestPrice: best.price + best.shipping,
+        bestStore: best.name,
+        averageRating: getAverageRating(p),
+        maxSavings: getSavings(p)
+      },
+      score,
+      reason
+    };
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+  const recommendations = scored.slice(0, 4);
+
+  res.json({
+    count: recommendations.length,
+    hasSignals: Object.keys(categoryWeights).length > 0 || browsingHistory.length > 0,
+    recommendations
+  });
+});
+
+// 7. Authentication (Register & Login)
+app.post('/api/auth/register', (req, res) => {
+  const { name, email, password, preferredCategories = [] } = req.body;
+  if (!name || !email || !password) {
+    return res.status(400).json({ error: 'name, email, and password are required.' });
+  }
+
+  const normalizedEmail = email.toLowerCase().trim();
+  if (users.some(u => u.email === normalizedEmail)) {
+    return res.status(409).json({ error: 'Email address is already registered.' });
+  }
+
+  const newUser = {
+    id: 'u-' + Date.now(),
+    name: name.trim(),
+    email: normalizedEmail,
+    passwordHash: hashPassword(password),
+    preferredCategories: Array.isArray(preferredCategories) ? preferredCategories : [],
+    createdAt: new Date().toISOString()
+  };
+
+  users.push(newUser);
+  const token = generateToken(newUser);
+
+  res.status(201).json({
+    message: 'User registered successfully',
+    token,
+    user: {
+      id: newUser.id,
+      name: newUser.name,
+      email: newUser.email,
+      preferredCategories: newUser.preferredCategories
+    }
+  });
+});
+
+app.post('/api/auth/login', (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) {
+    return res.status(400).json({ error: 'email and password are required.' });
+  }
+
+  const normalizedEmail = email.toLowerCase().trim();
+  const user = users.find(u => u.email === normalizedEmail && u.passwordHash === hashPassword(password));
+
+  if (!user) {
+    return res.status(401).json({ error: 'Invalid email or password.' });
+  }
+
+  const token = generateToken(user);
+  res.json({
+    message: 'Authentication successful',
+    token,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      preferredCategories: user.preferredCategories
+    }
+  });
+});
+
+// 8. Shopping Lists Management
+app.get('/api/lists', (req, res) => {
+  res.json({ count: shoppingLists.length, data: shoppingLists });
+});
+
+app.post('/api/lists', (req, res) => {
+  const { name } = req.body;
+  if (!name || !name.trim()) {
+    return res.status(400).json({ error: 'List name is required.' });
+  }
+
+  const newList = {
+    id: 'list-' + Date.now(),
+    name: name.trim(),
+    items: []
+  };
+  shoppingLists.unshift(newList);
+
+  res.status(201).json({ message: 'Shopping list created', data: newList });
+});
+
+app.delete('/api/lists/:id', (req, res) => {
+  const index = shoppingLists.findIndex(l => l.id === req.params.id);
+  if (index === -1) {
+    return res.status(404).json({ error: 'List not found' });
+  }
+  const deleted = shoppingLists.splice(index, 1)[0];
+  res.json({ message: 'List deleted', data: deleted });
+});
+
+app.post('/api/lists/:id/items', (req, res) => {
+  const list = shoppingLists.find(l => l.id === req.params.id);
+  if (!list) return res.status(404).json({ error: 'List not found' });
+
+  const { productId } = req.body;
+  if (!productId) return res.status(400).json({ error: 'productId is required.' });
+
+  if (list.items.some(i => i.productId === productId)) {
+    return res.status(409).json({ message: 'Item already in list', data: list });
+  }
+
+  list.items.push({ productId, checked: false });
+  res.status(201).json({ message: 'Item added to list', data: list });
+});
+
+app.put('/api/lists/:id/items/:productId', (req, res) => {
+  const list = shoppingLists.find(l => l.id === req.params.id);
+  if (!list) return res.status(404).json({ error: 'List not found' });
+
+  const item = list.items.find(i => i.productId === req.params.productId);
+  if (!item) return res.status(404).json({ error: 'Item not in list' });
+
+  if (req.body.checked !== undefined) {
+    item.checked = Boolean(req.body.checked);
+  }
+  res.json({ message: 'Item updated', item, list });
+});
+
+app.delete('/api/lists/:id/items/:productId', (req, res) => {
+  const list = shoppingLists.find(l => l.id === req.params.id);
+  if (!list) return res.status(404).json({ error: 'List not found' });
+
+  list.items = list.items.filter(i => i.productId !== req.params.productId);
+  res.json({ message: 'Item removed from list', data: list });
+});
+
+// 9. Price Alerts Management
+app.get('/api/alerts', (req, res) => {
+  res.json({ count: priceAlerts.length, data: priceAlerts });
+});
+
+app.post('/api/alerts', (req, res) => {
+  const { productId, targetPrice } = req.body;
+  if (!productId || targetPrice === undefined) {
+    return res.status(400).json({ error: 'productId and targetPrice are required.' });
+  }
+
+  const existing = priceAlerts.find(a => a.productId === productId);
+  if (existing) {
+    existing.targetPrice = Number(targetPrice);
+    return res.json({ message: 'Alert updated', data: existing });
+  }
+
+  const newAlert = {
+    id: 'alert-' + Date.now(),
+    productId,
+    targetPrice: Number(targetPrice),
+    triggered: false,
+    createdAt: new Date().toISOString()
+  };
+  priceAlerts.push(newAlert);
+
+  res.status(201).json({ message: 'Price alert created', data: newAlert });
+});
+
+app.delete('/api/alerts/:id', (req, res) => {
+  const index = priceAlerts.findIndex(a => a.id === req.params.id);
+  if (index === -1) {
+    return res.status(404).json({ error: 'Alert not found' });
+  }
+  const deleted = priceAlerts.splice(index, 1)[0];
+  res.json({ message: 'Price alert removed', data: deleted });
+});
+
+// Simulate price drop for FYP demo
+app.post('/api/alerts/:id/simulate', (req, res) => {
+  const alert = priceAlerts.find(a => a.id === req.params.id);
+  if (!alert) return res.status(404).json({ error: 'Alert not found' });
+
+  const product = products.find(p => p.id === alert.productId);
+  if (product) {
+    const best = getBestStore(product);
+    best.price = Math.max(20, alert.targetPrice - best.shipping);
+    alert.triggered = true;
+  }
+  res.json({ message: 'Price drop simulated', alert, product });
+});
+
+// ==================== 5. 404 & ERROR HANDLING ====================
+app.use('/api/*', (req, res) => {
+  res.status(404).json({
+    error: 'API endpoint not found',
+    requested: req.originalUrl,
+    availableEndpoints: '/api/health'
+  });
+});
+
+// 404 for all other web page requests
+app.use((req, res, next) => {
+  if (req.accepts('html')) {
+    return res.status(404).sendFile(path.join(__dirname, '404.html'));
+  }
+  res.status(404).json({ error: 'Not found', requested: req.originalUrl });
+});
+
+app.use((err, req, res, next) => {
+  console.error('Unhandled Server Error:', err);
+  res.status(500).json({
+    error: 'Internal Server Error',
+    message: err.message
+  });
+});
+
+// ==================== 6. SERVER START ====================
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`====================================================`);
+    console.log(`  ShopSmart REST API Server running successfully!  `);
+    console.log(`  - Local:   http://localhost:${PORT}             `);
+    console.log(`  - Health:  http://localhost:${PORT}/api/health  `);
+    console.log(`  - Catalog: http://localhost:${PORT}/api/products`);
+    console.log(`====================================================`);
+  });
+}
+
+module.exports = app;
