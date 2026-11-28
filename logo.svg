@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Primary Brand Gradient -->
+    <linearGradient id="ss-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+
+    <!-- Secondary Accent Gradient -->
+    <linearGradient id="ss-accent" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+
+    <!-- Glow Filter -->
+    <filter id="ss-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#4f46e5" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Background Rounded Shield / Tile -->
+  <rect x="32" y="32" width="448" height="448" rx="112" fill="url(#ss-primary)" filter="url(#ss-glow)" />
+
+  <!-- Inner Soft Inset Overlay -->
+  <rect x="34" y="34" width="444" height="444" rx="110" fill="none" stroke="#ffffff" stroke-width="4" stroke-opacity="0.25" />
+
+  <!-- Shopping Bag Body with Dynamic Bottom Curve -->
+  <path d="M144 200 C144 176 164 160 188 160 L324 160 C348 160 368 176 368 200 L388 380 C390 404 370 424 346 424 L166 424 C142 424 122 404 124 380 Z" fill="#ffffff" fill-opacity="0.96" />
+
+  <!-- Shopping Bag Handles (Dual Loop) -->
+  <path d="M192 160 V124 C192 88.6 220.6 60 256 60 C291.4 60 320 88.6 320 124 V160" fill="none" stroke="#ffffff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Price Tag / Trend Chart Ribbon inside the Bag -->
+  <!-- Smart Upward Savings Arrow / Trend -->
+  <path d="M184 340 L236 288 L276 320 L336 250" fill="none" stroke="url(#ss-primary)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Arrow Head -->
+  <polyline points="296 250 336 250 336 290" fill="none" stroke="url(#ss-primary)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Verification Smart Radar Sparkle -->
+  <circle cx="340" cy="208" r="16" fill="url(#ss-accent)" />
+  <path d="M340 180 L340 236 M312 208 L368 208" stroke="#10b981" stroke-width="8" stroke-linecap="round" opacity="0.9" />
+
+  <!-- Lower Landed Cost Dots -->
+  <circle cx="184" cy="340" r="10" fill="#4f46e5" />
+  <circle cx="236" cy="288" r="10" fill="#6366f1" />
+  <circle cx="276" cy="320" r="10" fill="#10b981" />
+</svg>

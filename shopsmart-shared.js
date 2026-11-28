@@ -17,6 +17,7 @@ const SHOP_PRODUCTS = [
     brand: 'Sony',
     category: 'Audio',
     artwork: 'headphones',
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop&q=80',
     color: '#4f46e5',
     popularity: 98,
     ecoFriendly: true,
@@ -41,6 +42,7 @@ const SHOP_PRODUCTS = [
     brand: 'Apple',
     category: 'Laptops',
     artwork: 'laptop',
+    image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=700&auto=format&fit=crop&q=80',
     color: '#0f172a',
     popularity: 99,
     ecoFriendly: true,
@@ -64,6 +66,7 @@ const SHOP_PRODUCTS = [
     brand: 'Samsung',
     category: 'Smartphones',
     artwork: 'phone',
+    image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=700&auto=format&fit=crop&q=80',
     color: '#2563eb',
     popularity: 95,
     ecoFriendly: true,
@@ -86,6 +89,7 @@ const SHOP_PRODUCTS = [
     brand: 'Garmin',
     category: 'Wearables',
     artwork: 'watch',
+    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&auto=format&fit=crop&q=80',
     color: '#059669',
     popularity: 86,
     ecoFriendly: false,
@@ -108,6 +112,7 @@ const SHOP_PRODUCTS = [
     brand: 'Dell',
     category: 'Laptops',
     artwork: 'laptop',
+    image: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=700&auto=format&fit=crop&q=80',
     color: '#475569',
     popularity: 88,
     ecoFriendly: true,
@@ -130,6 +135,7 @@ const SHOP_PRODUCTS = [
     brand: 'EcoFlow',
     category: 'Home & Eco',
     artwork: 'eco',
+    image: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=700&auto=format&fit=crop&q=80',
     color: '#10b981',
     popularity: 84,
     ecoFriendly: true,
@@ -152,6 +158,7 @@ const SHOP_PRODUCTS = [
     brand: 'Fujifilm',
     category: 'Cameras',
     artwork: 'camera',
+    image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700&auto=format&fit=crop&q=80',
     color: '#dc2626',
     popularity: 82,
     ecoFriendly: false,
@@ -173,6 +180,7 @@ const SHOP_PRODUCTS = [
     brand: 'Apple',
     category: 'Wearables',
     artwork: 'watch',
+    image: 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=700&auto=format&fit=crop&q=80',
     color: '#7c3aed',
     popularity: 94,
     ecoFriendly: true,
@@ -195,6 +203,7 @@ const SHOP_PRODUCTS = [
     brand: 'Sonos',
     category: 'Audio',
     artwork: 'speaker',
+    image: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?w=700&auto=format&fit=crop&q=80',
     color: '#ea580c',
     popularity: 85,
     ecoFriendly: true,
@@ -217,6 +226,7 @@ const SHOP_PRODUCTS = [
     brand: 'Breville',
     category: 'Home & Eco',
     artwork: 'home',
+    image: 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=700&auto=format&fit=crop&q=80',
     color: '#b45309',
     popularity: 91,
     ecoFriendly: false,
@@ -239,6 +249,7 @@ const SHOP_PRODUCTS = [
     brand: 'Google',
     category: 'Smartphones',
     artwork: 'phone',
+    image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=700&auto=format&fit=crop&q=80',
     color: '#0d9488',
     popularity: 90,
     ecoFriendly: true,
@@ -261,6 +272,7 @@ const SHOP_PRODUCTS = [
     brand: 'EcoFlow',
     category: 'Home & Eco',
     artwork: 'eco',
+    image: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=700&auto=format&fit=crop&q=80',
     color: '#16a34a',
     popularity: 87,
     ecoFriendly: true,
@@ -375,8 +387,56 @@ function renderStars(rating) {
   return `<span class="text-amber-400 tracking-tight" aria-label="${rating} out of 5 stars">${'★'.repeat(full)}${half ? '★' : ''}<span class="text-slate-300 dark:text-slate-600">${'★'.repeat(empty)}</span></span>`;
 }
 
-// Vector Artwork Generator
-function getProductArtwork(type, accentColor) {
+// Real High-Resolution Product Photography
+const PRODUCT_IMAGES = {
+  p1: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop&q=80',
+  p2: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=700&auto=format&fit=crop&q=80',
+  p3: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=700&auto=format&fit=crop&q=80',
+  p4: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&auto=format&fit=crop&q=80',
+  p5: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=700&auto=format&fit=crop&q=80',
+  p6: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=700&auto=format&fit=crop&q=80',
+  p7: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700&auto=format&fit=crop&q=80',
+  p8: 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=700&auto=format&fit=crop&q=80',
+  p9: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?w=700&auto=format&fit=crop&q=80',
+  p10: 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=700&auto=format&fit=crop&q=80',
+  p11: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=700&auto=format&fit=crop&q=80',
+  p12: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=700&auto=format&fit=crop&q=80'
+};
+
+const TYPE_IMAGES = {
+  headphones: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop&q=80',
+  laptop: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=700&auto=format&fit=crop&q=80',
+  phone: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=700&auto=format&fit=crop&q=80',
+  watch: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&auto=format&fit=crop&q=80',
+  camera: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700&auto=format&fit=crop&q=80',
+  speaker: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?w=700&auto=format&fit=crop&q=80',
+  home: 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=700&auto=format&fit=crop&q=80',
+  eco: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=700&auto=format&fit=crop&q=80'
+};
+
+// Real Product Image with Fallback Vector Artwork Generator
+function getProductArtwork(typeOrId, accentColor = '#4f46e5', customImage = null, name = 'Product') {
+  let artType = 'home';
+  let color = accentColor;
+  let img = customImage;
+  let prodName = name;
+
+  if (typeof typeOrId === 'object' && typeOrId !== null) {
+    artType = typeOrId.artwork || 'home';
+    color = typeOrId.color || accentColor;
+    img = typeOrId.image || PRODUCT_IMAGES[typeOrId.id];
+    prodName = typeOrId.name || name;
+  } else if (typeof typeOrId === 'string') {
+    if (PRODUCT_IMAGES[typeOrId]) {
+      img = PRODUCT_IMAGES[typeOrId];
+    } else {
+      artType = typeOrId;
+      img = customImage || TYPE_IMAGES[typeOrId];
+    }
+  }
+
+  const finalImg = img || TYPE_IMAGES[artType] || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop&q=80';
+
   const icons = {
     headphones: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 13a8 8 0 0116 0v5a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3M4 13v5a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H4"/>`,
     laptop: `<rect x="3" y="4" width="18" height="12" rx="2"/><path stroke-linecap="round" d="M2 20h20"/>`,
@@ -387,11 +447,16 @@ function getProductArtwork(type, accentColor) {
     eco: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 22c4-4 8-7.5 8-13a8 8 0 10-16 0c0 5.5 4 9 8 13z"/><path stroke-linecap="round" d="M12 22V11"/>`,
     speaker: `<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="14" r="3.5"/><circle cx="12" cy="7.5" r="1"/>`
   };
+
   return `
-    <div class="w-full h-40 rounded-xl flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, ${accentColor}18 0%, ${accentColor}35 100%);">
-      <svg class="w-16 h-16 transition-transform duration-300 group-hover:scale-110" style="color: ${accentColor};" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-        ${icons[type] || icons.home}
-      </svg>
+    <div class="w-full h-44 rounded-2xl relative overflow-hidden bg-slate-100 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-800 flex items-center justify-center group/art shadow-sm">
+      <img src="${finalImg}" alt="${prodName}" loading="lazy" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover/art:scale-105" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+      <div class="hidden w-full h-full items-center justify-center absolute inset-0" style="background: linear-gradient(135deg, ${color}18 0%, ${color}35 100%);">
+        <svg class="w-16 h-16 transition-transform duration-300 group-hover/art:scale-110" style="color: ${color};" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          ${icons[artType] || icons.home}
+        </svg>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-transparent opacity-0 group-hover/art:opacity-100 transition-opacity pointer-events-none"></div>
     </div>
   `;
 }
