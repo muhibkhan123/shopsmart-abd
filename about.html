@@ -316,108 +316,130 @@
 
         <!-- Quick CTAs -->
         <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="#simulator" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-brand-600/30 transition-all">
-            Try Live Algorithm Simulator ↓
+          <a href="#vision-mission" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-brand-600/30 transition-all">
+            Our Vision &amp; Mission ↓
           </a>
-          <a href="#architecture" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/10 backdrop-blur-sm transition-all">
-            View System Architecture →
+          <a href="#methodology" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/10 backdrop-blur-sm transition-all">
+            4-Pillar Methodology →
           </a>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: INTERACTIVE LANDED COST SIMULATOR WIDGET -->
-    <section id="simulator" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-lg space-y-6">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
-        <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-2">
-            <span>✨ Interactive Feature Demonstration</span>
+    <!-- SECTION 2: OUR VISION & MISSION -->
+    <section id="vision-mission" class="space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300 text-xs font-bold uppercase tracking-wider">
+          Purpose &amp; Philosophy
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+          Our Vision &amp; Mission
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Built with an uncompromising commitment to mathematical transparency, consumer rights, and sustainable commerce.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Vision Card -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white to-brand-50/40 dark:from-slate-900 dark:to-slate-900/90 border border-slate-200 dark:border-slate-800 p-8 sm:p-10 shadow-lg space-y-6 flex flex-col justify-between group hover:border-brand-500/50 transition-all">
+          <div class="space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-brand-600/10 dark:bg-brand-500/20 text-brand-600 dark:text-brand-400 flex items-center justify-center text-2xl shadow-sm border border-brand-500/20">
+              👁️
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 font-mono">Guiding Aspiration</span>
+              <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-1">Our Vision</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              To build a decentralized, manipulation-free global shopping ecosystem where consumers never overpay due to deceptive advertising, hidden delivery markups, or algorithmic merchant bias. We envision an online marketplace where truth and verified value always triumph over commercial ad spend.
+            </p>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-            The Landed Cost Algorithm in Action
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            See how deceptive pricing fools traditional shoppers vs how ShopSmart calculates true checkout math.
-          </p>
+
+          <!-- Key Vision Highlights -->
+          <ul class="space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 font-medium">
+            <li class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-[11px]">✓</span>
+              <span>100% Democratic Price Discovery across all stores</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-[11px]">✓</span>
+              <span>Complete elimination of hidden checkout fees and false discounts</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-[11px]">✓</span>
+              <span>Empowerment of ethical, eco-conscious and local merchants</span>
+            </li>
+          </ul>
         </div>
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 font-mono text-xs text-brand-600 dark:text-brand-400">
-          Formula: LandedCost = ItemPrice + ShippingFee - VerifiedDiscounts
+
+        <!-- Mission Card -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white to-emerald-50/40 dark:from-slate-900 dark:to-slate-900/90 border border-slate-200 dark:border-slate-800 p-8 sm:p-10 shadow-lg space-y-6 flex flex-col justify-between group hover:border-emerald-500/50 transition-all">
+          <div class="space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-600/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl shadow-sm border border-emerald-500/20">
+              🎯
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-mono">Action &amp; Architecture</span>
+              <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-1">Our Mission</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              To engineer high-performance, asynchronous REST API architectures that concurrently aggregate real-time product data, normalize total landed checkout costs (price + shipping - coupons), and rank products strictly through mathematical lowest landed price and authentic verified ratings.
+            </p>
+          </div>
+
+          <!-- Key Mission Highlights -->
+          <ul class="space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 font-medium">
+            <li class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-[11px]">✓</span>
+              <span>Zero-Sponsored policy — No retailer can pay to rank higher</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-[11px]">✓</span>
+              <span>Privacy-preserving weighted AI recommendation scoring</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-[11px]">✓</span>
+              <span>Full compliance with UN Sustainable Development Goals (SDG 8 &amp; 12)</span>
+            </li>
+          </ul>
         </div>
       </div>
 
-      <!-- Live Simulator Form & Cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Store A Card (Deceptive Low Base Price, High Hidden Shipping) -->
-        <div class="p-5 sm:p-6 rounded-2xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-sm text-rose-800 dark:text-rose-300">Commercial Store A (Hidden Fees)</span>
-            <span class="px-2 py-0.5 rounded text-[10px] bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 font-bold">Misleading Ad</span>
+      <!-- Core Values Banner -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3.5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 font-bold text-base">
+            ⚖️
           </div>
-          <div class="space-y-3">
-            <div>
-              <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400 mb-1">
-                <span>Advertised Price:</span>
-                <span id="priceADisplay" class="font-bold font-mono">$319</span>
-              </div>
-              <input id="priceASlider" type="range" min="250" max="450" value="319" class="w-full accent-rose-600 cursor-pointer" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400 mb-1">
-                <span>Hidden Shipping Surcharge:</span>
-                <span id="shippingADisplay" class="font-bold font-mono text-rose-600">$45</span>
-              </div>
-              <input id="shippingASlider" type="range" min="10" max="80" value="45" class="w-full accent-rose-600 cursor-pointer" />
-            </div>
-          </div>
-          <div class="pt-3 border-t border-rose-200 dark:border-rose-900/50 flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-600 dark:text-slate-400">Real Checkout Cost:</span>
-            <span id="totalADisplay" class="text-xl font-black font-mono text-rose-700 dark:text-rose-400">$364</span>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white">Radical Honesty</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">No paid placements, no biased algorithms. What you see is mathematically verified.</p>
           </div>
         </div>
-
-        <!-- Store B Card (Transparent Authentic ShopSmart Best Deal) -->
-        <div class="p-5 sm:p-6 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border-2 border-emerald-500/60 space-y-4 relative overflow-hidden">
-          <div class="absolute top-0 right-0 bg-emerald-600 text-white text-[10px] font-black uppercase px-3 py-1 rounded-bl-xl tracking-wider">
-            ShopSmart Winner
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3.5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 font-bold text-base">
+            🌱
           </div>
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-sm text-emerald-800 dark:text-emerald-300">Verified Retailer B (ShopSmart)</span>
-          </div>
-          <div class="space-y-3">
-            <div>
-              <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400 mb-1">
-                <span>Honest Listed Price:</span>
-                <span id="priceBDisplay" class="font-bold font-mono">$339</span>
-              </div>
-              <input id="priceBSlider" type="range" min="250" max="450" value="339" class="w-full accent-emerald-600 cursor-pointer" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400 mb-1">
-                <span>Shipping Fee:</span>
-                <span id="shippingBDisplay" class="font-bold font-mono text-emerald-600">$0 (Free Delivery)</span>
-              </div>
-              <input id="shippingBSlider" type="range" min="0" max="40" value="0" class="w-full accent-emerald-600 cursor-pointer" />
-            </div>
-          </div>
-          <div class="pt-3 border-t border-emerald-200 dark:border-emerald-900/50 flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-600 dark:text-slate-400">Real Checkout Cost:</span>
-            <span id="totalBDisplay" class="text-xl font-black font-mono text-emerald-700 dark:text-emerald-400">$339</span>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white">Sustainable Future</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">Promoting eco-certified electronics and supporting local indie retail shops.</p>
           </div>
         </div>
-      </div>
-
-      <!-- Live Calculation Banner -->
-      <div id="simulatorResult" class="p-4 rounded-xl bg-slate-900 text-white flex items-center justify-between text-xs sm:text-sm font-medium">
-        <div class="flex items-center gap-2">
-          <span class="text-emerald-400 font-bold text-lg">💡</span>
-          <span>ShopSmart algorithm saves you <strong id="savingsDisplay" class="text-emerald-400 font-mono font-bold">$25.00</strong> on this single purchase!</span>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3.5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 font-bold text-base">
+            ⚡
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white">Engineering Excellence</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">Sub-120ms non-blocking asynchronous REST API response times and 100% test pass rate.</p>
+          </div>
         </div>
-        <span class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-mono">100% Verified Math</span>
       </div>
     </section>
 
     <!-- SECTION 3: THE 4-PILLAR METHODOLOGY -->
-    <section class="space-y-8">
+    <section id="methodology" class="space-y-8">
       <div class="text-center max-w-3xl mx-auto space-y-2">
         <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Core Engineering</span>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
@@ -730,63 +752,5 @@
 
   <!-- Scripts -->
   <script src="shopsmart-shared.js"></script>
-  
-  <!-- Interactive Simulator Controller -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const priceASlider = document.getElementById('priceASlider');
-      const shippingASlider = document.getElementById('shippingASlider');
-      const priceBSlider = document.getElementById('priceBSlider');
-      const shippingBSlider = document.getElementById('shippingBSlider');
-
-      const priceADisplay = document.getElementById('priceADisplay');
-      const shippingADisplay = document.getElementById('shippingADisplay');
-      const totalADisplay = document.getElementById('totalADisplay');
-
-      const priceBDisplay = document.getElementById('priceBDisplay');
-      const shippingBDisplay = document.getElementById('shippingBDisplay');
-      const totalBDisplay = document.getElementById('totalBDisplay');
-
-      const savingsDisplay = document.getElementById('savingsDisplay');
-
-      function updateSimulator() {
-        const pA = parseFloat(priceASlider.value);
-        const sA = parseFloat(shippingASlider.value);
-        const tA = pA + sA;
-
-        const pB = parseFloat(priceBSlider.value);
-        const sB = parseFloat(shippingBSlider.value);
-        const tB = pB + sB;
-
-        priceADisplay.textContent = `$${pA}`;
-        shippingADisplay.textContent = `+$${sA} Shipping`;
-        totalADisplay.textContent = `$${tA}`;
-
-        priceBDisplay.textContent = `$${pB}`;
-        shippingBDisplay.textContent = sB === 0 ? '$0 (Free Delivery)' : `+$${sB} Shipping`;
-        totalBDisplay.textContent = `$${tB}`;
-
-        const diff = Math.abs(tA - tB);
-        if (tA > tB) {
-          savingsDisplay.textContent = `$${diff.toFixed(2)}`;
-          savingsDisplay.className = "text-emerald-400 font-mono font-bold";
-        } else if (tB > tA) {
-          savingsDisplay.textContent = `Store A is $${diff.toFixed(2)} cheaper`;
-          savingsDisplay.className = "text-amber-400 font-mono font-bold";
-        } else {
-          savingsDisplay.textContent = '$0.00 (Identical landed price)';
-          savingsDisplay.className = "text-slate-300 font-mono font-bold";
-        }
-      }
-
-      if (priceASlider && shippingASlider && priceBSlider && shippingBSlider) {
-        priceASlider.addEventListener('input', updateSimulator);
-        shippingASlider.addEventListener('input', updateSimulator);
-        priceBSlider.addEventListener('input', updateSimulator);
-        shippingBSlider.addEventListener('input', updateSimulator);
-        updateSimulator();
-      }
-    });
-  </script>
 </body>
 </html>
