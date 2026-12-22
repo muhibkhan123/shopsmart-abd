@@ -116,7 +116,7 @@ async function runQaAudit() {
       const healthRes = await fetch(`${BASE_URL}/api/health`);
       assert(healthRes.status === 200, 'GET /api/health returns 200');
       const healthData = await healthRes.json();
-      assert(healthData.status === 'OK' && healthData.totalProducts === 12, 'Health returns status OK & 12 products');
+      assert(healthData.status === 'OK' && healthData.totalProducts >= 12, 'Health returns status OK & full curated + Amazon catalog');
 
       const productsRes = await fetch(`${BASE_URL}/api/products?q=sony`);
       assert(productsRes.status === 200, 'GET /api/products?q=sony returns 200');

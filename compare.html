@@ -293,6 +293,7 @@
     </div>
   </footer>
 
+  <script src="shopsmart-catalog.js"></script>
   <script src="shopsmart-shared.js"></script>
   <script>
     let selectedIds = ['p2', 'p5'];
@@ -334,7 +335,7 @@
                 ${activeProds.map(p => `
                   <th class="p-4 font-extrabold text-base align-top min-w-[240px]">
                     <div class="space-y-2">
-                      ${getProductArtwork(p.artwork, p.color)}
+                      ${getProductArtwork(p)}
                       <div>
                         <span class="text-xs text-brand-600 font-semibold">${p.brand}</span>
                         <div class="text-slate-900 dark:text-white line-clamp-2">${p.name}</div>
@@ -473,6 +474,15 @@
 
       populateSelectors();
       renderMatrix();
+
+      // Amazon catalog (amazon_products_clean.json) finished importing
+      document.addEventListener('shopsmart:catalog-ready', () => {
+        const current = selectedIds.slice();
+        populateSelectors();
+        selectedIds = current.filter(pid => SHOP_PRODUCTS.some(p => p.id === pid));
+        populateSelectors();
+        renderMatrix();
+      });
 
       // Selector change handlers
       const s1 = document.getElementById('slot1Select');

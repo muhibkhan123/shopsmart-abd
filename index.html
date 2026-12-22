@@ -32,6 +32,8 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Amazon catalog importer (amazon_products_clean.json -> ShopSmart products) -->
+  <script src="shopsmart-catalog.js"></script>
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -280,12 +282,12 @@
         <div class="space-y-2">
           <div class="flex items-center justify-between text-xs font-semibold">
             <span>Max Best Price</span>
-            <span id="priceRangeLabel" class="text-brand-600 dark:text-brand-400">$2,000</span>
+            <span id="priceRangeLabel" class="text-brand-600 dark:text-brand-400">$5,000</span>
           </div>
-          <input id="maxPriceSlider" type="range" min="50" max="2000" step="25" value="2000" class="w-full accent-brand-600 cursor-pointer" />
+          <input id="maxPriceSlider" type="range" min="50" max="5000" step="25" value="5000" class="w-full accent-brand-600 cursor-pointer" />
           <div class="flex justify-between text-[11px] text-slate-400">
             <span>$50</span>
-            <span>$2,000</span>
+            <span>$5,000</span>
           </div>
         </div>
 
@@ -896,18 +898,20 @@
 
     // ==================== 3. APPLICATION STATE & STORAGE ====================
     const STORAGE_KEY = 'shopsmart_fyp_state_v1';
+    const RENDER_PAGE_SIZE = 120;
 
     const state = {
       products: JSON.parse(JSON.stringify(INITIAL_PRODUCTS)),
       searchQuery: '',
       selectedCategory: 'All',
       selectedBrands: new Set(),
-      maxPrice: 2000,
+      maxPrice: 5000,
       minRating: 0,
       inStockOnly: false,
       ecoOnly: false,
       nicheOnly: false,
       sortBy: 'relevance',
+      renderLimit: 120,
       compareIds: [],
       user: null, // { name, email, preferredCategories: [] }
       browsingHistory: [], // array of product IDs most recently viewed
@@ -981,7 +985,8 @@
     }
 
     function getAverageRating(product) {
-      if (!product.reviews.length) return 0;
+      // Amazon marketplace listings carry a rating without individual review rows
+      if (!product.reviews.length) return Number(product.rating) || 0;
       const sum = product.reviews.reduce((acc, r) => acc + r.rating, 0);
       return Number((sum / product.reviews.length).toFixed(1));
     }
@@ -1236,11 +1241,19 @@
     }
 
     function renderBrandFilters() {
-      const brands = [...new Set(state.products.map(p => p.brand))].sort();
+      // With the 3,000+ Amazon catalog only the 60 most-stocked brands are listed,
+      // plus any brand the user already ticked.
+      const counts = new Map();
+      state.products.forEach(p => counts.set(p.brand, (counts.get(p.brand) || 0) + 1));
+      const topBrands = [...counts.entries()]
+        .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0]))
+        .slice(0, 60)
+        .map(entry => entry[0]);
+      const brands = [...new Set([...topBrands, ...state.selectedBrands])].sort();
       const container = document.getElementById('brandFilterList');
       container.innerHTML = brands.map(brand => `
         <label class="flex items-center gap-2 cursor-pointer py-0.5">
-          <input type="checkbox" value="${brand}" ${state.selectedBrands.has(brand) ? 'checked' : ''} class="brand-checkbox w-4 h-4 accent-brand-600 rounded" />
+          <input type="checkbox" value="${String(brand).replace(/"/g, '&quot;')}" ${state.selectedBrands.has(brand) ? 'checked' : ''} class="brand-checkbox w-4 h-4 accent-brand-600 rounded" />
           <span class="text-slate-700 dark:text-slate-300">${brand}</span>
         </label>
       `).join('');
@@ -1279,14 +1292,17 @@
       }).join('');
     }
 
-    function renderCatalog() {
+    function renderCatalog(resetLimit = true) {
+      if (resetLimit) state.renderLimit = RENDER_PAGE_SIZE;
       renderCatalogWithList(getFilteredProducts());
     }
 
     function renderCatalogWithList(list) {
       const grid = document.getElementById('productGrid');
       const empty = document.getElementById('emptyState');
-      const countText = `Showing ${list.length} of ${state.products.length} products`;
+      const visible = list.slice(0, state.renderLimit);
+      const remaining = list.length - visible.length;
+      const countText = `Showing ${visible.length} of ${list.length} matches (${state.products.length} in catalog)`;
       document.getElementById('resultsCountText').textContent = countText;
       document.getElementById('mobileResultCount').textContent = countText;
       document.getElementById('statProductsCount').textContent = state.products.length;
@@ -1298,7 +1314,7 @@
       }
       empty.classList.add('hidden');
 
-      grid.innerHTML = list.map(p => {
+      grid.innerHTML = visible.map(p => {
         const best = getBestStore(p);
         const bestTotal = best.price + best.shipping;
         const savings = getSavings(p);
@@ -1320,7 +1336,7 @@
 
               <!-- Clickable Artwork & Title -->
               <div data-open-product="${p.id}" class="cursor-pointer space-y-2.5">
-                ${getProductArtwork(p.artwork, p.color)}
+                ${getProductArtwork(p)}
                 <div>
                   <div class="text-xs font-semibold text-brand-600 dark:text-brand-400">${p.brand}</div>
                   <h3 class="font-bold text-sm sm:text-base leading-snug line-clamp-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">${p.name}</h3>
@@ -1331,7 +1347,7 @@
               <div class="flex items-center gap-1.5 mt-2 text-xs">
                 ${renderStars(rating)}
                 <span class="font-bold">${rating}</span>
-                <span class="text-slate-400">(${p.reviews.length} verified)</span>
+                <span class="text-slate-400">${p.reviews.length ? `(${p.reviews.length} verified)` : '(Amazon rating)'}</span>
               </div>
             </div>
 
@@ -1366,7 +1382,15 @@
             </div>
           </article>
         `;
-      }).join('');
+      }).join('') + (remaining > 0
+        ? `
+          <div class="col-span-full text-center py-2">
+            <button data-load-more class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">
+              Load ${Math.min(RENDER_PAGE_SIZE, remaining)} more products (${visible.length} of ${list.length})
+            </button>
+          </div>
+        `
+        : '');
     }
 
     // ==================== 8. PRODUCT DETAIL & MULTI-STORE COMPARISON MODAL ====================
@@ -1415,7 +1439,7 @@
               <div class="flex items-center gap-2 mt-1 text-sm">
                 ${renderStars(rating)}
                 <span class="font-bold">${rating}</span>
-                <span class="text-slate-500">(${p.reviews.length} Verified Reviews)</span>
+                <span class="text-slate-500">${p.reviews.length ? `(${p.reviews.length} Verified Reviews)` : '(Amazon listing rating)'}</span>
               </div>
             </div>
             <button data-close-modal="productModal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-lg">✕</button>
@@ -1424,7 +1448,7 @@
           <!-- Top Grid: Visual + Specs + 30-Day Price Trend -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="space-y-3">
-              ${getProductArtwork(p.artwork, p.color)}
+              ${getProductArtwork(p)}
               ${p.ecoFriendly ? `<p class="text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 rounded-xl p-2.5 border border-emerald-200/60 dark:border-emerald-800/50">🌿 ${p.ecoNote}</p>` : ''}
             </div>
 
@@ -1454,6 +1478,16 @@
               </div>
             </div>
           </div>
+
+          <!-- AMAZON LISTING BULLET DETAILS -->
+          ${(p.details && p.details.length) ? `
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4 space-y-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">About this item</h3>
+              <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+                ${p.details.map(line => `<li>${line}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
 
           <!-- MULTI-STORE REAL-TIME PRICE COMPARISON TABLE -->
           <div class="space-y-3">
@@ -1527,6 +1561,7 @@
           <div class="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
             <h3 class="text-base font-extrabold">Trusted &amp; Verified User Reviews</h3>
             <div class="space-y-3">
+              ${!p.reviews.length ? `<p class="text-sm text-slate-500 dark:text-slate-400">No ShopSmart reviews yet — the ${rating}/5 rating comes from the verified Amazon listing.</p>` : ''}
               ${p.reviews.map(r => `
                 <div class="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-3.5 space-y-1">
                   <div class="flex items-center justify-between gap-2">
@@ -1992,6 +2027,13 @@
           return;
         }
 
+        // Load the next page of the 3,000+ product catalog
+        if (e.target.closest('[data-load-more]')) {
+          state.renderLimit += RENDER_PAGE_SIZE;
+          renderCatalog(false);
+          return;
+        }
+
         // Open Product Comparison Modal
         const prodTrigger = e.target.closest('[data-open-product]');
         if (prodTrigger) {
@@ -2244,7 +2286,7 @@
       state.searchQuery = '';
       state.selectedCategory = 'All';
       state.selectedBrands.clear();
-      state.maxPrice = 2000;
+      state.maxPrice = 5000;
       state.minRating = 0;
       state.inStockOnly = false;
       state.ecoOnly = false;
@@ -2253,8 +2295,8 @@
 
       document.getElementById('globalSearchInput').value = '';
       document.getElementById('clearSearchBtn').classList.add('hidden');
-      document.getElementById('maxPriceSlider').value = 2000;
-      document.getElementById('priceRangeLabel').textContent = '$2,000';
+      document.getElementById('maxPriceSlider').value = 5000;
+      document.getElementById('priceRangeLabel').textContent = '$5,000';
       document.getElementById('minRatingSelect').value = '0';
       document.getElementById('inStockOnlyToggle').checked = false;
       document.getElementById('ecoOnlyToggle').checked = false;
@@ -2328,6 +2370,18 @@
       attachEvents();
       checkBackendStatus();
       setInterval(checkBackendStatus, 15000);
+
+      // Import the 3,000+ Amazon marketplace listings, then refresh every surface
+      if (typeof ShopSmartCatalog !== 'undefined' && ShopSmartCatalog.loadInto) {
+        ShopSmartCatalog.loadInto([state.products]).then(added => {
+          if (!added.length) return;
+          renderCategoryPills();
+          renderBrandFilters();
+          renderRecommendations();
+          renderCatalog();
+          updateHeaderBadges();
+        });
+      }
     });
   </script>
 </body>

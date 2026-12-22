@@ -371,7 +371,9 @@ function getSavings(product) {
 }
 
 function getAverageRating(product) {
-  if (!product || !product.reviews || !product.reviews.length) return 0;
+  if (!product) return 0;
+  // Amazon marketplace listings ship a rating without individual review rows
+  if (!product.reviews || !product.reviews.length) return Number(product.rating) || 0;
   const sum = product.reviews.reduce((acc, r) => acc + r.rating, 0);
   return Number((sum / product.reviews.length).toFixed(1));
 }
@@ -991,6 +993,23 @@ function attachSharedEvents() {
   });
 }
 
+// ==================== AMAZON MARKETPLACE CATALOG IMPORT ====================
+// Loads amazon_products_clean.json (~3,000 listings) through shopsmart-catalog.js
+// and appends every normalized product to the live catalog. Pages listen for the
+// 'shopsmart:catalog-ready' event and re-render their grids when it fires.
+function loadAmazonCatalog() {
+  if (typeof ShopSmartCatalog === 'undefined' || typeof ShopSmartCatalog.loadInto !== 'function') {
+    return;
+  }
+  ShopSmartCatalog.loadInto([SHOP_PRODUCTS, sharedState.products]).then(added => {
+    if (!added.length) return;
+    console.log(`[ShopSmart] Imported ${added.length} Amazon products (catalog total: ${SHOP_PRODUCTS.length}).`);
+    document.dispatchEvent(new CustomEvent('shopsmart:catalog-ready', {
+      detail: { added: added.length, total: SHOP_PRODUCTS.length }
+    }));
+  });
+}
+
 // Global Shared Initialization
 document.addEventListener('DOMContentLoaded', () => {
   loadSharedState();
@@ -1000,4 +1019,5 @@ document.addEventListener('DOMContentLoaded', () => {
   attachSharedEvents();
   checkBackendStatus();
   setInterval(checkBackendStatus, 15000);
+  loadAmazonCatalog();
 });

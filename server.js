@@ -20,6 +20,7 @@ const express = require('express');
 const cors = require('cors');
 const crypto = require('crypto');
 const path = require('path');
+const { normalizeProducts } = require('./shopsmart-catalog');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -42,9 +43,9 @@ app.use((req, res, next) => {
   next();
 });
 
-// ==================== 2. IN-MEMORY DATA STORE (12 PRODUCTS CATALOG) ====================
+// ==================== 2. IN-MEMORY DATA STORE (CURATED + AMAZON CATALOG) ====================
 // Production note: Replace with MongoDB (Mongoose) or MySQL (mysql2) as detailed in docs.
-const products = [
+const curatedProducts = [
   {
     id: 'p1',
     name: 'Sony WH-1000XM5 Wireless ANC Headphones',
@@ -325,6 +326,11 @@ const products = [
   }
 ];
 
+// 3,000+ Amazon marketplace listings from amazon_products_clean.json, normalized
+// into the same schema and auto-classified into search categories.
+const amazonCatalog = normalizeProducts(require('./amazon_products_clean.json'));
+const products = [...curatedProducts, ...amazonCatalog];
+
 // Persistent state stores for session
 const users = [];
 const shoppingLists = [
@@ -352,7 +358,8 @@ function getSavings(product) {
 }
 
 function getAverageRating(product) {
-  if (!product.reviews || !product.reviews.length) return 0;
+  // Amazon marketplace listings ship a rating without individual review rows
+  if (!product.reviews || !product.reviews.length) return Number(product.rating) || 0;
   const total = product.reviews.reduce((sum, r) => sum + r.rating, 0);
   return Number((total / product.reviews.length).toFixed(1));
 }
