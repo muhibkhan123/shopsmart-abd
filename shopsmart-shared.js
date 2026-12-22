@@ -1027,6 +1027,31 @@ function loadAmazonCatalog() {
   });
 }
 
+// ==================== SELLER PRODUCTS IMPORT ====================
+// Pulls products uploaded by any seller (from the REST API) into the shared
+// catalog so Categories, Deals, Compare and 404 pages show and filter them.
+function loadSellerProductsFromApi() {
+  return fetch(`${API_BASE}/products?source=seller`)
+    .then(res => (res.ok ? res.json() : null))
+    .then(result => {
+      if (!result || !Array.isArray(result.data)) return;
+      const added = [];
+      result.data.forEach(p => {
+        if (!p || !p.id) return;
+        const exists = SHOP_PRODUCTS.some(x => x.id === p.id);
+        if (exists) return;
+        SHOP_PRODUCTS.push(p);
+        if (!sharedState.products.some(x => x.id === p.id)) sharedState.products.push(p);
+        added.push(p);
+      });
+      if (!added.length) return;
+      document.dispatchEvent(new CustomEvent('shopsmart:catalog-ready', {
+        detail: { added: added.length, total: SHOP_PRODUCTS.length, source: 'seller' }
+      }));
+    })
+    .catch(err => console.warn('Could not load seller products:', err));
+}
+
 // Global Shared Initialization
 document.addEventListener('DOMContentLoaded', () => {
   loadSharedState();
@@ -1034,7 +1059,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   updateSharedHeaderBadges();
   attachSharedEvents();
-  checkBackendStatus();
+  checkBackendStatus().then(() => {
+    if (isBackendOnline) loadSellerProductsFromApi();
+  });
   setInterval(checkBackendStatus, 15000);
   loadAmazonCatalog();
 });

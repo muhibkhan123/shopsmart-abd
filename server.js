@@ -336,6 +336,7 @@ const products = [...curatedProducts, ...amazonCatalog];
 // Seller data is saved to data/marketplace.json so stores and products survive a server restart.
 const DATA_DIR = path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'marketplace.json');
+const UPLOAD_DIR = path.join(__dirname, 'uploads');
 
 function loadMarketplaceData() {
   try {
@@ -535,7 +536,7 @@ app.get('/api/brands', (req, res) => {
 
 // 3. Products list with Search, Filtering, and Unbiased Sorting
 app.get('/api/products', (req, res) => {
-  const { q, category, brand, maxPrice, minRating, eco, inStock, niche, sort } = req.query;
+  const { q, category, brand, maxPrice, minRating, eco, inStock, niche, sort, source } = req.query;
 
   let results = products.filter(p => {
     const best = getBestStore(p);
@@ -544,11 +545,16 @@ app.get('/api/products', (req, res) => {
     const hasStock = p.stores.some(s => s.inStock);
     const hasNiche = p.stores.some(s => s.niche && s.inStock);
 
-    // Free text query search (name, brand, category, eco note)
+    // Free text query search (name, brand, category, eco note, specs, details, store names)
     if (q) {
-      const hay = `${p.name} ${p.brand} ${p.category} ${p.ecoNote || ''}`.toLowerCase();
+      const specText = p.specs ? Object.values(p.specs).join(' ') : '';
+      const detailsText = Array.isArray(p.details) ? p.details.join(' ') : '';
+      const storeText = Array.isArray(p.stores) ? p.stores.map(s => s.name).join(' ') : '';
+      const hay = `${p.name} ${p.brand} ${p.category} ${p.ecoNote || ''} ${specText} ${detailsText} ${storeText}`.toLowerCase();
       if (!hay.includes(q.toLowerCase().trim())) return false;
     }
+    // Only seller-uploaded products (used by category, deals and compare pages)
+    if (source === 'seller' && !p.storeId) return false;
     // Category filter
     if (category && category !== 'All' && p.category.toLowerCase() !== category.toLowerCase()) {
       return false;
@@ -792,6 +798,29 @@ app.post('/api/auth/login', (req, res) => {
 });
 
 // 7b. Seller Stores & Product Uploads (login required for owner actions)
+function saveUploadedImage(imageData) {
+  const match = /^data:image\/(png|jpe?g|gif|webp);base64,(.+)$/i.exec(imageData);
+  if (!match) return null;
+  const extMap = { png: 'png', jpg: 'jpg', jpeg: 'jpg', gif: 'gif', webp: 'webp' };
+  const ext = extMap[match[1].toLowerCase()];
+  if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+  const filename = 'product-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+  fs.writeFileSync(path.join(UPLOAD_DIR, filename), Buffer.from(match[2], 'base64'));
+  return filename;
+}
+
+function removeUploadedImage(imageUrl) {
+  if (!imageUrl || typeof imageUrl !== 'string') return;
+  const match = /\/uploads\/([A-Za-z0-9._-]+)$/.exec(imageUrl);
+  if (!match) return;
+  const filePath = path.join(UPLOAD_DIR, match[1]);
+  try {
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  } catch (err) {
+    console.warn('Could not remove uploaded image:', err.message);
+  }
+}
+
 function publicStore(store) {
   return {
     id: store.id,
@@ -907,7 +936,16 @@ app.post('/api/stores/me/products', requireAuth, (req, res) => {
     if (imageData.length > 2800000) {
       return res.status(400).json({ error: 'Picture is too large. Choose a smaller image.' });
     }
-    image = imageData;
+    let savedFile;
+    try {
+      savedFile = saveUploadedImage(imageData);
+    } catch (err) {
+      return res.status(500).json({ error: 'Could not save the uploaded picture on the server.' });
+    }
+    if (!savedFile) {
+      return res.status(400).json({ error: 'Uploaded picture must be a PNG, JPG, GIF or WebP image.' });
+    }
+    image = req.protocol + '://' + req.get('host') + '/uploads/' + savedFile;
   } else if (imageUrl) {
     if (!/^https?:\/\/\S+$/i.test(imageUrl) || imageUrl.length > 1500) {
       return res.status(400).json({ error: 'Picture link must start with http:// or https://' });
@@ -962,6 +1000,7 @@ app.delete('/api/stores/me/products/:productId', requireAuth, (req, res) => {
   if (index === -1) return res.status(404).json({ error: 'Product not found in your store.' });
 
   const removed = sellerProducts.splice(index, 1)[0];
+  removeUploadedImage(removed.image);
   const productIndex = products.findIndex(p => p.id === removed.id);
   if (productIndex !== -1) products.splice(productIndex, 1);
   saveMarketplace();

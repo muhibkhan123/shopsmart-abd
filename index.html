@@ -1225,6 +1225,33 @@
       }, 200);
     }
 
+    // Load every seller-uploaded product once so all filters, search, compare,
+    // lists and recommendations on the main site include seller products.
+    async function loadSellerProductsFromApi() {
+      if (!isBackendOnline) return;
+      try {
+        const res = await fetch(`${API_BASE}/products?source=seller`);
+        if (!res.ok) return;
+        const result = await res.json();
+        if (!result || !Array.isArray(result.data)) return;
+        const added = [];
+        result.data.forEach(p => {
+          if (p && p.id && !state.products.some(x => x.id === p.id)) {
+            state.products.push(p);
+            added.push(p);
+          }
+        });
+        if (!added.length) return;
+        renderCategoryPills();
+        renderBrandFilters();
+        renderRecommendations();
+        renderCatalog();
+        updateHeaderBadges();
+      } catch (err) {
+        console.warn('Could not load seller products:', err);
+      }
+    }
+
     function filterAndSortProducts(list) {
       const queryTokens = state.searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
       return list.filter(p => {
@@ -2422,8 +2449,11 @@
       updateHeaderBadges();
       attachEvents();
       checkBackendStatus().then(() => {
-        // When opened with ?q=..., sync from the API too so seller-added products are included.
-        if (isBackendOnline && state.searchQuery) triggerApiSyncAndRender();
+        if (!isBackendOnline) return;
+        // Always pull seller-uploaded products into the catalog on page load.
+        loadSellerProductsFromApi();
+        // When opened with ?q=..., sync from the API too.
+        if (state.searchQuery) triggerApiSyncAndRender();
       });
       setInterval(checkBackendStatus, 15000);
 

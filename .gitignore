@@ -8,6 +8,7 @@ node_modules/
 
 # Local seller/store database
 data/
+uploads/
 
 # Operating System Files
 .DS_Store
