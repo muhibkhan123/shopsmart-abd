@@ -20,6 +20,7 @@ const express = require('express');
 const cors = require('cors');
 const crypto = require('crypto');
 const path = require('path');
+const fs = require('fs');
 const { normalizeProducts } = require('./shopsmart-catalog');
 
 const app = express();
@@ -31,7 +32,7 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
-app.use(express.json());
+app.use(express.json({ limit: '8mb' }));
 
 // Serve frontend HTML if accessed directly via browser
 app.use(express.static(path.join(__dirname)));
@@ -331,8 +332,46 @@ const curatedProducts = [
 const amazonCatalog = normalizeProducts(require('./amazon_products_clean.json'));
 const products = [...curatedProducts, ...amazonCatalog];
 
+// ==================== 2b. MARKETPLACE PERSISTENCE (USERS, STORES, SELLER PRODUCTS) ====================
+// Seller data is saved to data/marketplace.json so stores and products survive a server restart.
+const DATA_DIR = path.join(__dirname, 'data');
+const DATA_FILE = path.join(DATA_DIR, 'marketplace.json');
+
+function loadMarketplaceData() {
+  try {
+    if (!fs.existsSync(DATA_FILE)) return { users: [], stores: [], sellerProducts: [] };
+    const parsed = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+    return {
+      users: Array.isArray(parsed.users) ? parsed.users : [],
+      stores: Array.isArray(parsed.stores) ? parsed.stores : [],
+      sellerProducts: Array.isArray(parsed.sellerProducts) ? parsed.sellerProducts : []
+    };
+  } catch (err) {
+    console.warn('Could not read marketplace data, starting fresh:', err.message);
+    return { users: [], stores: [], sellerProducts: [] };
+  }
+}
+
+const marketplace = loadMarketplaceData();
+const users = marketplace.users;
+const stores = marketplace.stores;
+const sellerProducts = marketplace.sellerProducts;
+
+function saveMarketplace() {
+  try {
+    if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(DATA_FILE, JSON.stringify({ users, stores, sellerProducts }, null, 2));
+  } catch (err) {
+    console.warn('Could not save marketplace data:', err.message);
+  }
+}
+
+// Seller-added products are part of the public catalog
+sellerProducts.forEach(p => {
+  if (p && p.id && !products.some(existing => existing.id === p.id)) products.push(p);
+});
+
 // Persistent state stores for session
-const users = [];
 const shoppingLists = [
   { id: 'list-default', name: 'My Wishlist', items: [{ productId: 'p1', checked: false }] }
 ];
@@ -374,6 +413,43 @@ function generateToken(user) {
   return `${payload}.${signature}`;
 }
 
+function verifyToken(token) {
+  if (!token || typeof token !== 'string') return null;
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const payload = parts[0];
+  const signature = parts[1];
+  const expected = crypto.createHmac('sha256', process.env.JWT_SECRET || 'shopsmart_secret').update(payload).digest('hex');
+  const sigBuf = Buffer.from(signature);
+  const expBuf = Buffer.from(expected);
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) return null;
+  try {
+    const data = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
+    return users.find(u => u.id === data.id) || null;
+  } catch (err) {
+    return null;
+  }
+}
+
+function requireAuth(req, res, next) {
+  const header = req.headers.authorization || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+  const user = verifyToken(token);
+  if (!user) {
+    return res.status(401).json({ error: 'Please sign in first to manage your store.' });
+  }
+  req.user = user;
+  next();
+}
+
+function cleanText(value, maxLen) {
+  return String(value === undefined || value === null ? '' : value)
+    .replace(/[<>"'`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
+
 // ==================== 4. API ROUTES ====================
 
 // ==================== 4. HTML PAGE ROUTING (Clean URLs) ====================
@@ -400,6 +476,10 @@ app.get(['/about', '/about.html'], (req, res) => {
   res.sendFile(path.join(__dirname, 'about.html'));
 });
 
+app.get(['/seller', '/seller.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'seller.html'));
+});
+
 app.get(['/404', '/404.html'], (req, res) => {
   res.status(404).sendFile(path.join(__dirname, '404.html'));
 });
@@ -422,7 +502,10 @@ app.get('/api', (req, res) => {
       lists: 'GET, POST, DELETE /api/lists',
       alerts: 'GET, POST, DELETE /api/alerts',
       categories: 'GET /api/categories',
-      brands: 'GET /api/brands'
+      brands: 'GET /api/brands',
+      stores: 'GET /api/stores, GET /api/stores/:id',
+      myStore: 'GET, POST, PUT /api/stores/me (auth)',
+      myProducts: 'GET, POST /api/stores/me/products (auth), DELETE /api/stores/me/products/:productId (auth)'
     }
   });
 });
@@ -667,6 +750,7 @@ app.post('/api/auth/register', (req, res) => {
   };
 
   users.push(newUser);
+  saveMarketplace();
   const token = generateToken(newUser);
 
   res.status(201).json({
@@ -705,6 +789,191 @@ app.post('/api/auth/login', (req, res) => {
       preferredCategories: user.preferredCategories
     }
   });
+});
+
+// 7b. Seller Stores & Product Uploads (login required for owner actions)
+function publicStore(store) {
+  return {
+    id: store.id,
+    name: store.name,
+    description: store.description || '',
+    location: store.location || '',
+    ownerName: store.ownerName || '',
+    createdAt: store.createdAt,
+    productCount: sellerProducts.filter(p => p.storeId === store.id).length
+  };
+}
+
+function enrichStoreProduct(p) {
+  const best = getBestStore(p);
+  return {
+    ...p,
+    bestPrice: best.price + best.shipping,
+    bestStore: best.name,
+    averageRating: getAverageRating(p),
+    highestPrice: getHighestPrice(p),
+    maxSavings: getSavings(p)
+  };
+}
+
+// Public list of all seller stores
+app.get('/api/stores', (req, res) => {
+  const data = stores.map(publicStore);
+  res.json({ count: data.length, data });
+});
+
+// Logged-in seller's own store
+app.get('/api/stores/me', requireAuth, (req, res) => {
+  const store = stores.find(s => s.ownerId === req.user.id) || null;
+  res.json({ data: store ? publicStore(store) : null });
+});
+
+// Create a store (one store per account)
+app.post('/api/stores', requireAuth, (req, res) => {
+  const existing = stores.find(s => s.ownerId === req.user.id);
+  if (existing) {
+    return res.status(409).json({ error: 'You already have a store.', data: publicStore(existing) });
+  }
+
+  const name = cleanText(req.body.name, 60);
+  if (!name) return res.status(400).json({ error: 'Store name is required.' });
+
+  const store = {
+    id: 'store-' + Date.now(),
+    ownerId: req.user.id,
+    ownerName: req.user.name,
+    name,
+    description: cleanText(req.body.description, 300),
+    location: cleanText(req.body.location, 80),
+    createdAt: new Date().toISOString()
+  };
+  stores.push(store);
+  saveMarketplace();
+  res.status(201).json({ message: 'Store created successfully', data: publicStore(store) });
+});
+
+// Update own store details
+app.put('/api/stores/me', requireAuth, (req, res) => {
+  const store = stores.find(s => s.ownerId === req.user.id);
+  if (!store) return res.status(404).json({ error: 'Store not found. Create your store first.' });
+
+  const name = cleanText(req.body.name, 60) || store.name;
+  store.name = name;
+  if (req.body.description !== undefined) store.description = cleanText(req.body.description, 300);
+  if (req.body.location !== undefined) store.location = cleanText(req.body.location, 80);
+
+  // Keep the store name shown on existing products in sync
+  sellerProducts.filter(p => p.storeId === store.id).forEach(p => {
+    p.stores = p.stores.map(s => ({ ...s, name: store.name }));
+    if (p.specs && p.specs.Store) p.specs.Store = store.name;
+  });
+  saveMarketplace();
+  res.json({ message: 'Store updated', data: publicStore(store) });
+});
+
+// Logged-in seller's products
+app.get('/api/stores/me/products', requireAuth, (req, res) => {
+  const store = stores.find(s => s.ownerId === req.user.id);
+  if (!store) return res.json({ count: 0, data: [] });
+  const data = sellerProducts.filter(p => p.storeId === store.id).map(enrichStoreProduct);
+  res.json({ count: data.length, data });
+});
+
+// Add a product with either an uploaded picture (base64 data URL) or a picture link
+app.post('/api/stores/me/products', requireAuth, (req, res) => {
+  const store = stores.find(s => s.ownerId === req.user.id);
+  if (!store) return res.status(404).json({ error: 'Create your store first.' });
+
+  const name = cleanText(req.body.name, 140);
+  const brand = cleanText(req.body.brand, 60);
+  const category = cleanText(req.body.category, 60) || 'General';
+  const description = cleanText(req.body.description, 600);
+  const price = Number(req.body.price);
+  const shipping = req.body.shipping === undefined || req.body.shipping === '' ? 0 : Number(req.body.shipping);
+  const stock = req.body.stock === undefined || req.body.stock === '' ? 1 : Math.floor(Number(req.body.stock));
+  const imageUrl = String(req.body.imageUrl || '').trim();
+  const imageData = String(req.body.imageData || '').trim();
+
+  if (!name || !brand) return res.status(400).json({ error: 'Product name and brand are required.' });
+  if (!Number.isFinite(price) || price <= 0) return res.status(400).json({ error: 'Enter a valid price greater than 0.' });
+  if (!Number.isFinite(shipping) || shipping < 0) return res.status(400).json({ error: 'Shipping must be 0 or more.' });
+  if (!Number.isFinite(stock) || stock < 0) return res.status(400).json({ error: 'Stock must be 0 or more.' });
+
+  let image = '';
+  if (imageData) {
+    if (!/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=]+$/i.test(imageData)) {
+      return res.status(400).json({ error: 'Uploaded picture must be a PNG, JPG, GIF or WebP image.' });
+    }
+    if (imageData.length > 2800000) {
+      return res.status(400).json({ error: 'Picture is too large. Choose a smaller image.' });
+    }
+    image = imageData;
+  } else if (imageUrl) {
+    if (!/^https?:\/\/\S+$/i.test(imageUrl) || imageUrl.length > 1500) {
+      return res.status(400).json({ error: 'Picture link must start with http:// or https://' });
+    }
+    image = imageUrl;
+  } else {
+    return res.status(400).json({ error: 'Add a product picture: upload an image or paste a picture link.' });
+  }
+
+  const product = {
+    id: 'seller-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+    name,
+    brand,
+    category,
+    artwork: 'home',
+    image,
+    color: '#4f46e5',
+    popularity: 60,
+    ecoFriendly: Boolean(req.body.ecoFriendly),
+    ecoNote: description.slice(0, 240),
+    rating: 0,
+    specs: {
+      Brand: brand,
+      Store: store.name,
+      Seller: req.user.name,
+      Availability: stock > 0 ? 'In Stock' : 'Out of Stock'
+    },
+    details: description ? [description] : [],
+    priceHistory: [price, price, price, price, price, price],
+    stores: [
+      { name: store.name, price, shipping, inStock: stock > 0, niche: true, url: 'seller.html?store=' + store.id }
+    ],
+    reviews: [],
+    storeId: store.id,
+    sellerId: req.user.id,
+    stock,
+    createdAt: new Date().toISOString()
+  };
+
+  sellerProducts.unshift(product);
+  products.unshift(product);
+  saveMarketplace();
+  res.status(201).json({ message: 'Product added to your store', data: product });
+});
+
+// Delete own product
+app.delete('/api/stores/me/products/:productId', requireAuth, (req, res) => {
+  const store = stores.find(s => s.ownerId === req.user.id);
+  if (!store) return res.status(404).json({ error: 'Store not found.' });
+
+  const index = sellerProducts.findIndex(p => p.id === req.params.productId && p.storeId === store.id);
+  if (index === -1) return res.status(404).json({ error: 'Product not found in your store.' });
+
+  const removed = sellerProducts.splice(index, 1)[0];
+  const productIndex = products.findIndex(p => p.id === removed.id);
+  if (productIndex !== -1) products.splice(productIndex, 1);
+  saveMarketplace();
+  res.json({ message: 'Product removed from your store', data: removed });
+});
+
+// Public store page data (defined after /me routes so "me" is not treated as an id)
+app.get('/api/stores/:id', (req, res) => {
+  const store = stores.find(s => s.id === req.params.id);
+  if (!store) return res.status(404).json({ error: 'Store not found' });
+  const storeProducts = sellerProducts.filter(p => p.storeId === store.id).map(enrichStoreProduct);
+  res.json({ store: publicStore(store), count: storeProducts.length, products: storeProducts });
 });
 
 // 8. Shopping Lists Management

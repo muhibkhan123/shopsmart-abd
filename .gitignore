@@ -6,6 +6,9 @@ node_modules/
 .env.local
 *.env
 
+# Local seller/store database
+data/
+
 # Operating System Files
 .DS_Store
 Thumbs.db

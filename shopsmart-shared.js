@@ -437,7 +437,7 @@ function buildStoreSearchUrl(storeName, productName, rawUrl) {
   if (store.includes('ebay')) {
     return `https://www.ebay.com/sch/i.html?_nkw=${q}`;
   }
-  if (rawUrl && !rawUrl.includes('example.com') && rawUrl.startsWith('http')) {
+  if (rawUrl && !rawUrl.includes('example.com') && (rawUrl.startsWith('http') || rawUrl.startsWith('seller.html'))) {
     return rawUrl;
   }
   return `https://www.google.com/search?q=${encodeURIComponent((storeName ? storeName + ' ' : '') + productName)}`;

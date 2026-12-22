@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Center — Open Your Store | ShopSmart</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <meta name="description" content="Open your own store on ShopSmart. Register or login, create your store, and upload products with a picture file or a picture link." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shopsmart-styles.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 overflow-x-hidden">
+
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only bg-brand-600 text-white font-bold z-50">Skip to content</a>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0 focus:outline-none group focus-visible:ring-2 focus-visible:ring-brand-500 rounded-xl" aria-label="ShopSmart Home">
+          <img src="logo.svg" alt="ShopSmart Logo" class="w-9 h-9 rounded-xl shadow-md group-hover:scale-105 transition-transform object-contain" />
+          <div class="text-left hidden sm:block">
+            <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">Shop<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-emerald-500">Smart</span></span>
+            <p class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 leading-none">Seller Center</p>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1 text-sm font-semibold" aria-label="Main Navigation">
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</a>
+          <a href="categories.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Categories</a>
+          <a href="deals.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Deals</a>
+          <a href="about.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
+          <a href="seller.html" class="px-3 py-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 font-bold" aria-current="page">Seller Center</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <span id="headerUserName" class="hidden text-xs font-semibold text-slate-600 dark:text-slate-300 max-w-[140px] truncate"></span>
+          <button id="logoutBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">Logout</button>
+          <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-900 dark:bg-brand-600 text-white hover:opacity-90 text-xs font-semibold">← Storefront</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- HERO -->
+    <section class="rounded-2xl bg-gradient-to-r from-brand-900 via-brand-700 to-indigo-800 text-white p-6 sm:p-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-medium text-indigo-100 mb-2">
+        <span>For Every Seller</span>
+        <span>•</span>
+        <span>Free Store</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Open Your Own Store. Upload Your Products.</h1>
+      <p class="text-sm sm:text-base text-indigo-100 mt-2 max-w-2xl">
+        Register or login, create your store, and add products with a picture upload or a picture link.
+        Your products appear in your public store page and in the ShopSmart catalog search.
+      </p>
+    </section>
+
+    <!-- ALERT BOX -->
+    <div id="alertBox" class="hidden rounded-xl p-3 text-sm font-semibold" role="status" aria-live="polite"></div>
+
+    <!-- ==================== AUTH VIEW ==================== -->
+    <section id="authSection" class="hidden max-w-md mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 mb-5">
+        <button id="tabLogin" type="button" class="py-2 rounded-lg text-sm font-bold transition-colors">Login</button>
+        <button id="tabRegister" type="button" class="py-2 rounded-lg text-sm font-bold transition-colors">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <h2 class="text-lg font-extrabold">Seller Login</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sign in to manage your store and products.</p>
+        </div>
+        <div>
+          <label for="loginEmail" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Email</label>
+          <input id="loginEmail" type="email" required autocomplete="email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Password</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Your password" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none" />
+        </div>
+        <button type="submit" data-label="Login" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition-colors">Login</button>
+        <p class="text-xs text-center text-slate-500 dark:text-slate-400">
+          New seller? <button type="button" data-switch-auth="register" class="font-bold text-brand-600 dark:text-brand-400 hover:underline">Create an account</button>
+        </p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="space-y-4 hidden">
+        <div>
+          <h2 class="text-lg font-extrabold">Create Seller Account</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">One account gives you one store.</p>
+        </div>
+        <div>
+          <label for="registerName" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Full Name</label>
+          <input id="registerName" type="text" required autocomplete="name" placeholder="Your name" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none" />
+        </div>
+        <div>
+          <label for="registerEmail" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Email</label>
+          <input id="registerEmail" type="email" required autocomplete="email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none" />
+        </div>
+        <div>
+          <label for="registerPassword" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Password</label>
+          <input id="registerPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none" />
+        </div>
+        <button type="submit" data-label="Create Account" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition-colors">Create Account</button>
+        <p class="text-xs text-center text-slate-500 dark:text-slate-400">
+          Already have an account? <button type="button" data-switch-auth="login" class="font-bold text-brand-600 dark:text-brand-400 hover:underline">Login here</button>
+        </p>
+      </form>
+    </section>
+
+    <!-- ==================== CREATE STORE VIEW ==================== -->
+    <section id="storeSetupSection" class="hidden max-w-lg mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+      <h2 class="text-xl font-extrabold">Create Your Store</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Welcome, <span id="setupUserName" class="font-semibold text-slate-700 dark:text-slate-200"></span>. Give your shop a name and start adding products.
+      </p>
+      <form id="createStoreForm" class="space-y-4 mt-5">
+        <div>
+          <label for="storeNameInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Store Name *</label>
+          <input id="storeNameInput" type="text" required maxlength="60" placeholder="e.g. Ali Electronics" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none" />
+        </div>
+        <div>
+          <label for="storeDescriptionInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Short Description</label>
+          <textarea id="storeDescriptionInput" rows="3" maxlength="300" placeholder="What do you sell?" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none"></textarea>
+        </div>
+        <div>
+          <label for="storeLocationInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">City / Location</label>
+          <input id="storeLocationInput" type="text" maxlength="80" placeholder="e.g. Lahore" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none" />
+        </div>
+        <button type="submit" data-label="Create Store" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition-colors">Create Store</button>
+      </form>
+    </section>
+
+    <!-- ==================== SELLER DASHBOARD VIEW ==================== -->
+    <section id="dashboardSection" class="hidden space-y-6">
+      <!-- My Store Header Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="min-w-0">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">My Store</p>
+          <h2 id="myStoreName" class="text-2xl font-extrabold truncate"></h2>
+          <p id="myStoreMeta" class="text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+          <p id="myStoreDesc" class="text-sm text-slate-600 dark:text-slate-300 mt-2"></p>
+        </div>
+        <a id="viewStoreLink" href="#" target="_blank" rel="noopener" class="shrink-0 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold text-center">View Public Store ↗</a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <!-- Add Product Form -->
+        <form id="addProductForm" class="lg:col-span-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
+          <div>
+            <h3 class="text-lg font-extrabold">Add New Product</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Fill the details and add a picture by file upload or by link.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label for="productNameInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Product Name *</label>
+              <input id="productNameInput" type="text" required maxlength="140" placeholder="e.g. Wireless Bluetooth Speaker" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none" />
+            </div>
+            <div>
+              <label for="productBrandInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Brand *</label>
+              <input id="productBrandInput" type="text" required maxlength="60" placeholder="e.g. AliSound" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none" />
+            </div>
+            <div>
+              <label for="productCategoryInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Category *</label>
+              <select id="productCategoryInput" required class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 outline-none">
+                <option value="Audio">Audio</option>
+                <option value="Laptops">Laptops</option>
+                <option value="Smartphones">Smartphones</option>
+                <option value="Wearables">Wearables</option>
+                <option value="Cameras">Cameras</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Home &amp; Eco">Home &amp; Eco</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Shoes">Shoes</option>
+                <option value="Kitchen &amp; Dining">Kitchen &amp; Dining</option>
+                <option value="Beauty &amp; Personal Care">Beauty &amp; Personal Care</option>
+                <option value="Sports &amp; Outdoors">Sports &amp; Outdoors</option>
+                <option value="Toys &amp; Games">Toys &amp; Games</option>
+                <option value="Books">Books</option>
+                <option value="Furniture">Furniture</option>
+                <option value="General">Other / General</option>
+              </select>
+            </div>
+            <div>
+              <label for="productPriceInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Price (USD) *</label>
+              <input id="productPriceInput" type="number" required min="0.01" step="0.01" placeholder="e.g. 49.99" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none" />
+            </div>
+            <div>
+              <label for="productShippingInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Shipping (USD)</label>
+              <input id="productShippingInput" type="number" min="0" step="0.01" value="0" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none" />
+            </div>
+            <div>
+              <label for="productStockInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Stock Quantity</label>
+              <input id="productStockInput" type="number" min="0" step="1" value="1" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="productDescriptionInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Description</label>
+              <textarea id="productDescriptionInput" rows="3" maxlength="600" placeholder="Tell buyers about your product..." class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer">
+                <input id="productEcoInput" type="checkbox" class="w-4 h-4 accent-brand-600 rounded" />
+                <span>🌿 Eco-friendly product</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Picture Section -->
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Product Picture *</p>
+            <div class="flex flex-wrap gap-4 text-sm font-semibold">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="imageMode" value="upload" checked class="w-4 h-4 accent-brand-600" />
+                <span>Upload Picture</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="imageMode" value="link" class="w-4 h-4 accent-brand-600" />
+                <span>Picture Link (URL)</span>
+              </label>
+            </div>
+
+            <div id="uploadField">
+              <label for="productImageFile" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Choose Picture File</label>
+              <input id="productImageFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp" class="block w-full text-sm text-slate-600 dark:text-slate-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand-50 dark:file:bg-brand-950/60 file:text-brand-700 dark:file:text-brand-300 hover:file:bg-brand-100 cursor-pointer" />
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">PNG, JPG, GIF or WebP. Large pictures are resized automatically.</p>
+            </div>
+
+            <div id="linkField" class="hidden">
+              <label for="productImageUrl" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Paste Picture Link</label>
+              <input id="productImageUrl" type="url" placeholder="https://example.com/my-product.jpg" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none" />
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">The link must start with http:// or https:// and open directly to an image.</p>
+            </div>
+
+            <div id="imagePreviewWrap" class="hidden">
+              <p class="text-xs font-semibold text-slate-500 mb-1">Picture Preview</p>
+              <img id="imagePreview" alt="Product picture preview" class="w-32 h-32 object-cover rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800" />
+            </div>
+          </div>
+
+          <button id="addProductSubmitBtn" type="submit" data-label="Add Product to Store" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition-colors">Add Product to Store</button>
+        </form>
+
+        <!-- My Products List -->
+        <div class="lg:col-span-2 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold">My Products</h3>
+            <span id="myProductCount" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
+          </div>
+          <div id="myProductsList" class="space-y-3">
+            <p class="text-sm text-slate-500 dark:text-slate-400">Loading products...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PUBLIC STORE VIEW ==================== -->
+    <section id="publicStoreSection" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">ShopSmart Storefront</p>
+        <h2 id="publicStoreName" class="text-2xl sm:text-3xl font-extrabold mt-1">Loading store...</h2>
+        <p id="publicStoreMeta" class="text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+        <p id="publicStoreDesc" class="text-sm text-slate-600 dark:text-slate-300 mt-2"></p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a href="seller.html" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">Open Your Own Store</a>
+          <a href="index.html" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">Search All Products</a>
+        </div>
+      </div>
+      <div id="publicStoreProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== ALL STORES LIST (landing) ==================== -->
+    <section id="allStoresSection" class="hidden space-y-3">
+      <div>
+        <h2 class="text-lg font-extrabold">Stores on ShopSmart</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Visit any seller storefront.</p>
+      </div>
+      <div id="allStoresList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p>© 2026 ShopSmart Seller Center — Unbiased Price Engine</p>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-brand-600">Home</a>
+        <a href="about.html" class="hover:text-brand-600">About</a>
+        <a href="seller.html" class="hover:text-brand-600">Seller Center</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== CONFIG & STATE ====================
+    const API_BASE = 'http://localhost:5000/api';
+    const TOKEN_KEY = 'shopsmart_seller_token';
+    const USER_KEY = 'shopsmart_seller_user';
+    const VIEWS = ['authSection', 'storeSetupSection', 'dashboardSection', 'publicStoreSection'];
+
+    let token = localStorage.getItem(TOKEN_KEY) || '';
+    let currentUser = null;
+    try {
+      const savedUser = localStorage.getItem(USER_KEY);
+      if (savedUser) currentUser = JSON.parse(savedUser);
+    } catch (err) {
+      currentUser = null;
+    }
+    let myStore = null;
+    let uploadedImageData = '';
+    let alertTimer = null;
+    let previewTimer = null;
+
+    // ==================== HELPERS ====================
+    function esc(value) {
+      return String(value === undefined || value === null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function money(num) {
+      const value = Number(num) || 0;
+      return '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    async function apiFetch(path, options = {}) {
+      const headers = { ...(options.headers || {}) };
+      if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+      if (token) headers.Authorization = 'Bearer ' + token;
+      let res;
+      try {
+        res = await fetch(API_BASE + path, { ...options, headers });
+      } catch (netErr) {
+        const err = new Error('Could not reach the ShopSmart server. Run start.bat and open http://localhost:5000 again.');
+        err.status = 0;
+        throw err;
+      }
+      let data = null;
+      try { data = await res.json(); } catch (err) { data = null; }
+      if (!res.ok) {
+        const err = new Error((data && (data.error || data.message)) || ('Request failed (' + res.status + ')'));
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    }
+
+    const ALERT_STYLES = {
+      success: 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60',
+      error: 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60',
+      warning: 'bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60',
+      info: 'bg-brand-50 text-brand-700 border border-brand-200 dark:bg-brand-950/40 dark:text-brand-300 dark:border-brand-800/60'
+    };
+
+    function showAlert(message, type = 'info') {
+      const box = document.getElementById('alertBox');
+      box.className = 'rounded-xl p-3 text-sm font-semibold ' + (ALERT_STYLES[type] || ALERT_STYLES.info);
+      box.textContent = message;
+      box.classList.remove('hidden');
+      clearTimeout(alertTimer);
+      alertTimer = setTimeout(() => box.classList.add('hidden'), 6000);
+    }
+
+    function setLoading(btn, loading, loadingText) {
+      if (!btn) return;
+      if (loading) {
+        btn.dataset.originalLabel = btn.dataset.label || btn.textContent;
+        btn.disabled = true;
+        btn.textContent = loadingText || 'Please wait...';
+      } else {
+        btn.disabled = false;
+        btn.textContent = btn.dataset.originalLabel || btn.dataset.label || 'Submit';
+      }
+    }
+
+    function showView(viewId) {
+      VIEWS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== viewId);
+      });
+      const allStores = document.getElementById('allStoresSection');
+      if (allStores) allStores.classList.toggle('hidden', viewId !== 'authSection');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHeader() {
+      const nameEl = document.getElementById('headerUserName');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const loggedIn = Boolean(token && currentUser);
+      nameEl.textContent = loggedIn ? currentUser.name : '';
+      nameEl.classList.toggle('hidden', !loggedIn);
+      logoutBtn.classList.toggle('hidden', !loggedIn);
+    }
+
+    function startSession(newToken, user) {
+      token = newToken;
+      currentUser = user;
+      localStorage.setItem(TOKEN_KEY, token);
+      localStorage.setItem(USER_KEY, JSON.stringify(user));
+      updateHeader();
+    }
+
+    function clearSession() {
+      token = '';
+      currentUser = null;
+      myStore = null;
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+      updateHeader();
+    }
+
+    function handleUnauthorized() {
+      clearSession();
+      setAuthMode('login');
+      showView('authSection');
+      showAlert('Your session expired. Please login again.', 'warning');
+    }
+
+    // ==================== AUTH VIEW ====================
+    function setAuthMode(mode) {
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const tabLogin = document.getElementById('tabLogin');
+      const tabRegister = document.getElementById('tabRegister');
+      const activeClass = 'py-2 rounded-lg text-sm font-bold transition-colors bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm';
+      const idleClass = 'py-2 rounded-lg text-sm font-bold transition-colors text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200';
+      const isLogin = mode === 'login';
+      loginForm.classList.toggle('hidden', !isLogin);
+      registerForm.classList.toggle('hidden', isLogin);
+      tabLogin.className = isLogin ? activeClass : idleClass;
+      tabRegister.className = isLogin ? idleClass : activeClass;
+    }
+
+    async function enterAfterAuth() {
+      try {
+        const res = await apiFetch('/stores/me');
+        myStore = res.data;
+        if (myStore) {
+          renderDashboard();
+          showView('dashboardSection');
+          await loadMyProducts();
+        } else {
+          document.getElementById('setupUserName').textContent = currentUser ? currentUser.name : '';
+          showView('storeSetupSection');
+        }
+      } catch (err) {
+        if (err.status === 401) return handleUnauthorized();
+        showAlert(err.message, 'error');
+      }
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      if (!email || !password) return showAlert('Enter your email and password.', 'warning');
+      const btn = e.target.querySelector('button[type="submit"]');
+      setLoading(btn, true, 'Logging in...');
+      try {
+        const data = await apiFetch('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password })
+        });
+        startSession(data.token, data.user);
+        e.target.reset();
+        showAlert('Login successful.', 'success');
+        await enterAfterAuth();
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        setLoading(btn, false);
+      }
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('registerName').value.trim();
+      const email = document.getElementById('registerEmail').value.trim();
+      const password = document.getElementById('registerPassword').value;
+      if (!name || !email || !password) return showAlert('Fill your name, email and password.', 'warning');
+      if (password.length < 6) return showAlert('Password must be at least 6 characters.', 'warning');
+      const btn = e.target.querySelector('button[type="submit"]');
+      setLoading(btn, true, 'Creating account...');
+      try {
+        const data = await apiFetch('/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({ name, email, password, preferredCategories: [] })
+        });
+        startSession(data.token, data.user);
+        e.target.reset();
+        showAlert('Account created. Now create your store.', 'success');
+        document.getElementById('setupUserName').textContent = currentUser ? currentUser.name : '';
+        showView('storeSetupSection');
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        setLoading(btn, false);
+      }
+    }
+
+    // ==================== STORE SETUP ====================
+    async function handleCreateStoreSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('storeNameInput').value.trim();
+      const description = document.getElementById('storeDescriptionInput').value.trim();
+      const location = document.getElementById('storeLocationInput').value.trim();
+      if (!name) return showAlert('Enter a store name.', 'warning');
+      const btn = e.target.querySelector('button[type="submit"]');
+      setLoading(btn, true, 'Creating store...');
+      try {
+        const data = await apiFetch('/stores', {
+          method: 'POST',
+          body: JSON.stringify({ name, description, location })
+        });
+        myStore = data.data;
+        e.target.reset();
+        showAlert('Store created successfully.', 'success');
+        renderDashboard();
+        showView('dashboardSection');
+        await loadMyProducts();
+      } catch (err) {
+        if (err.status === 401) return handleUnauthorized();
+        if (err.status === 409 && err.message) {
+          await enterAfterAuth();
+          return;
+        }
+        showAlert(err.message, 'error');
+      } finally {
+        setLoading(btn, false);
+      }
+    }
+
+    // ==================== DASHBOARD ====================
+    function renderDashboard() {
+      if (!myStore) return;
+      document.getElementById('myStoreName').textContent = myStore.name;
+      const metaParts = [];
+      if (myStore.ownerName) metaParts.push('Owner: ' + myStore.ownerName);
+      if (myStore.location) metaParts.push(myStore.location);
+      metaParts.push((myStore.productCount || 0) + ' product(s)');
+      document.getElementById('myStoreMeta').textContent = metaParts.join(' • ');
+      document.getElementById('myStoreDesc').textContent = myStore.description || '';
+      document.getElementById('viewStoreLink').href = 'seller.html?store=' + encodeURIComponent(myStore.id);
+    }
+
+    async function loadMyProducts() {
+      const listEl = document.getElementById('myProductsList');
+      const countEl = document.getElementById('myProductCount');
+      try {
+        const res = await apiFetch('/stores/me/products');
+        const list = Array.isArray(res.data) ? res.data : [];
+        countEl.textContent = list.length + ' item(s)';
+        renderMyProducts(list);
+      } catch (err) {
+        if (err.status === 401) return handleUnauthorized();
+        listEl.innerHTML = '<p class="text-sm text-rose-600">Could not load products: ' + esc(err.message) + '</p>';
+      }
+    }
+
+    function renderMyProducts(list) {
+      const container = document.getElementById('myProductsList');
+      if (!list.length) {
+        container.innerHTML = '<div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-sm text-slate-500 dark:text-slate-400">No products yet. Add your first product with the form.</div>';
+        return;
+      }
+      container.innerHTML = list.map(p => {
+        const store = (p.stores && p.stores[0]) || {};
+        const price = Number(store.price) || 0;
+        const shipping = Number(store.shipping) || 0;
+        const inStock = Boolean(store.inStock);
+        return `
+          <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-3 flex gap-3">
+            <div class="w-20 h-20 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0">
+              <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+            </div>
+            <div class="min-w-0 flex-1">
+              <h4 class="font-bold text-sm leading-snug line-clamp-2">${esc(p.name)}</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${esc(p.brand)} • ${esc(p.category)}</p>
+              <p class="text-sm font-extrabold mt-1">${money(price + shipping)} <span class="text-[11px] font-medium text-slate-500">${shipping > 0 ? '(' + money(price) + ' + ' + money(shipping) + ' shipping)' : '(free shipping)'}</span></p>
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-[11px] font-semibold ${inStock ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">${inStock ? 'In Stock' : 'Out of Stock'}</span>
+                <button type="button" data-delete-product="${esc(p.id)}" class="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline">Delete</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function deleteProduct(productId) {
+      if (!window.confirm('Delete this product from your store?')) return;
+      try {
+        await apiFetch('/stores/me/products/' + encodeURIComponent(productId), { method: 'DELETE' });
+        showAlert('Product deleted.', 'success');
+        await loadMyProducts();
+      } catch (err) {
+        if (err.status === 401) return handleUnauthorized();
+        showAlert(err.message, 'error');
+      }
+    }
+
+    // ==================== PICTURE HANDLING ====================
+    function syncImageFields() {
+      const modeInput = document.querySelector('input[name="imageMode"]:checked');
+      const mode = modeInput ? modeInput.value : 'upload';
+      document.getElementById('uploadField').classList.toggle('hidden', mode !== 'upload');
+      document.getElementById('linkField').classList.toggle('hidden', mode !== 'link');
+      clearPreview();
+    }
+
+    function showPreview(src) {
+      const wrap = document.getElementById('imagePreviewWrap');
+      const img = document.getElementById('imagePreview');
+      img.src = src;
+      wrap.classList.remove('hidden');
+    }
+
+    function clearPreview() {
+      const wrap = document.getElementById('imagePreviewWrap');
+      const img = document.getElementById('imagePreview');
+      wrap.classList.add('hidden');
+      img.removeAttribute('src');
+    }
+
+    function resizeImageToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read the picture file.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('This file is not a valid image.'));
+          img.onload = () => {
+            const MAX = 900;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            const scale = Math.min(1, MAX / Math.max(w, h));
+            w = Math.max(1, Math.round(w * scale));
+            h = Math.max(1, Math.round(h * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImageFileChange() {
+      const fileInput = document.getElementById('productImageFile');
+      const file = fileInput.files && fileInput.files[0];
+      uploadedImageData = '';
+      clearPreview();
+      if (!file) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        fileInput.value = '';
+        return showAlert('Please choose an image file (PNG, JPG, GIF or WebP).', 'warning');
+      }
+      try {
+        uploadedImageData = await resizeImageToDataUrl(file);
+        if (uploadedImageData.length > 2700000) {
+          uploadedImageData = '';
+          fileInput.value = '';
+          return showAlert('This picture is too large. Choose a smaller image.', 'warning');
+        }
+        showPreview(uploadedImageData);
+      } catch (err) {
+        uploadedImageData = '';
+        fileInput.value = '';
+        showAlert(err.message, 'error');
+      }
+    }
+
+    function handleImageUrlInput() {
+      const url = document.getElementById('productImageUrl').value.trim();
+      clearTimeout(previewTimer);
+      if (!/^https?:\/\/\S+$/i.test(url)) {
+        clearPreview();
+        return;
+      }
+      previewTimer = setTimeout(() => showPreview(url), 350);
+      const img = document.getElementById('imagePreview');
+      img.onerror = () => clearPreview();
+    }
+
+    // ==================== ADD PRODUCT ====================
+    async function handleAddProductSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('addProductSubmitBtn');
+      const name = document.getElementById('productNameInput').value.trim();
+      const brand = document.getElementById('productBrandInput').value.trim();
+      const category = document.getElementById('productCategoryInput').value;
+      const price = document.getElementById('productPriceInput').value;
+      const shipping = document.getElementById('productShippingInput').value;
+      const stock = document.getElementById('productStockInput').value;
+      const description = document.getElementById('productDescriptionInput').value.trim();
+      const ecoFriendly = document.getElementById('productEcoInput').checked;
+      const modeInput = document.querySelector('input[name="imageMode"]:checked');
+      const mode = modeInput ? modeInput.value : 'upload';
+      const imageUrl = document.getElementById('productImageUrl').value.trim();
+
+      if (!name || !brand) return showAlert('Enter a product name and brand.', 'warning');
+      if (!price || Number(price) <= 0) return showAlert('Enter a valid price greater than 0.', 'warning');
+
+      const payload = { name, brand, category, price: Number(price), shipping: Number(shipping) || 0, stock: Number(stock) || 0, description, ecoFriendly };
+      if (mode === 'upload') {
+        if (!uploadedImageData) return showAlert('Choose a product picture to upload.', 'warning');
+        payload.imageData = uploadedImageData;
+      } else {
+        if (!imageUrl) return showAlert('Paste a picture link (URL).', 'warning');
+        if (!/^https?:\/\/\S+$/i.test(imageUrl)) return showAlert('Picture link must start with http:// or https://', 'warning');
+        payload.imageUrl = imageUrl;
+      }
+
+      setLoading(btn, true, 'Adding product...');
+      try {
+        await apiFetch('/stores/me/products', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        e.target.reset();
+        uploadedImageData = '';
+        document.querySelector('input[name="imageMode"][value="upload"]').checked = true;
+        syncImageFields();
+        showAlert('Product added to your store. It is now live in the ShopSmart catalog.', 'success');
+        await enterAfterAuth();
+      } catch (err) {
+        if (err.status === 401) return handleUnauthorized();
+        showAlert(err.message, 'error');
+      } finally {
+        setLoading(btn, false);
+      }
+    }
+
+    // ==================== PUBLIC STORE ====================
+    async function loadPublicStore(storeId) {
+      showView('publicStoreSection');
+      const nameEl = document.getElementById('publicStoreName');
+      const metaEl = document.getElementById('publicStoreMeta');
+      const descEl = document.getElementById('publicStoreDesc');
+      const gridEl = document.getElementById('publicStoreProducts');
+      nameEl.textContent = 'Loading store...';
+      metaEl.textContent = '';
+      descEl.textContent = '';
+      gridEl.innerHTML = '';
+
+      try {
+        const res = await fetch(API_BASE + '/stores/' + encodeURIComponent(storeId));
+        let data = null;
+        try { data = await res.json(); } catch (err) { data = null; }
+        if (!res.ok) throw new Error((data && data.error) || 'Store not found');
+        const store = data.store;
+        const list = Array.isArray(data.products) ? data.products : [];
+        document.title = store.name + ' — ShopSmart Store';
+        nameEl.textContent = store.name;
+        const metaParts = [];
+        if (store.ownerName) metaParts.push('Seller: ' + store.ownerName);
+        if (store.location) metaParts.push('📍 ' + store.location);
+        metaParts.push(list.length + ' product(s)');
+        metaEl.textContent = metaParts.join(' • ');
+        descEl.textContent = store.description || '';
+
+        if (!list.length) {
+          gridEl.innerHTML = '<div class="sm:col-span-2 lg:col-span-3 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-sm text-slate-500 dark:text-slate-400">This store has no products yet.</div>';
+          return;
+        }
+
+        gridEl.innerHTML = list.map(p => {
+          const bestPrice = Number(p.bestPrice) || 0;
+          const store = (p.stores && p.stores[0]) || {};
+          const inStock = Boolean(store.inStock);
+          return `
+            <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+              <div class="h-48 bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+              </div>
+              <div class="p-4 flex flex-col gap-2 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(p.category)}</span>
+                  ${p.ecoFriendly ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">🌿 Eco</span>' : ''}
+                </div>
+                <div>
+                  <div class="text-xs font-semibold text-brand-600 dark:text-brand-400">${esc(p.brand)}</div>
+                  <h3 class="font-bold text-sm sm:text-base leading-snug">${esc(p.name)}</h3>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">${esc(p.ecoNote || '')}</p>
+                <div class="mt-auto pt-2 border-t border-slate-100 dark:border-slate-800 flex items-end justify-between gap-2">
+                  <div>
+                    <span class="text-lg font-extrabold">${money(bestPrice)}</span>
+                    <span class="text-[11px] block ${inStock ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-rose-500 font-semibold'}">${inStock ? '● In Stock' : '● Out of Stock'}</span>
+                  </div>
+                  <a href="index.html?q=${encodeURIComponent(p.name)}" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-bold">Compare on ShopSmart</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } catch (err) {
+        nameEl.textContent = 'Store not found';
+        descEl.textContent = err.message || 'This store could not be loaded.';
+      }
+    }
+
+    // ==================== ALL STORES LIST ====================
+    async function loadAllStores() {
+      const section = document.getElementById('allStoresSection');
+      const listEl = document.getElementById('allStoresList');
+      try {
+        const res = await fetch(API_BASE + '/stores');
+        if (!res.ok) throw new Error('Could not load stores');
+        const data = await res.json();
+        const list = Array.isArray(data.data) ? data.data : [];
+        if (!list.length) {
+          section.classList.add('hidden');
+          return;
+        }
+        section.classList.remove('hidden');
+        listEl.innerHTML = list.map(s => `
+          <a href="seller.html?store=${encodeURIComponent(s.id)}" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 shadow-sm p-4 flex flex-col gap-1 transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-bold text-base group-hover:text-brand-600 dark:group-hover:text-brand-400 truncate">${esc(s.name)}</h3>
+              <span class="text-[11px] font-semibold text-slate-500 shrink-0">${Number(s.productCount) || 0} item(s)</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${esc(s.ownerName || '')}${s.location ? ' • ' + esc(s.location) : ''}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">${esc(s.description || '')}</p>
+            <span class="text-xs font-bold text-brand-600 dark:text-brand-400 mt-1">Visit Store →</span>
+          </a>
+        `).join('');
+      } catch (err) {
+        section.classList.add('hidden');
+      }
+    }
+
+    // ==================== EVENTS & INIT ====================
+    function bindEvents() {
+      document.getElementById('tabLogin').addEventListener('click', () => setAuthMode('login'));
+      document.getElementById('tabRegister').addEventListener('click', () => setAuthMode('register'));
+      document.querySelectorAll('[data-switch-auth]').forEach(btn => {
+        btn.addEventListener('click', () => setAuthMode(btn.dataset.switchAuth));
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', handleLoginSubmit);
+      document.getElementById('registerForm').addEventListener('submit', handleRegisterSubmit);
+      document.getElementById('createStoreForm').addEventListener('submit', handleCreateStoreSubmit);
+      document.getElementById('addProductForm').addEventListener('submit', handleAddProductSubmit);
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        clearSession();
+        setAuthMode('login');
+        showView('authSection');
+        showAlert('You are logged out.', 'info');
+        loadAllStores();
+      });
+
+      document.querySelectorAll('input[name="imageMode"]').forEach(radio => {
+        radio.addEventListener('change', syncImageFields);
+      });
+      document.getElementById('productImageFile').addEventListener('change', handleImageFileChange);
+      document.getElementById('productImageUrl').addEventListener('input', handleImageUrlInput);
+
+      document.getElementById('myProductsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-delete-product]');
+        if (btn) deleteProduct(btn.dataset.deleteProduct);
+      });
+    }
+
+    async function init() {
+      bindEvents();
+      updateHeader();
+      setAuthMode('login');
+      syncImageFields();
+
+      const params = new URLSearchParams(window.location.search);
+      const storeId = params.get('store');
+      if (storeId) {
+        await loadPublicStore(storeId);
+        return;
+      }
+
+      if (token) {
+        try {
+          const res = await apiFetch('/stores/me');
+          myStore = res.data;
+          if (myStore) {
+            renderDashboard();
+            showView('dashboardSection');
+            await loadMyProducts();
+          } else {
+            document.getElementById('setupUserName').textContent = currentUser ? currentUser.name : '';
+            showView('storeSetupSection');
+          }
+          return;
+        } catch (err) {
+          if (err.status === 401) {
+            clearSession();
+          } else {
+            showAlert(err.message, 'error');
+          }
+        }
+      }
+
+      showView('authSection');
+      loadAllStores();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

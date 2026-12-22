@@ -89,6 +89,7 @@
             </a>
             <a href="compare.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Compare</a>
             <a href="about.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
+            <a href="seller.html" class="px-3 py-1.5 rounded-lg text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors">Open Your Store</a>
           </nav>
         </div>
 
@@ -188,6 +189,7 @@
           </a>
           <a href="compare.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Compare Products</a>
           <a href="about.html" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About &amp; Methodology</a>
+          <a href="seller.html" class="px-4 py-3 rounded-xl text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 font-bold">Open Your Store</a>
         </nav>
       </div>
       <div class="pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500">
@@ -1059,7 +1061,7 @@
       if (store.includes('ebay')) {
         return `https://www.ebay.com/sch/i.html?_nkw=${q}`;
       }
-      if (rawUrl && !rawUrl.includes('example.com') && rawUrl.startsWith('http')) {
+      if (rawUrl && !rawUrl.includes('example.com') && (rawUrl.startsWith('http') || rawUrl.startsWith('seller.html'))) {
         return rawUrl;
       }
       return `https://www.google.com/search?q=${encodeURIComponent((storeName ? storeName + ' ' : '') + productName)}`;
@@ -1183,7 +1185,8 @@
         if (isBackendOnline) {
           try {
             const params = new URLSearchParams();
-            if (state.searchQuery) params.append('q', state.searchQuery);
+            // Search text is matched on the client (every word must match) after the API
+            // returns the catalog, so seller-added products are found the same way.
             if (state.selectedCategory !== 'All') params.append('category', state.selectedCategory);
             params.append('maxPrice', state.maxPrice);
             if (state.minRating > 0) params.append('minRating', state.minRating);
@@ -1196,6 +1199,19 @@
             if (res.ok) {
               const result = await res.json();
               if (result && Array.isArray(result.data)) {
+                // Seller-added products come from the API. Keep them in local state
+                // so product details, recommendations and compare can find them too.
+                let addedSellerProducts = false;
+                result.data.forEach(p => {
+                  if (p && p.id && !state.products.some(x => x.id === p.id)) {
+                    state.products.push(p);
+                    addedSellerProducts = true;
+                  }
+                });
+                if (addedSellerProducts) {
+                  renderCategoryPills();
+                  renderBrandFilters();
+                }
                 // Re-apply every active filter on the API result so the shown
                 // products always match the current search, category and sidebar state.
                 renderCatalogWithList(filterAndSortProducts(result.data));
@@ -2405,7 +2421,10 @@
       renderCatalog();
       updateHeaderBadges();
       attachEvents();
-      checkBackendStatus();
+      checkBackendStatus().then(() => {
+        // When opened with ?q=..., sync from the API too so seller-added products are included.
+        if (isBackendOnline && state.searchQuery) triggerApiSyncAndRender();
+      });
       setInterval(checkBackendStatus, 15000);
 
       // Import the 3,000+ Amazon marketplace listings, then refresh every surface
