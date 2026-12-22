@@ -998,6 +998,15 @@
       return '$' + Number(num).toLocaleString('en-US', { maximumFractionDigits: 0 });
     }
 
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function formatPkr(num) {
       return 'PKR ' + Math.round(Number(num) * PKR_PER_USD).toLocaleString('en-US');
     }
@@ -1162,6 +1171,11 @@
 
     let syncTimer = null;
     function triggerApiSyncAndRender() {
+      // Filter the full local catalog right away so the search bar, category
+      // pills, brand checkboxes and sidebar controls always update the grid
+      // together, without waiting for the network.
+      renderCatalog();
+
       const badge = document.getElementById('apiSyncBadge');
       if (badge) badge.classList.remove('hidden');
       clearTimeout(syncTimer);
@@ -1182,13 +1196,9 @@
             if (res.ok) {
               const result = await res.json();
               if (result && Array.isArray(result.data)) {
-                let filtered = result.data;
-                if (state.selectedBrands.size > 0) {
-                  filtered = filtered.filter(p => state.selectedBrands.has(p.brand));
-                }
-                renderCatalogWithList(filtered);
-                if (badge) badge.classList.add('hidden');
-                return;
+                // Re-apply every active filter on the API result so the shown
+                // products always match the current search, category and sidebar state.
+                renderCatalogWithList(filterAndSortProducts(result.data));
               }
             }
           } catch (err) {
@@ -1196,22 +1206,24 @@
           }
         }
         if (badge) badge.classList.add('hidden');
-        renderCatalog();
       }, 200);
     }
 
-    function getFilteredProducts() {
-      const q = state.searchQuery.trim().toLowerCase();
-      return state.products.filter(p => {
+    function filterAndSortProducts(list) {
+      const queryTokens = state.searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      return list.filter(p => {
         const best = getBestStore(p);
         const bestTotal = best.price + best.shipping;
         const avgRating = getAverageRating(p);
         const hasStock = p.stores.some(s => s.inStock);
         const hasNiche = p.stores.some(s => s.niche && s.inStock);
 
-        if (q) {
-          const hay = `${p.name} ${p.brand} ${p.category} ${p.ecoNote}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+        if (queryTokens.length) {
+          const specText = p.specs ? Object.values(p.specs).join(' ') : '';
+          const detailsText = Array.isArray(p.details) ? p.details.join(' ') : '';
+          const hay = `${p.name} ${p.brand} ${p.category} ${p.ecoNote || ''} ${specText} ${detailsText}`.toLowerCase();
+          // Every typed word must match somewhere, in any order.
+          if (!queryTokens.every(token => hay.includes(token))) return false;
         }
         if (state.selectedCategory !== 'All' && p.category !== state.selectedCategory) return false;
         if (state.selectedBrands.size > 0 && !state.selectedBrands.has(p.brand)) return false;
@@ -1239,19 +1251,24 @@
       });
     }
 
+    function getFilteredProducts() {
+      return filterAndSortProducts(state.products);
+    }
+
     // ==================== 7. UI RENDERING FUNCTIONS ====================
     function renderCategoryPills() {
       const categories = ['All', ...new Set(state.products.map(p => p.category))];
       const container = document.getElementById('categoryPills');
       container.innerHTML = categories.map(cat => {
         const active = state.selectedCategory === cat;
+        const safeCat = escapeHtml(cat);
         return `
-          <button data-category="${cat}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+          <button type="button" data-category="${safeCat}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
             active
               ? 'bg-brand-600 text-white shadow-sm'
               : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
           }">
-            ${cat}
+            ${safeCat}
           </button>
         `;
       }).join('');
@@ -1268,12 +1285,15 @@
         .map(entry => entry[0]);
       const brands = [...new Set([...topBrands, ...state.selectedBrands])].sort();
       const container = document.getElementById('brandFilterList');
-      container.innerHTML = brands.map(brand => `
+      container.innerHTML = brands.map(brand => {
+        const safeBrand = escapeHtml(brand);
+        return `
         <label class="flex items-center gap-2 cursor-pointer py-0.5">
-          <input type="checkbox" value="${String(brand).replace(/"/g, '&quot;')}" ${state.selectedBrands.has(brand) ? 'checked' : ''} class="brand-checkbox w-4 h-4 accent-brand-600 rounded" />
-          <span class="text-slate-700 dark:text-slate-300">${brand}</span>
+          <input type="checkbox" value="${safeBrand}" ${state.selectedBrands.has(brand) ? 'checked' : ''} class="brand-checkbox w-4 h-4 accent-brand-600 rounded" />
+          <span class="text-slate-700 dark:text-slate-300">${safeBrand}</span>
         </label>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function renderRecommendations() {
