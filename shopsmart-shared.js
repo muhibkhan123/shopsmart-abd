@@ -378,8 +378,25 @@ function getAverageRating(product) {
   return Number((sum / product.reviews.length).toFixed(1));
 }
 
+// Prices are stored in USD; the PKR equivalent is shown right alongside them.
+const PKR_PER_USD = 278;
+
 function formatCurrency(num) {
   return '$' + Number(num).toLocaleString('en-US', { maximumFractionDigits: 0 });
+}
+
+function formatPkr(num) {
+  return 'PKR ' + Math.round(Number(num) * PKR_PER_USD).toLocaleString('en-US');
+}
+
+// USD with the PKR equivalent underneath (use in template literals)
+function formatPriceBoth(num) {
+  return `${formatCurrency(num)}<span class="block text-[10px] font-semibold text-slate-400 dark:text-slate-500">≈ ${formatPkr(num)}</span>`;
+}
+
+// Inline dual price for sentences, lists and tables
+function formatPriceInline(num) {
+  return `${formatCurrency(num)} (${formatPkr(num)})`;
 }
 
 // Auto Store Search URL Generator for Real-World Retailers
@@ -664,7 +681,7 @@ function renderSharedListsModal() {
           <div>
             <h3 class="font-bold text-base">${list.name} <span class="text-xs font-normal text-slate-400">(${list.items.length} items)</span></h3>
             <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
-              Smart Lowest Total: ${formatCurrency(bestSum)} ${totalSaved > 0 ? `(Saving ${formatCurrency(totalSaved)} vs. highest retail)` : ''}
+              Smart Lowest Total: ${formatPriceInline(bestSum)} ${totalSaved > 0 ? `(Saving ${formatCurrency(totalSaved)} vs. highest retail)` : ''}
             </p>
           </div>
           ${sharedState.shoppingLists.length > 1 ? `<button data-delete-list="${list.id}" class="text-xs text-rose-500 hover:underline">Delete List</button>` : ''}
@@ -683,7 +700,7 @@ function renderSharedListsModal() {
                       <input type="checkbox" data-toggle-list-item="${list.id}:${p.id}" ${item.checked ? 'checked' : ''} class="w-4 h-4 accent-brand-600 rounded" />
                       <div class="min-w-0">
                         <div class="text-sm font-semibold truncate ${item.checked ? 'line-through text-slate-400' : ''}">${p.name}</div>
-                        <div class="text-xs text-slate-500">Best: <strong>${formatCurrency(b.price + b.shipping)}</strong> at ${b.name}</div>
+                        <div class="text-xs text-slate-500">Best: <strong>${formatPriceInline(b.price + b.shipping)}</strong> at ${b.name}</div>
                       </div>
                     </label>
                     <button data-remove-list-item="${list.id}:${p.id}" class="text-xs text-slate-400 hover:text-rose-500 px-2 py-1">Remove</button>
@@ -718,7 +735,7 @@ function renderSharedAlertsModal() {
             ${isHit ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">PRICE DROPPED!</span>` : ''}
           </div>
           <p class="text-xs text-slate-500 mt-0.5">
-            Current Best: <strong>${formatCurrency(current)}</strong> (${b.name}) • Target: <strong class="text-brand-600">${formatCurrency(a.targetPrice)}</strong>
+            Current Best: <strong>${formatPriceInline(current)}</strong> (${b.name}) • Target: <strong class="text-brand-600">${formatPriceInline(a.targetPrice)}</strong>
           </p>
         </div>
         <div class="flex items-center gap-2 shrink-0">

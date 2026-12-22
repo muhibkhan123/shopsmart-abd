@@ -991,8 +991,25 @@
       return Number((sum / product.reviews.length).toFixed(1));
     }
 
+    // Prices are stored in USD; the PKR equivalent is shown right alongside them.
+    const PKR_PER_USD = 278;
+
     function formatCurrency(num) {
       return '$' + Number(num).toLocaleString('en-US', { maximumFractionDigits: 0 });
+    }
+
+    function formatPkr(num) {
+      return 'PKR ' + Math.round(Number(num) * PKR_PER_USD).toLocaleString('en-US');
+    }
+
+    // USD with the PKR equivalent underneath (use in template literals)
+    function formatPriceBoth(num) {
+      return `${formatCurrency(num)}<span class="block text-[10px] font-semibold text-slate-400 dark:text-slate-500">≈ ${formatPkr(num)}</span>`;
+    }
+
+    // Inline dual price for sentences, lists and tables
+    function formatPriceInline(num) {
+      return `${formatCurrency(num)} (${formatPkr(num)})`;
     }
 
     // Auto Store Search URL Generator for Real-World Retailers
@@ -1282,7 +1299,7 @@
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 dark:border-slate-700/60">
               <div>
-                <span class="text-base font-extrabold text-slate-900 dark:text-white">${formatCurrency(best.price + best.shipping)}</span>
+                <span class="text-base font-extrabold text-slate-900 dark:text-white">${formatPriceBoth(best.price + best.shipping)}</span>
                 <span class="text-[10px] text-slate-500 block leading-none">at ${best.name}</span>
               </div>
               <span class="text-xs font-semibold text-brand-600 dark:text-brand-400">Compare →</span>
@@ -1357,7 +1374,7 @@
                 <div>
                   <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Best price across ${p.stores.length} stores</span>
                   <div class="flex items-baseline gap-1.5">
-                    <span class="text-xl font-extrabold text-slate-900 dark:text-white">${formatCurrency(bestTotal)}</span>
+                    <span class="text-xl font-extrabold text-slate-900 dark:text-white">${formatPriceBoth(bestTotal)}</span>
                     <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400">at ${best.name}</span>
                   </div>
                 </div>
@@ -1525,9 +1542,9 @@
                           ${isBest ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-600 text-white">BEST DEAL</span>` : ''}
                           ${s.niche ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">Small / Local</span>` : ''}
                         </td>
-                        <td class="px-4 py-3">${formatCurrency(s.price)}</td>
-                        <td class="px-4 py-3 text-slate-500">${s.shipping === 0 ? 'Free' : formatCurrency(s.shipping)}</td>
-                        <td class="px-4 py-3 font-extrabold">${formatCurrency(total)}</td>
+                        <td class="px-4 py-3">${formatPriceBoth(s.price)}</td>
+                        <td class="px-4 py-3 text-slate-500">${s.shipping === 0 ? 'Free' : formatPriceBoth(s.shipping)}</td>
+                        <td class="px-4 py-3 font-extrabold">${formatPriceBoth(total)}</td>
                         <td class="px-4 py-3">
                           ${s.inStock
                             ? `<span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">● In Stock</span>`
@@ -1642,7 +1659,7 @@
               <td class="p-3 font-semibold text-slate-500">Best Price</td>
               ${items.map(p => {
                 const b = getBestStore(p);
-                return `<td class="p-3"><span class="text-lg font-extrabold text-emerald-600">${formatCurrency(b.price + b.shipping)}</span><div class="text-xs text-slate-400">at ${b.name}</div></td>`;
+                return `<td class="p-3"><span class="text-lg font-extrabold text-emerald-600">${formatPriceBoth(b.price + b.shipping)}</span><div class="text-xs text-slate-400">at ${b.name}</div></td>`;
               }).join('')}
             </tr>
             <tr>
@@ -1722,7 +1739,7 @@
               <div>
                 <h3 class="font-bold text-base">${list.name} <span class="text-xs font-normal text-slate-400">(${list.items.length} items)</span></h3>
                 <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
-                  Smart Lowest Total: ${formatCurrency(bestSum)} ${totalSaved > 0 ? `(Saving ${formatCurrency(totalSaved)} vs. highest retail)` : ''}
+                  Smart Lowest Total: ${formatPriceInline(bestSum)} ${totalSaved > 0 ? `(Saving ${formatCurrency(totalSaved)} vs. highest retail)` : ''}
                 </p>
               </div>
               ${state.shoppingLists.length > 1 ? `<button data-delete-list="${list.id}" class="text-xs text-rose-500 hover:underline">Delete List</button>` : ''}
@@ -1741,7 +1758,7 @@
                           <input type="checkbox" data-toggle-list-item="${list.id}:${p.id}" ${item.checked ? 'checked' : ''} class="w-4 h-4 accent-brand-600 rounded" />
                           <div class="min-w-0">
                             <div class="text-sm font-semibold truncate ${item.checked ? 'line-through text-slate-400' : ''}">${p.name}</div>
-                            <div class="text-xs text-slate-500">Best: <strong>${formatCurrency(b.price + b.shipping)}</strong> at ${b.name}</div>
+                            <div class="text-xs text-slate-500">Best: <strong>${formatPriceInline(b.price + b.shipping)}</strong> at ${b.name}</div>
                           </div>
                         </label>
                         <button data-remove-list-item="${list.id}:${p.id}" class="text-xs text-slate-400 hover:text-rose-500 px-2 py-1">Remove</button>
@@ -1796,7 +1813,7 @@
                 ${isHit ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">PRICE DROPPED!</span>` : ''}
               </div>
               <p class="text-xs text-slate-500 mt-0.5">
-                Current Best: <strong>${formatCurrency(current)}</strong> (${b.name}) • Target: <strong class="text-brand-600">${formatCurrency(a.targetPrice)}</strong>
+                Current Best: <strong>${formatPriceInline(current)}</strong> (${b.name}) • Target: <strong class="text-brand-600">${formatPriceInline(a.targetPrice)}</strong>
               </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -2105,7 +2122,7 @@
             url: searchUrl
           };
           document.getElementById('checkoutModalDesc').innerHTML =
-            `You are proceeding to <strong>${state.pendingCheckout.store}</strong> to purchase <strong>${state.pendingCheckout.product}</strong> for <strong>${formatCurrency(state.pendingCheckout.price)}</strong>.<br><div class="mt-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 p-2.5 rounded-xl border border-emerald-200 dark:border-emerald-800/60">🔍 <strong>Auto-Search Redirect:</strong> You will be taken directly to ${state.pendingCheckout.store}'s search results for "<strong>${state.pendingCheckout.product}</strong>".</div>`;
+            `You are proceeding to <strong>${state.pendingCheckout.store}</strong> to purchase <strong>${state.pendingCheckout.product}</strong> for <strong>${formatPriceInline(state.pendingCheckout.price)}</strong>.<br><div class="mt-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 p-2.5 rounded-xl border border-emerald-200 dark:border-emerald-800/60">🔍 <strong>Auto-Search Redirect:</strong> You will be taken directly to ${state.pendingCheckout.store}'s search results for "<strong>${state.pendingCheckout.product}</strong>".</div>`;
           document.getElementById('checkoutModal').classList.remove('hidden');
           return;
         }
