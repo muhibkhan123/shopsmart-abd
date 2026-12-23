@@ -140,52 +140,42 @@
     <!-- Header Section -->
     <section class="space-y-3">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 text-xs font-bold">
-        <span>Head-to-Head Spec &amp; Price Breakdown</span> • <span>Up to 3 Products</span>
+        <span>Same Product Store Price Breakdown</span> • <span>Up to 5 Stores</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Side-by-Side Product Comparison</h1>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Side-by-Side Store Price Comparison</h1>
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl">
-        Select products below to compare technical specifications, real-time store pricing (including shipping fees), sustainability credentials, and verified buyer reviews.
+        Select one product below to compare the same product's live pricing across its competing stores (including shipping fees) and jump straight to the store with the product pre-searched.
       </p>
     </section>
 
-    <!-- Preset Matchup Pills -->
+    <!-- Preset Product Pills -->
     <section class="space-y-2">
-      <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Popular Head-to-Head Comparisons:</span>
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Popular Products to Compare Across Stores:</span>
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 text-xs">
-        <button data-load-preset="p2,p5" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-950 font-semibold transition-colors shrink-0">
-          MacBook Air M3 vs Dell XPS 14 OLED
+        <button data-load-preset="p2" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-950 font-semibold transition-colors shrink-0">
+          MacBook Air M3
         </button>
-        <button data-load-preset="p3,p11" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-950 font-semibold transition-colors shrink-0">
-          Galaxy S25 vs Pixel 9 Pro
+        <button data-load-preset="p3" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-950 font-semibold transition-colors shrink-0">
+          Galaxy S25 5G
         </button>
-        <button data-load-preset="p4,p8" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-950 font-semibold transition-colors shrink-0">
-          Garmin 265 vs Apple Watch Series 10
+        <button data-load-preset="p4" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-950 font-semibold transition-colors shrink-0">
+          Garmin Forerunner 265
         </button>
-        <button data-load-preset="p1,p9" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-950 font-semibold transition-colors shrink-0">
-          Sony WH-1000XM5 vs Sonos Era 100
+        <button data-load-preset="p1" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-950 font-semibold transition-colors shrink-0">
+          Sony WH-1000XM5
         </button>
       </div>
     </section>
 
     <!-- Selector Bar -->
     <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Slot 1 -->
-        <div>
-          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Product 1</label>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        <div class="md:col-span-2">
+          <label for="slot1Select" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Select Product</label>
           <select id="slot1Select" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border-0 outline-none focus:ring-2 focus:ring-brand-500 font-semibold"></select>
         </div>
-        <!-- Slot 2 -->
-        <div>
-          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Product 2</label>
-          <select id="slot2Select" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border-0 outline-none focus:ring-2 focus:ring-brand-500 font-semibold"></select>
-        </div>
-        <!-- Slot 3 (Optional) -->
-        <div>
-          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Product 3 (Optional)</label>
-          <select id="slot3Select" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border-0 outline-none focus:ring-2 focus:ring-brand-500 font-semibold">
-            <option value="">None (Compare 2)</option>
-          </select>
+        <div class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          Compares the same product across its 5 stores
         </div>
       </div>
     </section>
@@ -296,155 +286,163 @@
   <script src="shopsmart-catalog.js"></script>
   <script src="shopsmart-shared.js"></script>
   <script>
-    let selectedIds = ['p2', 'p5'];
+    const DEFAULT_PRODUCT_ID = 'p2';
+    let selectedId = DEFAULT_PRODUCT_ID;
     let pendingCheckout = null;
 
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
     function populateSelectors() {
-      const s1 = document.getElementById('slot1Select');
-      const s2 = document.getElementById('slot2Select');
-      const s3 = document.getElementById('slot3Select');
+      const select = document.getElementById('slot1Select');
+      if (!select) return;
 
-      const options = SHOP_PRODUCTS.map(p => `<option value="${p.id}">${p.brand} — ${p.name}</option>`).join('');
-      s1.innerHTML = options;
-      s2.innerHTML = options;
-      s3.innerHTML = `<option value="">None (Compare 2)</option>` + options;
-
-      s1.value = selectedIds[0] || 'p2';
-      s2.value = selectedIds[1] || 'p5';
-      s3.value = selectedIds[2] || '';
+      let optionsHtml = SHOP_PRODUCTS.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.brand)} — ${escapeHtml(p.name)}</option>`).join('');
+      if (!SHOP_PRODUCTS.some(p => p.id === selectedId)) {
+        optionsHtml = `<option value="${escapeHtml(selectedId)}">Loading product…</option>` + optionsHtml;
+      }
+      select.innerHTML = optionsHtml;
+      select.value = selectedId;
     }
 
     function renderMatrix() {
-      const activeProds = selectedIds.map(id => SHOP_PRODUCTS.find(p => p.id === id)).filter(Boolean);
       const container = document.getElementById('matrixContainer');
+      const p = SHOP_PRODUCTS.find(x => x.id === selectedId);
 
-      if (activeProds.length < 2) {
-        container.innerHTML = `<div class="p-8 text-center text-slate-500">Please select at least 2 products above to compare.</div>`;
+      if (!p) {
+        container.innerHTML = `<div class="p-8 text-center text-slate-500">${selectedId ? 'Loading product comparison…' : 'Please select a product above to compare across stores.'}</div>`;
         return;
       }
 
-      // Collect all unique specs across selected items
-      const allSpecKeys = [...new Set(activeProds.flatMap(p => Object.keys(p.specs || {})))];
+      const sortedStores = [...(p.stores || [])].sort((a, b) => (a.price + a.shipping) - (b.price + b.shipping));
+      const best = getBestStore(p);
+      const rating = getAverageRating(p);
+      const savings = getSavings(p);
+      const reviewsCount = p.reviews ? p.reviews.length : 0;
 
       container.innerHTML = `
+        <!-- Product Summary -->
+        <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30">
+          <div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+            <div class="w-full sm:w-52 shrink-0">
+              ${getProductArtwork(p)}
+            </div>
+            <div class="space-y-2 flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300">${escapeHtml(p.category)}</span>
+                <span class="text-xs font-semibold text-slate-500">${escapeHtml(p.brand)}</span>
+                ${p.ecoFriendly ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">🌿 Eco-Certified</span>` : ''}
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold">${escapeHtml(p.name)}</h2>
+              <div class="flex items-center gap-2 mt-1 text-sm flex-wrap">
+                ${renderStars(rating)}
+                <span class="font-bold">${rating}</span>
+                <span class="text-slate-500">(${reviewsCount} Verified Reviews)</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100/70 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold ring-1 ring-emerald-400">
+                  Best: ${formatCurrency(best.price + best.shipping)} at ${escapeHtml(best.name)}
+                </span>
+                ${savings > 0 ? `<span class="px-2.5 py-1 rounded-full bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 font-bold">Save ${formatCurrency(savings)} vs. highest store</span>` : ''}
+                <span class="px-2.5 py-1 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">${sortedStores.length} stores compared</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800">
                 <th class="p-4 w-44 font-bold text-xs uppercase tracking-wider text-slate-500">Attribute</th>
-                ${activeProds.map(p => `
-                  <th class="p-4 font-extrabold text-base align-top min-w-[240px]">
-                    <div class="space-y-2">
-                      ${getProductArtwork(p)}
-                      <div>
-                        <span class="text-xs text-brand-600 font-semibold">${p.brand}</span>
-                        <div class="text-slate-900 dark:text-white line-clamp-2">${p.name}</div>
+                ${sortedStores.map(s => {
+                  const isBest = s.name === best.name;
+                  return `
+                    <th class="p-4 font-extrabold text-base align-top min-w-[200px]">
+                      <div class="space-y-1.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="text-slate-900 dark:text-white">${escapeHtml(s.name)}</span>
+                          ${isBest ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-600 text-white">BEST DEAL</span>` : ''}
+                          ${s.niche ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">Small / Local</span>` : ''}
+                        </div>
+                        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total: ${formatCurrency(s.price + s.shipping)}</div>
                       </div>
-                    </div>
-                  </th>
-                `).join('')}
+                    </th>
+                  `;
+                }).join('')}
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
 
-              <!-- Best Price Row -->
+              <!-- Smart Best Price Row -->
               <tr class="bg-emerald-50/40 dark:bg-emerald-950/20">
                 <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Smart Best Price</td>
-                ${activeProds.map(p => {
-                  const b = getBestStore(p);
+                ${sortedStores.map(s => {
+                  const total = s.price + s.shipping;
+                  const isBest = s.name === best.name;
                   return `
                     <td class="p-4">
-                      <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400">${formatPriceBoth(b.price + b.shipping)}</div>
-                      <div class="text-xs text-slate-500">at <strong>${b.name}</strong> ${b.shipping === 0 ? '(Free Shipping)' : `(+${formatCurrency(b.shipping)} ship)`}</div>
+                      <div class="text-2xl font-black ${isBest ? 'text-emerald-600 dark:text-emerald-400' : ''}">${formatPriceBoth(total)}</div>
+                      <div class="text-xs text-slate-500">${s.shipping === 0 ? '(Free Shipping)' : `(+${formatCurrency(s.shipping)} ship)`}</div>
                     </td>
                   `;
                 }).join('')}
               </tr>
 
-              <!-- Savings Row -->
+              <!-- Item Price Row -->
               <tr>
-                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Maximum Savings</td>
-                ${activeProds.map(p => {
-                  const s = getSavings(p);
-                  return `
-                    <td class="p-4 font-bold text-brand-600 dark:text-brand-400">
-                      ${s > 0 ? `Save ${formatCurrency(s)} vs. peak retailer` : 'Standard Pricing'}
-                    </td>
-                  `;
-                }).join('')}
+                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Item Price</td>
+                ${sortedStores.map(s => `
+                  <td class="p-4 font-semibold">${formatPriceBoth(s.price)}</td>
+                `).join('')}
               </tr>
 
-              <!-- Verified Rating -->
+              <!-- Shipping Row -->
               <tr>
-                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Verified Rating</td>
-                ${activeProds.map(p => {
-                  const r = getAverageRating(p);
-                  return `
-                    <td class="p-4">
-                      <div class="flex items-center gap-1.5">
-                        ${renderStars(r)}
-                        <span class="font-bold">${r}</span>
-                        <span class="text-xs text-slate-400">(${p.reviews.length} reviews)</span>
-                      </div>
-                    </td>
-                  `;
-                }).join('')}
+                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Shipping</td>
+                ${sortedStores.map(s => `
+                  <td class="p-4 text-slate-500 dark:text-slate-400">${s.shipping === 0 ? 'Free' : formatPriceBoth(s.shipping)}</td>
+                `).join('')}
               </tr>
 
-              <!-- Sustainability -->
+              <!-- Availability Row -->
               <tr>
-                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Sustainability</td>
-                ${activeProds.map(p => `
+                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Availability</td>
+                ${sortedStores.map(s => `
                   <td class="p-4">
-                    ${p.ecoFriendly
-                      ? `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">🌿 ${p.ecoNote}</span>`
-                      : `<span class="text-xs text-slate-400">Standard packaging</span>`
+                    ${s.inStock
+                      ? `<span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">● In Stock</span>`
+                      : `<span class="text-xs font-semibold text-rose-500">● Out of Stock</span>`
                     }
                   </td>
                 `).join('')}
               </tr>
 
-              <!-- Multi-Store Price Comparison Breakdown -->
-              <tr class="bg-slate-50/50 dark:bg-slate-800/30">
-                <td class="p-4 font-bold text-slate-700 dark:text-slate-300 align-top">Store Breakdown</td>
-                ${activeProds.map(p => `
-                  <td class="p-4 space-y-1.5 align-top">
-                    ${p.stores.map(s => {
-                      const total = s.price + s.shipping;
-                      const isBest = s.name === getBestStore(p).name;
-                      return `
-                        <div class="flex items-center justify-between text-xs p-2 rounded-lg ${isBest ? 'bg-emerald-100/70 dark:bg-emerald-950/60 font-bold text-emerald-900 dark:text-emerald-200 ring-1 ring-emerald-400' : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300'}">
-                          <span>${s.name} ${s.niche ? '🏠' : ''}</span>
-                          <span>${formatPriceBoth(total)}</span>
-                        </div>
-                      `;
-                    }).join('')}
-                  </td>
-                `).join('')}
-              </tr>
-
-              <!-- Technical Specifications Rows -->
-              ${allSpecKeys.map(specKey => `
-                <tr>
-                  <td class="p-4 font-semibold text-slate-500 dark:text-slate-400 text-xs">${specKey}</td>
-                  ${activeProds.map(p => `
-                    <td class="p-4 text-xs font-medium text-slate-800 dark:text-slate-200">
-                      ${p.specs?.[specKey] || '<span class="text-slate-400">—</span>'}
-                    </td>
-                  `).join('')}
-                </tr>
-              `).join('')}
-
               <!-- Action Row -->
               <tr class="bg-slate-50 dark:bg-slate-800/50">
                 <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Checkout Handoff</td>
-                ${activeProds.map(p => {
-                  const b = getBestStore(p);
-                  const total = b.price + b.shipping;
+                ${sortedStores.map(s => {
+                  const total = s.price + s.shipping;
                   return `
                     <td class="p-4">
-                      <button data-checkout-store="${b.name}" data-checkout-product="${p.name}" data-checkout-price="${total}" data-checkout-url="${b.url}" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-sm transition-colors">
-                        Go to ${b.name} (${formatCurrency(total)}) ↗
+                      <button
+                        data-checkout-store="${escapeHtml(s.name)}"
+                        data-checkout-product="${escapeHtml(p.name)}"
+                        data-checkout-price="${total}"
+                        data-checkout-url="${escapeHtml(s.url)}"
+                        ${!s.inStock ? 'disabled' : ''}
+                        title="Open ${escapeHtml(s.name)} search for ${escapeHtml(p.name)}"
+                        class="w-full py-2.5 rounded-xl font-bold text-xs shadow-sm transition-colors ${
+                          s.inStock
+                            ? 'bg-brand-600 hover:bg-brand-700 text-white'
+                            : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
+                        }">
+                        Go to Store ↗
                       </button>
                     </td>
                   `;
@@ -458,18 +456,16 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Read URL Query params (e.g. ?id=p1 or ?vs=p2,p5)
+      // Read URL Query params (e.g. ?id=p1 or legacy ?vs=p2,p5)
       const params = new URLSearchParams(window.location.search);
       const id = params.get('id');
       const vs = params.get('vs');
+      const wantedId = id || (vs ? vs.split(',')[0] : '');
 
-      if (id && SHOP_PRODUCTS.some(p => p.id === id)) {
-        selectedIds[0] = id;
-        if (id === 'p5') selectedIds[1] = 'p2';
-      }
-      if (vs) {
-        const split = vs.split(',').filter(x => SHOP_PRODUCTS.some(p => p.id === x));
-        if (split.length >= 2) selectedIds = split.slice(0, 3);
+      if (wantedId) {
+        selectedId = wantedId;
+      } else if (!SHOP_PRODUCTS.some(p => p.id === selectedId)) {
+        selectedId = SHOP_PRODUCTS[0]?.id || '';
       }
 
       populateSelectors();
@@ -477,40 +473,26 @@
 
       // Amazon catalog (amazon_products_clean.json) finished importing
       document.addEventListener('shopsmart:catalog-ready', () => {
-        const current = selectedIds.slice();
-        populateSelectors();
-        selectedIds = current.filter(pid => SHOP_PRODUCTS.some(p => p.id === pid));
+        if (!SHOP_PRODUCTS.some(p => p.id === selectedId)) {
+          selectedId = SHOP_PRODUCTS[0]?.id || '';
+        }
         populateSelectors();
         renderMatrix();
       });
 
-      // Selector change handlers
-      const s1 = document.getElementById('slot1Select');
-      const s2 = document.getElementById('slot2Select');
-      const s3 = document.getElementById('slot3Select');
-
-      function onSelectChange() {
-        selectedIds = [s1.value, s2.value, s3.value].filter(Boolean);
-        // Avoid duplicate in first 2
-        if (selectedIds[0] === selectedIds[1]) {
-          selectedIds[1] = SHOP_PRODUCTS.find(p => p.id !== selectedIds[0])?.id || 'p5';
-          s2.value = selectedIds[1];
-        }
+      // Selector change handler
+      const productSelect = document.getElementById('slot1Select');
+      productSelect.addEventListener('change', () => {
+        selectedId = productSelect.value;
         renderMatrix();
-      }
+      });
 
-      s1.addEventListener('change', onSelectChange);
-      s2.addEventListener('change', onSelectChange);
-      s3.addEventListener('change', onSelectChange);
-
-      // Preset pills
+      // Preset pills + External Checkout Trigger
       document.addEventListener('click', (e) => {
         const presetBtn = e.target.closest('[data-load-preset]');
         if (presetBtn) {
-          selectedIds = presetBtn.dataset.loadPreset.split(',');
-          s1.value = selectedIds[0] || 'p2';
-          s2.value = selectedIds[1] || 'p5';
-          s3.value = selectedIds[2] || '';
+          selectedId = presetBtn.dataset.loadPreset.split(',')[0];
+          populateSelectors();
           renderMatrix();
         }
 
