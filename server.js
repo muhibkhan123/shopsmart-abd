@@ -536,7 +536,7 @@ app.get('/api/brands', (req, res) => {
 
 // 3. Products list with Search, Filtering, and Unbiased Sorting
 app.get('/api/products', (req, res) => {
-  const { q, category, brand, maxPrice, minRating, eco, inStock, niche, sort, source } = req.query;
+  const { q, category, brand, store, maxPrice, minRating, eco, inStock, niche, sort, source } = req.query;
 
   let results = products.filter(p => {
     const best = getBestStore(p);
@@ -557,6 +557,10 @@ app.get('/api/products', (req, res) => {
     if (source === 'seller' && !p.storeId) return false;
     // Category filter
     if (category && category !== 'All' && p.category.toLowerCase() !== category.toLowerCase()) {
+      return false;
+    }
+    // Store filter (each product is assigned to one of the six partner stores)
+    if (store && store !== 'All' && String(p.sourceStore || '').toLowerCase() !== store.toLowerCase()) {
       return false;
     }
     // Brand filter

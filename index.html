@@ -280,6 +280,14 @@
           <button id="resetFiltersBtn" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Reset All</button>
         </div>
 
+        <!-- Store Filter (500 products per store) -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Stores</h4>
+          <div id="storeFilterList" class="space-y-1.5 text-sm">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
         <!-- Max Price Slider -->
         <div class="space-y-2">
           <div class="flex items-center justify-between text-xs font-semibold">
@@ -906,6 +914,7 @@
       products: JSON.parse(JSON.stringify(INITIAL_PRODUCTS)),
       searchQuery: '',
       selectedCategory: 'All',
+      selectedStore: 'All',
       selectedBrands: new Set(),
       maxPrice: 5000,
       minRating: 0,
@@ -1060,6 +1069,15 @@
       }
       if (store.includes('ebay')) {
         return `https://www.ebay.com/sch/i.html?_nkw=${q}`;
+      }
+      if (store.includes('olx')) {
+        return `https://www.olx.com.pk/items/q-${q}`;
+      }
+      if (store.includes('etsy')) {
+        return `https://www.etsy.com/search?q=${q}`;
+      }
+      if (store.includes('general')) {
+        return `https://www.google.com/search?tbm=shop&q=${q}`;
       }
       if (rawUrl && !rawUrl.includes('example.com') && (rawUrl.startsWith('http') || rawUrl.startsWith('seller.html'))) {
         return rawUrl;
@@ -1269,6 +1287,7 @@
           if (!queryTokens.every(token => hay.includes(token))) return false;
         }
         if (state.selectedCategory !== 'All' && p.category !== state.selectedCategory) return false;
+        if (state.selectedStore !== 'All' && p.sourceStore !== state.selectedStore) return false;
         if (state.selectedBrands.size > 0 && !state.selectedBrands.has(p.brand)) return false;
         if (bestTotal > state.maxPrice) return false;
         if (avgRating < state.minRating) return false;
@@ -1315,6 +1334,40 @@
           </button>
         `;
       }).join('');
+    }
+
+    const CATALOG_STORES = ['Amazon', 'Daraz', 'eBay', 'OLX', 'Etsy', 'General Store'];
+
+    function renderStoreFilters() {
+      const container = document.getElementById('storeFilterList');
+      if (!container) return;
+      const counts = { All: state.products.length };
+      CATALOG_STORES.forEach(name => { counts[name] = 0; });
+      state.products.forEach(p => {
+        if (p.sourceStore && counts[p.sourceStore] !== undefined) counts[p.sourceStore] += 1;
+      });
+
+      container.innerHTML = ['All', ...CATALOG_STORES].map(name => {
+        const active = state.selectedStore === name;
+        const label = name === 'All' ? 'All Stores' : name;
+        return `
+          <button type="button" data-store="${name}" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+            active
+              ? 'bg-brand-600 text-white shadow-sm'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+          }">
+            <span>${label}</span>
+            <span class="${active ? 'text-brand-100' : 'text-slate-400'} font-bold">${counts[name]}</span>
+          </button>
+        `;
+      }).join('');
+
+      const searchInput = document.getElementById('globalSearchInput');
+      if (searchInput) {
+        searchInput.placeholder = state.selectedStore === 'All'
+          ? 'Search products, brands, or categories (e.g., Sony, Laptop, Eco)...'
+          : `Search in ${state.selectedStore} (${counts[state.selectedStore] || 0} products)...`;
+      }
     }
 
     function renderBrandFilters() {
@@ -1409,6 +1462,7 @@
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${p.category}</span>
+                  ${p.sourceStore ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">🏪 ${p.sourceStore}</span>` : ''}
                   ${p.ecoFriendly ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300" title="${p.ecoNote}">🌿 Eco</span>` : ''}
                 </div>
                 ${savings > 0 ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white shrink-0">Save ${formatCurrency(savings)}</span>` : ''}
@@ -2107,6 +2161,15 @@
           return;
         }
 
+        // Store Filter Click
+        const storeBtn = e.target.closest('[data-store]');
+        if (storeBtn) {
+          state.selectedStore = storeBtn.dataset.store;
+          renderStoreFilters();
+          renderCatalog();
+          return;
+        }
+
         // Load the next page of the 3,000+ product catalog
         if (e.target.closest('[data-load-more]')) {
           state.renderLimit += RENDER_PAGE_SIZE;
@@ -2161,6 +2224,14 @@
           const price = Number(checkoutTrigger.dataset.checkoutPrice);
           const rawUrl = checkoutTrigger.dataset.checkoutUrl;
           const searchUrl = buildStoreSearchUrl(store, product, rawUrl);
+
+          // Focus the catalog search on the store the user is visiting so the
+          // search bar only searches products from that store.
+          if (CATALOG_STORES.includes(store)) {
+            state.selectedStore = store;
+            renderStoreFilters();
+            renderCatalog();
+          }
 
           // 1. Check if user is logged in
           if (!state.user || !state.user.name) {
@@ -2365,6 +2436,7 @@
     function resetAllFilters() {
       state.searchQuery = '';
       state.selectedCategory = 'All';
+      state.selectedStore = 'All';
       state.selectedBrands.clear();
       state.maxPrice = 5000;
       state.minRating = 0;
@@ -2384,6 +2456,7 @@
       document.getElementById('sortSelect').value = 'relevance';
 
       renderCategoryPills();
+      renderStoreFilters();
       renderBrandFilters();
       renderCatalog();
     }
@@ -2443,6 +2516,7 @@
       initUrlSearch();
       initMobileMenu();
       renderCategoryPills();
+      renderStoreFilters();
       renderBrandFilters();
       renderRecommendations();
       renderCatalog();
@@ -2462,6 +2536,7 @@
         ShopSmartCatalog.loadInto([state.products]).then(added => {
           if (!added.length) return;
           renderCategoryPills();
+          renderStoreFilters();
           renderBrandFilters();
           renderRecommendations();
           renderCatalog();

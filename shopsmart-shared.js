@@ -437,6 +437,15 @@ function buildStoreSearchUrl(storeName, productName, rawUrl) {
   if (store.includes('ebay')) {
     return `https://www.ebay.com/sch/i.html?_nkw=${q}`;
   }
+  if (store.includes('olx')) {
+    return `https://www.olx.com.pk/items/q-${q}`;
+  }
+  if (store.includes('etsy')) {
+    return `https://www.etsy.com/search?q=${q}`;
+  }
+  if (store.includes('general')) {
+    return `https://www.google.com/search?tbm=shop&q=${q}`;
+  }
   if (rawUrl && !rawUrl.includes('example.com') && (rawUrl.startsWith('http') || rawUrl.startsWith('seller.html'))) {
     return rawUrl;
   }

@@ -45,6 +45,62 @@
   const ID_PREFIX = 'amz-';
 
   // ---------------------------------------------------------------------------
+  // 0. MULTI-STORE ALLOCATION
+  // Every marketplace listing is distributed across these six stores (500 each
+  // for the 3,000-listing catalog). Each product also carries 5 competing store
+  // offers so the best deal can be compared before clicking "Go to Store".
+  // ---------------------------------------------------------------------------
+  const STORES = [
+    { name: 'Amazon', slug: 'amazon' },
+    { name: 'Daraz', slug: 'daraz' },
+    { name: 'eBay', slug: 'ebay' },
+    { name: 'OLX', slug: 'olx' },
+    { name: 'Etsy', slug: 'etsy' },
+    { name: 'General Store', slug: 'general' }
+  ];
+  const STORE_NAMES = STORES.map(function (store) { return store.name; });
+  const OFFERS_PER_PRODUCT = 5;
+
+  function storeSearchUrl(storeName, productTitle) {
+    const q = encodeURIComponent(String(productTitle || '').trim());
+    switch (storeName) {
+      case 'Amazon': return 'https://www.amazon.com/s?k=' + q;
+      case 'Daraz': return 'https://www.daraz.pk/catalog/?q=' + q;
+      case 'eBay': return 'https://www.ebay.com/sch/i.html?_nkw=' + q;
+      case 'OLX': return 'https://www.olx.com.pk/items/q-' + q;
+      case 'Etsy': return 'https://www.etsy.com/search?q=' + q;
+      case 'General Store': return 'https://www.google.com/search?tbm=shop&q=' + q;
+      default: return 'https://www.google.com/search?q=' + q;
+    }
+  }
+
+  // Build 5 deterministic store offers starting from the product's assigned store.
+  // Prices vary by store so a real "best deal" always exists to compare.
+  function buildStoreListings(primaryIndex, basePrice, seed, productTitle) {
+    const offers = [];
+    for (let k = 0; k < OFFERS_PER_PRODUCT; k += 1) {
+      const store = STORES[(primaryIndex + k) % STORES.length];
+      const storeHash = hashCode(seed + '|' + store.name);
+      let offerPrice = basePrice;
+      let shipping = 0;
+      if (k > 0) {
+        const percent = 84 + (storeHash % 37); // 84% .. 120% of base price
+        offerPrice = Math.max(1, Math.round(basePrice * percent / 100));
+        shipping = storeHash % 3 === 0 ? 0 : 3 + (storeHash % 12);
+      }
+      offers.push({
+        name: store.name,
+        price: offerPrice,
+        shipping: shipping,
+        inStock: true,
+        niche: false,
+        url: storeSearchUrl(store.name, productTitle)
+      });
+    }
+    return offers;
+  }
+
+  // ---------------------------------------------------------------------------
   // 1. CATEGORY RULES — most specific rules first, generic fallbacks last
   // ---------------------------------------------------------------------------
   const CATEGORY_RULES = [
@@ -347,12 +403,14 @@
   // ---------------------------------------------------------------------------
   // 4. NORMALIZATION
   // ---------------------------------------------------------------------------
-  function normalizeProduct(raw, index) {
+  function normalizeProduct(raw, index, allocationIndex) {
     const asin = String((raw && raw.asin) || '').trim();
     const title = String((raw && raw.title) || '').replace(/\s+/g, ' ').trim();
     if (!title) return null;
 
     const id = ID_PREFIX + (asin ? asin.toLowerCase() : 'listing-' + index);
+    const storeIndex = Math.abs(Number.isFinite(allocationIndex) ? allocationIndex : index) % STORES.length;
+    const primaryStore = STORES[storeIndex];
     const category = classifyTitle(title);
     const visuals = CATEGORY_VISUALS[category] || CATEGORY_VISUALS['General'];
     const rating = parseRating(raw && raw.rating);
@@ -363,8 +421,6 @@
     const details = Array.isArray(raw && raw.details)
       ? raw.details.map(function (line) { return String(line).replace(/\s+/g, ' ').trim(); }).filter(Boolean)
       : [];
-    const url = String((raw && raw.url) || '').trim() ||
-      (asin ? 'https://www.amazon.com/dp/' + asin : 'https://www.amazon.com');
     const ecoFriendly = ECO_KEYWORDS.test(title);
 
     const product = {
@@ -380,18 +436,17 @@
       ecoFriendly: ecoFriendly,
       ecoNote: ecoFriendly ? 'Marketplace listing tagged sustainable / eco-friendly.' : '',
       rating: rating,
+      sourceStore: primaryStore.name,
       specs: {
         Brand: parseBrand(raw && raw.brand, title, asin),
-        Marketplace: 'Amazon.com',
-        'Amazon Rating': rating ? rating + ' / 5' : 'Not rated',
+        Store: primaryStore.name,
+        'Customer Rating': rating ? rating + ' / 5' : 'Not rated',
         'Listed Price': rawPrice || (priceEstimated ? '~$' + price + ' (estimate)' : '$' + price),
         ASIN: asin || 'n/a'
       },
       details: details,
       priceHistory: buildPriceHistory(price, asin || title),
-      stores: [
-        { name: 'Amazon', price: price, shipping: 0, inStock: true, niche: false, url: url }
-      ],
+      stores: buildStoreListings(storeIndex, price, asin || title, title),
       reviews: []
     };
 
@@ -417,7 +472,9 @@
     const products = [];
 
     rawList.forEach(function (raw, index) {
-      const product = normalizeProduct(raw, index);
+      // Allocation uses the accepted-product count so every store gets an equal
+      // share (500 each for 3,000 listings) even after duplicate removal.
+      const product = normalizeProduct(raw, index, products.length);
       if (!product || seen.has(product.id)) return;
       seen.add(product.id);
       products.push(product);
@@ -472,6 +529,10 @@
   return {
     PKR_PER_USD: PKR_PER_USD,
     CATALOG_URL: CATALOG_URL,
+    STORES: STORES,
+    STORE_NAMES: STORE_NAMES,
+    OFFERS_PER_PRODUCT: OFFERS_PER_PRODUCT,
+    storeSearchUrl: storeSearchUrl,
     CATEGORY_RULES: CATEGORY_RULES,
     CATEGORY_VISUALS: CATEGORY_VISUALS,
     CATEGORY_PRICE_RANGE: CATEGORY_PRICE_RANGE,
