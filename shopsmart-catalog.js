@@ -508,20 +508,74 @@
     return fetchRawCatalog().then(normalizeProducts);
   }
 
+  // ---------------------------------------------------------------------------
+  // ADMIN OVERRIDES (edits / deletes / added products saved by the admin panel)
+  // ---------------------------------------------------------------------------
+  const API_BASE = (typeof window !== 'undefined' && window.location && window.location.protocol !== 'file:')
+    ? '/api'
+    : 'http://localhost:5000/api';
+  let overridesPromise = null;
+
+  function fetchOverrides() {
+    if (typeof window === 'undefined' || typeof fetch !== 'function') return Promise.resolve(null);
+    if (!overridesPromise) {
+      overridesPromise = fetch(API_BASE + '/catalog-changes', { cache: 'no-store' })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (out) { return out && out.data ? out.data : null; })
+        .catch(function () { return null; });
+    }
+    return overridesPromise;
+  }
+
+  function applyOverrides(lists, overrides) {
+    if (!overrides) return;
+    const deleted = new Set(Array.isArray(overrides.deleted) ? overrides.deleted : []);
+    const edits = overrides.edits && typeof overrides.edits === 'object' ? overrides.edits : {};
+    const added = Array.isArray(overrides.added) ? overrides.added : [];
+
+    lists.forEach(function (list) {
+      for (let i = list.length - 1; i >= 0; i--) {
+        if (list[i] && deleted.has(list[i].id)) list.splice(i, 1);
+      }
+      for (let i = 0; i < list.length; i++) {
+        const patch = edits[list[i].id];
+        if (patch && typeof patch === 'object') {
+          list[i] = Object.assign({}, list[i], patch, { id: list[i].id });
+        }
+      }
+    });
+
+    added.forEach(function (product) {
+      if (!product || !product.id || deleted.has(product.id)) return;
+      let exists = false;
+      lists.forEach(function (list) {
+        if (list.some(function (item) { return item.id === product.id; })) exists = true;
+      });
+      if (exists) return;
+      lists.forEach(function (list) { list.unshift(Object.assign({}, product)); });
+    });
+  }
+
   /**
    * Load the catalog and append the products to one or more arrays that
-   * already hold ShopSmart products (duplicates are skipped).
+   * already hold ShopSmart products (duplicates are skipped). Admin overrides
+   * (edits, deletes, added products) are applied to every list when available.
    */
   function loadInto(targets) {
     const lists = (Array.isArray(targets) ? targets : [targets]).filter(Array.isArray);
-    return loadCatalog().then(function (products) {
-      if (!products.length || !lists.length) return [];
-      const existing = new Set();
-      lists.forEach(function (list) {
-        list.forEach(function (product) { existing.add(product.id); });
-      });
-      const added = products.filter(function (product) { return !existing.has(product.id); });
-      lists.forEach(function (list) { list.push.apply(list, added); });
+    return Promise.all([loadCatalog(), fetchOverrides()]).then(function (results) {
+      const products = results[0];
+      const overrides = results[1];
+      let added = [];
+      if (products.length && lists.length) {
+        const existing = new Set();
+        lists.forEach(function (list) {
+          list.forEach(function (product) { existing.add(product.id); });
+        });
+        added = products.filter(function (product) { return !existing.has(product.id); });
+        lists.forEach(function (list) { list.push.apply(list, added); });
+      }
+      if (lists.length) applyOverrides(lists, overrides);
       return added;
     });
   }

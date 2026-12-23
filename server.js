@@ -34,6 +34,14 @@ app.use(cors({
 }));
 app.use(express.json({ limit: '8mb' }));
 
+// Keep server data files private (marketplace users, admin settings, activity log)
+app.use(['/data', '/data/*'], (req, res) => {
+  res.status(403).json({ error: 'Forbidden' });
+});
+app.get(['/server.js', '/package.json', '/package-lock.json'], (req, res) => {
+  res.status(403).json({ error: 'Forbidden' });
+});
+
 // Serve frontend HTML if accessed directly via browser
 app.use(express.static(path.join(__dirname)));
 
@@ -371,6 +379,65 @@ function saveMarketplace() {
 sellerProducts.forEach(p => {
   if (p && p.id && !products.some(existing => existing.id === p.id)) products.push(p);
 });
+
+// ==================== 2c. ADMIN CATALOG CHANGES (ADD / EDIT / DELETE PRODUCTS) ====================
+// Admin product changes are saved to data/catalog-changes.json and applied on top of
+// the built-in curated + Amazon catalog. The same file is served to the browser
+// (GET /api/catalog-changes) so public pages show the admin's edits too.
+const CATALOG_FILE = path.join(DATA_DIR, 'catalog-changes.json');
+
+function defaultCatalogChanges() {
+  return { added: [], edits: {}, deleted: [], updatedAt: null };
+}
+
+function loadCatalogChanges() {
+  try {
+    if (!fs.existsSync(CATALOG_FILE)) return defaultCatalogChanges();
+    const parsed = JSON.parse(fs.readFileSync(CATALOG_FILE, 'utf8'));
+    return {
+      added: Array.isArray(parsed.added) ? parsed.added.filter(p => p && p.id) : [],
+      edits: parsed.edits && typeof parsed.edits === 'object' && !Array.isArray(parsed.edits) ? parsed.edits : {},
+      deleted: Array.isArray(parsed.deleted) ? parsed.deleted.map(String) : [],
+      updatedAt: parsed.updatedAt || null
+    };
+  } catch (err) {
+    console.warn('Could not read catalog changes, starting fresh:', err.message);
+    return defaultCatalogChanges();
+  }
+}
+
+const catalogChanges = loadCatalogChanges();
+
+function saveCatalogChanges() {
+  catalogChanges.updatedAt = new Date().toISOString();
+  try {
+    if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(CATALOG_FILE, JSON.stringify(catalogChanges, null, 2));
+  } catch (err) {
+    console.warn('Could not save catalog changes:', err.message);
+  }
+}
+
+function applyCatalogChangesToProducts() {
+  const deleted = new Set(catalogChanges.deleted);
+  for (let i = products.length - 1; i >= 0; i--) {
+    if (deleted.has(products[i].id)) products.splice(i, 1);
+  }
+  Object.keys(catalogChanges.edits).forEach(id => {
+    const patch = catalogChanges.edits[id];
+    const idx = products.findIndex(p => p.id === id);
+    if (idx !== -1 && patch && typeof patch === 'object') {
+      products[idx] = Object.assign({}, products[idx], patch, { id: id });
+    }
+  });
+  catalogChanges.added.slice().reverse().forEach(p => {
+    if (!p || !p.id || deleted.has(p.id)) return;
+    if (!products.some(x => x.id === p.id)) products.unshift(p);
+  });
+}
+
+applyCatalogChangesToProducts();
+const curatedProductIds = new Set(curatedProducts.map(p => p.id));
 
 // Persistent state stores for session
 const shoppingLists = [
@@ -1194,11 +1261,613 @@ app.get('/api/ads', (req, res) => {
   res.json({ data: adsConfig });
 });
 
-// Admin panel: save new ad settings
-app.post('/api/ads', (req, res) => {
+// Admin panel: save new ad settings (admin login required)
+app.post('/api/ads', requireAdmin, (req, res) => {
   adsConfig = sanitizeAdsConfig(req.body);
   saveAdsConfig();
+  logActivity('Updated ads settings', adsConfig.enabled ? 'Ads turned ON' : 'Ads turned OFF');
   res.json({ message: 'Ad settings saved', data: adsConfig });
+});
+
+// ==================== 4c. FULL ADMIN PANEL (LOGIN + PROJECT MANAGEMENT) ====================
+// Login: username + password (defaults: superadmin / admin@12345, can be changed in .env
+// with ADMIN_USERNAME, ADMIN_PASSWORD, ADMIN_TOKEN_SECRET).
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'superadmin';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin@12345';
+const ADMIN_SECRET = process.env.ADMIN_TOKEN_SECRET || process.env.JWT_SECRET || 'shopsmart_secret';
+const ADMIN_TOKEN_TTL_MS = 8 * 60 * 60 * 1000;
+const LOGIN_MAX_ATTEMPTS = 5;
+const LOGIN_BLOCK_MS = 5 * 60 * 1000;
+const loginAttempts = new Map();
+
+function equalsSecret(value, expected) {
+  const a = crypto.createHash('sha256').update(String(value === undefined || value === null ? '' : value)).digest();
+  const b = crypto.createHash('sha256').update(String(expected)).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+function signAdminToken() {
+  const payload = Buffer.from(JSON.stringify({
+    role: 'admin',
+    username: ADMIN_USERNAME,
+    exp: Date.now() + ADMIN_TOKEN_TTL_MS
+  })).toString('base64url');
+  const signature = crypto.createHmac('sha256', ADMIN_SECRET).update(payload).digest('hex');
+  return payload + '.' + signature;
+}
+
+function verifyAdminToken(token) {
+  if (!token || typeof token !== 'string') return null;
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const expected = crypto.createHmac('sha256', ADMIN_SECRET).update(parts[0]).digest('hex');
+  const a = Buffer.from(parts[1]);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+  try {
+    const data = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf8'));
+    if (data.role !== 'admin' || !data.exp || data.exp < Date.now()) return null;
+    return data;
+  } catch (err) {
+    return null;
+  }
+}
+
+function requireAdmin(req, res, next) {
+  const header = req.headers.authorization || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+  const session = verifyAdminToken(token);
+  if (!session) return res.status(401).json({ error: 'Admin login required.' });
+  req.admin = session;
+  next();
+}
+
+// Activity log (data/activity.json)
+const ACTIVITY_FILE = path.join(DATA_DIR, 'activity.json');
+let activityLog = [];
+try {
+  if (fs.existsSync(ACTIVITY_FILE)) {
+    const parsed = JSON.parse(fs.readFileSync(ACTIVITY_FILE, 'utf8'));
+    if (Array.isArray(parsed)) activityLog = parsed.slice(0, 200);
+  }
+} catch (err) {
+  console.warn('Could not read activity log:', err.message);
+}
+
+function logActivity(action, detail) {
+  activityLog.unshift({ time: new Date().toISOString(), action: String(action), detail: String(detail || '').slice(0, 200) });
+  if (activityLog.length > 200) activityLog.length = 200;
+  try {
+    if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(ACTIVITY_FILE, JSON.stringify(activityLog, null, 2));
+  } catch (err) {
+    console.warn('Could not save activity log:', err.message);
+  }
+}
+
+// Site settings (data/settings.json)
+const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
+const DEFAULT_SITE_SETTINGS = {
+  siteName: 'ShopSmart',
+  tagline: 'Compare prices. Shop smarter.',
+  announcementEnabled: false,
+  announcementText: '',
+  announcementLink: '',
+  supportEmail: '',
+  supportPhone: ''
+};
+
+function sanitizeSiteSettings(input) {
+  const raw = input && typeof input === 'object' ? input : {};
+  const link = String(raw.announcementLink || '').trim().slice(0, 500);
+  return {
+    siteName: cleanText(raw.siteName, 60) || DEFAULT_SITE_SETTINGS.siteName,
+    tagline: cleanText(raw.tagline, 160) || DEFAULT_SITE_SETTINGS.tagline,
+    announcementEnabled: raw.announcementEnabled === true,
+    announcementText: String(raw.announcementText || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 300),
+    announcementLink: /^https?:\/\/\S+$/i.test(link) ? link : '',
+    supportEmail: String(raw.supportEmail || '').trim().slice(0, 120),
+    supportPhone: cleanText(raw.supportPhone, 40),
+    updatedAt: new Date().toISOString()
+  };
+}
+
+let siteSettings;
+try {
+  siteSettings = fs.existsSync(SETTINGS_FILE)
+    ? sanitizeSiteSettings(JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8')))
+    : sanitizeSiteSettings(DEFAULT_SITE_SETTINGS);
+} catch (err) {
+  console.warn('Could not read site settings, using defaults:', err.message);
+  siteSettings = sanitizeSiteSettings(DEFAULT_SITE_SETTINGS);
+}
+
+function saveSiteSettings() {
+  try {
+    if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(SETTINGS_FILE, JSON.stringify(siteSettings, null, 2));
+  } catch (err) {
+    console.warn('Could not save site settings:', err.message);
+  }
+}
+
+// Admin login (blocks repeated wrong passwords)
+app.post('/api/admin/login', (req, res) => {
+  const ip = req.ip || 'unknown';
+  const now = Date.now();
+  const rec = loginAttempts.get(ip);
+  if (rec && rec.blockedUntil && rec.blockedUntil > now) {
+    const mins = Math.ceil((rec.blockedUntil - now) / 60000);
+    return res.status(429).json({ error: 'Too many wrong attempts. Try again in ' + mins + ' minute(s).' });
+  }
+  const username = String((req.body && req.body.username) || '').trim();
+  const password = String((req.body && req.body.password) || '');
+  const okUser = equalsSecret(username, ADMIN_USERNAME);
+  const okPass = equalsSecret(password, ADMIN_PASSWORD);
+  if (!okUser || !okPass) {
+    const count = (rec && !rec.blockedUntil ? rec.count : 0) + 1;
+    if (count >= LOGIN_MAX_ATTEMPTS) {
+      loginAttempts.set(ip, { count: 0, blockedUntil: now + LOGIN_BLOCK_MS });
+    } else {
+      loginAttempts.set(ip, { count: count, blockedUntil: 0 });
+    }
+    return res.status(401).json({ error: 'Wrong username or password.' });
+  }
+  loginAttempts.delete(ip);
+  const token = signAdminToken();
+  logActivity('Admin login', 'Successful login from ' + ip);
+  res.json({
+    token: token,
+    username: ADMIN_USERNAME,
+    expiresAt: new Date(now + ADMIN_TOKEN_TTL_MS).toISOString()
+  });
+});
+
+app.get('/api/admin/me', requireAdmin, (req, res) => {
+  res.json({ data: { username: req.admin.username, expiresAt: new Date(req.admin.exp).toISOString() } });
+});
+
+// Public: catalog changes so browser pages show the admin's product edits
+app.get('/api/catalog-changes', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ data: catalogChanges });
+});
+
+// Public: site settings (announcement bar etc.)
+app.get('/api/settings', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ data: siteSettings });
+});
+
+function getAdminProductSource(p, addedSet) {
+  if (p.storeId) return 'seller';
+  if (addedSet.has(p.id)) return 'added';
+  if (curatedProductIds.has(p.id)) return 'curated';
+  return 'amazon';
+}
+
+function resolveAdminImage(req, body, fallback) {
+  const imageData = String(body.imageData || '').trim();
+  if (imageData) {
+    if (!/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=]+$/i.test(imageData)) {
+      return { error: 'Uploaded picture must be a PNG, JPG, GIF or WebP image.' };
+    }
+    if (imageData.length > 2800000) return { error: 'Picture is too large. Choose a smaller image.' };
+    let savedFile;
+    try {
+      savedFile = saveUploadedImage(imageData);
+    } catch (err) {
+      return { error: 'Could not save the uploaded picture on the server.' };
+    }
+    if (!savedFile) return { error: 'Could not save the uploaded picture on the server.' };
+    return { image: req.protocol + '://' + req.get('host') + '/uploads/' + savedFile };
+  }
+  if (body.image !== undefined) {
+    const image = String(body.image || '').trim();
+    if (!image) return { image: fallback };
+    if (image.length > 1500) return { error: 'Picture link is too long.' };
+    if (image.indexOf('..') !== -1) return { error: 'Invalid picture path.' };
+    if (/^https?:\/\/\S+$/i.test(image) || /^[A-Za-z0-9_\-./]+\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(image)) {
+      return { image: image };
+    }
+    return { error: 'Picture link must start with http:// or https://' };
+  }
+  return { image: null };
+}
+
+function deleteStoreCascade(store) {
+  const removedProducts = sellerProducts.filter(p => p.storeId === store.id);
+  removedProducts.forEach(p => {
+    removeUploadedImage(p.image);
+    const i = products.findIndex(x => x.id === p.id);
+    if (i !== -1) products.splice(i, 1);
+  });
+  for (let i = sellerProducts.length - 1; i >= 0; i--) {
+    if (sellerProducts[i].storeId === store.id) sellerProducts.splice(i, 1);
+  }
+  const idx = stores.findIndex(s => s.id === store.id);
+  if (idx !== -1) stores.splice(idx, 1);
+}
+
+// Dashboard stats
+app.get('/api/admin/stats', requireAdmin, (req, res) => {
+  const addedSet = new Set(catalogChanges.added.map(p => p.id));
+  const sourceCounts = { curated: 0, amazon: 0, seller: 0, added: 0 };
+  products.forEach(p => { sourceCounts[getAdminProductSource(p, addedSet)]++; });
+  const configuredSlots = AD_SLOT_KEYS.filter(k => {
+    const s = adsConfig.slots[k];
+    return s && (s.unitId || String(s.customHtml || '').trim());
+  }).length;
+  res.json({
+    data: {
+      totalProducts: products.length,
+      sourceCounts,
+      deletedCount: catalogChanges.deleted.length,
+      users: users.length,
+      stores: stores.length,
+      ads: { enabled: adsConfig.enabled, configuredSlots, adsenseClient: adsConfig.adsenseClient },
+      site: siteSettings,
+      uptimeSeconds: Math.floor(process.uptime())
+    }
+  });
+});
+
+app.get('/api/admin/activity', requireAdmin, (req, res) => {
+  res.json({ data: activityLog.slice(0, 50) });
+});
+
+// ===== ADMIN: PRODUCTS =====
+app.get('/api/admin/products', requireAdmin, (req, res) => {
+  const q = cleanText(req.query.q, 80).toLowerCase();
+  const source = String(req.query.source || 'all');
+  const category = String(req.query.category || '');
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const limit = Math.min(50, Math.max(5, parseInt(req.query.limit, 10) || 15));
+  const addedSet = new Set(catalogChanges.added.map(p => p.id));
+
+  let list = products.map(p => ({ p, source: getAdminProductSource(p, addedSet) }));
+  if (source !== 'all') list = list.filter(x => x.source === source);
+  if (category && category !== 'All') list = list.filter(x => String(x.p.category).toLowerCase() === category.toLowerCase());
+  if (q) {
+    list = list.filter(x => (x.p.name + ' ' + x.p.brand + ' ' + x.p.category + ' ' + x.p.id).toLowerCase().indexOf(q) !== -1);
+  }
+
+  const total = list.length;
+  const totalPages = Math.max(1, Math.ceil(total / limit));
+  const safePage = Math.min(page, totalPages);
+  const start = (safePage - 1) * limit;
+  const items = list.slice(start, start + limit).map(x => {
+    const best = x.p.stores && x.p.stores.length ? getBestStore(x.p) : { name: '', price: 0, shipping: 0 };
+    return {
+      id: x.p.id,
+      name: x.p.name,
+      brand: x.p.brand,
+      category: x.p.category,
+      image: x.p.image || '',
+      price: best.price + best.shipping,
+      storeName: best.name,
+      inStock: Array.isArray(x.p.stores) && x.p.stores.some(s => s.inStock),
+      rating: getAverageRating(x.p),
+      popularity: x.p.popularity,
+      ecoFriendly: !!x.p.ecoFriendly,
+      source: x.source
+    };
+  });
+
+  res.json({
+    data: {
+      items,
+      page: safePage,
+      totalPages,
+      total,
+      limit,
+      categories: ['All', ...new Set(products.map(p => p.category))].sort()
+    }
+  });
+});
+
+app.get('/api/admin/products/:id', requireAdmin, (req, res) => {
+  const product = products.find(p => p.id === req.params.id);
+  if (!product) return res.status(404).json({ error: 'Product not found.' });
+  const addedSet = new Set(catalogChanges.added.map(p => p.id));
+  const best = product.stores && product.stores.length ? getBestStore(product) : { name: '', price: 0, shipping: 0 };
+  res.json({
+    data: {
+      product: Object.assign({}, product, {
+        bestPrice: best.price + best.shipping,
+        bestStore: best.name,
+        averageRating: getAverageRating(product)
+      }),
+      source: getAdminProductSource(product, addedSet)
+    }
+  });
+});
+
+app.post('/api/admin/products', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  const name = cleanText(b.name, 140);
+  const brand = cleanText(b.brand, 60) || 'Generic';
+  const category = cleanText(b.category, 60) || 'General';
+  const price = Number(b.price);
+  const shipping = b.shipping === undefined || b.shipping === '' ? 0 : Number(b.shipping);
+  if (!name) return res.status(400).json({ error: 'Product name is required.' });
+  if (!Number.isFinite(price) || price <= 0) return res.status(400).json({ error: 'Enter a valid price greater than 0.' });
+  if (!Number.isFinite(shipping) || shipping < 0) return res.status(400).json({ error: 'Shipping must be 0 or more.' });
+
+  const storeName = cleanText(b.storeName, 60) || 'ShopSmart Store';
+  const storeUrlRaw = String(b.storeUrl || '').trim();
+  const storeUrl = /^https?:\/\/\S+$/i.test(storeUrlRaw) ? storeUrlRaw.slice(0, 500) : '';
+  const description = cleanText(b.description, 600);
+  const inStock = b.inStock !== false;
+  const popularityNum = Number(b.popularity);
+  const popularity = Number.isFinite(popularityNum) ? Math.min(100, Math.max(0, Math.round(popularityNum))) : 75;
+
+  const imgResult = resolveAdminImage(req, b, 'logo.svg');
+  if (imgResult.error) return res.status(400).json({ error: imgResult.error });
+
+  const product = {
+    id: 'admin-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+    name,
+    brand,
+    category,
+    artwork: 'home',
+    image: imgResult.image || 'logo.svg',
+    color: '#4f46e5',
+    popularity,
+    ecoFriendly: Boolean(b.ecoFriendly),
+    ecoNote: description.slice(0, 240),
+    rating: 0,
+    specs: {
+      Brand: brand,
+      Store: storeName,
+      Availability: inStock ? 'In Stock' : 'Out of Stock'
+    },
+    details: description ? [description] : [],
+    priceHistory: [price, price, price, price, price, price],
+    stores: [
+      { name: storeName, price: price, shipping: shipping, inStock: inStock, niche: false, url: storeUrl }
+    ],
+    reviews: [],
+    createdAt: new Date().toISOString()
+  };
+
+  catalogChanges.added.unshift(product);
+  products.unshift(product);
+  saveCatalogChanges();
+  logActivity('Added product', product.name + ' (' + product.id + ')');
+  res.status(201).json({ message: 'Product added', data: product });
+});
+
+app.put('/api/admin/products/:id', requireAdmin, (req, res) => {
+  const idx = products.findIndex(p => p.id === req.params.id);
+  if (idx === -1) return res.status(404).json({ error: 'Product not found.' });
+  const current = products[idx];
+  const b = req.body || {};
+  const updated = JSON.parse(JSON.stringify(current));
+
+  if (b.name !== undefined) {
+    const name = cleanText(b.name, 140);
+    if (!name) return res.status(400).json({ error: 'Product name cannot be empty.' });
+    updated.name = name;
+  }
+  if (b.brand !== undefined) updated.brand = cleanText(b.brand, 60) || updated.brand;
+  if (b.category !== undefined) updated.category = cleanText(b.category, 60) || updated.category;
+
+  const imgResult = resolveAdminImage(req, b, null);
+  if (imgResult.error) return res.status(400).json({ error: imgResult.error });
+  if (imgResult.image) updated.image = imgResult.image;
+
+  if (b.description !== undefined) {
+    const description = cleanText(b.description, 600);
+    updated.ecoNote = description.slice(0, 240);
+    updated.details = description ? [description] : [];
+  }
+  if (b.ecoFriendly !== undefined) updated.ecoFriendly = Boolean(b.ecoFriendly);
+  if (b.popularity !== undefined) {
+    const pop = Number(b.popularity);
+    if (Number.isFinite(pop)) updated.popularity = Math.min(100, Math.max(0, Math.round(pop)));
+  }
+
+  const price = b.price === undefined || b.price === '' ? null : Number(b.price);
+  const shipping = b.shipping === undefined || b.shipping === '' ? null : Number(b.shipping);
+  if (price !== null && (!Number.isFinite(price) || price <= 0)) return res.status(400).json({ error: 'Enter a valid price greater than 0.' });
+  if (shipping !== null && (!Number.isFinite(shipping) || shipping < 0)) return res.status(400).json({ error: 'Shipping must be 0 or more.' });
+  const storeName = b.storeName !== undefined ? cleanText(b.storeName, 60) : '';
+  const storeUrl = b.storeUrl !== undefined ? String(b.storeUrl || '').trim() : null;
+  if (storeUrl !== null && storeUrl && !/^https?:\/\/\S+$/i.test(storeUrl) && storeUrl.indexOf('seller.html') !== 0) {
+    return res.status(400).json({ error: 'Store link must start with http:// or https://' });
+  }
+  const inStock = b.inStock !== undefined ? Boolean(b.inStock) : null;
+
+  if (!Array.isArray(updated.stores)) updated.stores = [];
+  let target = updated.stores.length ? getBestStore(updated) : null;
+  if (!target) {
+    target = {
+      name: storeName || 'ShopSmart Store',
+      price: price !== null ? price : 1,
+      shipping: shipping !== null ? shipping : 0,
+      inStock: inStock !== false,
+      niche: false,
+      url: storeUrl || ''
+    };
+    updated.stores.push(target);
+  } else {
+    if (storeName) target.name = storeName;
+    if (price !== null) target.price = price;
+    if (shipping !== null) target.shipping = shipping;
+    if (inStock !== null) target.inStock = inStock;
+    if (storeUrl !== null) target.url = storeUrl;
+  }
+  if (storeName && updated.specs && updated.specs.Store) updated.specs.Store = storeName;
+  if (price !== null) {
+    if (!Array.isArray(updated.priceHistory) || !updated.priceHistory.length) updated.priceHistory = [price];
+    else updated.priceHistory[updated.priceHistory.length - 1] = price;
+  }
+
+  if (current.storeId) {
+    const sIdx = sellerProducts.findIndex(p => p.id === current.id);
+    if (sIdx !== -1) sellerProducts[sIdx] = updated;
+    else sellerProducts.unshift(updated);
+    saveMarketplace();
+  } else {
+    const aIdx = catalogChanges.added.findIndex(p => p.id === current.id);
+    if (aIdx !== -1) {
+      catalogChanges.added[aIdx] = updated;
+      delete catalogChanges.edits[current.id];
+    } else {
+      catalogChanges.edits[current.id] = updated;
+    }
+    saveCatalogChanges();
+  }
+  products[idx] = updated;
+  logActivity('Updated product', updated.name + ' (' + updated.id + ')');
+  res.json({ message: 'Product updated', data: updated });
+});
+
+app.delete('/api/admin/products/:id', requireAdmin, (req, res) => {
+  const id = req.params.id;
+  const idx = products.findIndex(p => p.id === id);
+  if (idx === -1) return res.status(404).json({ error: 'Product not found.' });
+  const removed = products.splice(idx, 1)[0];
+
+  const sIdx = sellerProducts.findIndex(p => p.id === id);
+  if (sIdx !== -1) {
+    sellerProducts.splice(sIdx, 1);
+    removeUploadedImage(removed.image);
+    saveMarketplace();
+  } else {
+    const aIdx = catalogChanges.added.findIndex(p => p.id === id);
+    if (aIdx !== -1) {
+      catalogChanges.added.splice(aIdx, 1);
+    } else if (catalogChanges.deleted.indexOf(id) === -1) {
+      catalogChanges.deleted.push(id);
+    }
+    delete catalogChanges.edits[id];
+    saveCatalogChanges();
+  }
+  logActivity('Deleted product', removed.name + ' (' + id + ')');
+  res.json({ message: 'Product deleted', data: { id: id, name: removed.name } });
+});
+
+// ===== ADMIN: STORES =====
+app.get('/api/admin/stores', requireAdmin, (req, res) => {
+  const data = stores.map(store => {
+    const pub = publicStore(store);
+    const owner = users.find(u => u.id === store.ownerId);
+    pub.ownerEmail = owner ? owner.email : '';
+    return pub;
+  });
+  res.json({ data: data });
+});
+
+app.put('/api/admin/stores/:id', requireAdmin, (req, res) => {
+  const store = stores.find(s => s.id === req.params.id);
+  if (!store) return res.status(404).json({ error: 'Store not found.' });
+  const b = req.body || {};
+  const name = cleanText(b.name, 60);
+  if (name) store.name = name;
+  if (b.description !== undefined) store.description = cleanText(b.description, 300);
+  if (b.location !== undefined) store.location = cleanText(b.location, 80);
+  sellerProducts.filter(p => p.storeId === store.id).forEach(p => {
+    p.stores = p.stores.map(s => Object.assign({}, s, { name: store.name }));
+    if (p.specs && p.specs.Store) p.specs.Store = store.name;
+  });
+  saveMarketplace();
+  logActivity('Updated store', store.name + ' (' + store.id + ')');
+  res.json({ message: 'Store updated', data: publicStore(store) });
+});
+
+app.delete('/api/admin/stores/:id', requireAdmin, (req, res) => {
+  const store = stores.find(s => s.id === req.params.id);
+  if (!store) return res.status(404).json({ error: 'Store not found.' });
+  const name = store.name;
+  deleteStoreCascade(store);
+  saveMarketplace();
+  logActivity('Deleted store', name + ' (' + store.id + ')');
+  res.json({ message: 'Store and its products deleted', data: { id: store.id, name: name } });
+});
+
+// ===== ADMIN: USERS =====
+app.get('/api/admin/users', requireAdmin, (req, res) => {
+  const q = String(req.query.q || '').trim().toLowerCase();
+  const data = users
+    .filter(u => !q || ((u.name || '') + ' ' + (u.email || '')).toLowerCase().indexOf(q) !== -1)
+    .map(u => {
+      const store = stores.find(s => s.ownerId === u.id) || null;
+      return {
+        id: u.id,
+        name: u.name,
+        email: u.email,
+        preferredCategories: u.preferredCategories || [],
+        createdAt: u.createdAt,
+        storeId: store ? store.id : null,
+        storeName: store ? store.name : ''
+      };
+    });
+  res.json({ data: data });
+});
+
+app.put('/api/admin/users/:id', requireAdmin, (req, res) => {
+  const user = users.find(u => u.id === req.params.id);
+  if (!user) return res.status(404).json({ error: 'User not found.' });
+  const b = req.body || {};
+  if (b.name !== undefined) {
+    const name = cleanText(b.name, 80);
+    if (!name) return res.status(400).json({ error: 'Name cannot be empty.' });
+    user.name = name;
+  }
+  if (b.email !== undefined) {
+    const email = String(b.email || '').toLowerCase().trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Enter a valid email address.' });
+    if (users.some(u => u.id !== user.id && u.email === email)) return res.status(409).json({ error: 'Email already used by another user.' });
+    user.email = email;
+  }
+  if (b.preferredCategories !== undefined) {
+    user.preferredCategories = Array.isArray(b.preferredCategories)
+      ? b.preferredCategories.map(c => cleanText(c, 40)).filter(Boolean).slice(0, 20)
+      : [];
+  }
+  stores.filter(s => s.ownerId === user.id).forEach(s => { s.ownerName = user.name; });
+  saveMarketplace();
+  logActivity('Updated user', user.email);
+  res.json({
+    message: 'User updated',
+    data: { id: user.id, name: user.name, email: user.email, preferredCategories: user.preferredCategories, createdAt: user.createdAt }
+  });
+});
+
+app.put('/api/admin/users/:id/password', requireAdmin, (req, res) => {
+  const user = users.find(u => u.id === req.params.id);
+  if (!user) return res.status(404).json({ error: 'User not found.' });
+  const password = String((req.body && req.body.password) || '');
+  if (password.length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+  user.passwordHash = hashPassword(password);
+  saveMarketplace();
+  logActivity('Reset user password', user.email);
+  res.json({ message: 'Password updated for ' + user.email });
+});
+
+app.delete('/api/admin/users/:id', requireAdmin, (req, res) => {
+  const idx = users.findIndex(u => u.id === req.params.id);
+  if (idx === -1) return res.status(404).json({ error: 'User not found.' });
+  const user = users.splice(idx, 1)[0];
+  const ownedStores = stores.filter(s => s.ownerId === user.id).slice();
+  ownedStores.forEach(deleteStoreCascade);
+  saveMarketplace();
+  logActivity('Deleted user', user.email);
+  res.json({ message: 'User deleted', data: { id: user.id, email: user.email } });
+});
+
+// ===== ADMIN: SITE SETTINGS =====
+app.get('/api/admin/settings', requireAdmin, (req, res) => {
+  res.json({ data: siteSettings });
+});
+
+app.put('/api/admin/settings', requireAdmin, (req, res) => {
+  siteSettings = sanitizeSiteSettings(Object.assign({}, siteSettings, req.body || {}));
+  saveSiteSettings();
+  logActivity('Updated site settings', siteSettings.siteName);
+  res.json({ message: 'Settings saved', data: siteSettings });
 });
 
 // ==================== 5. 404 & ERROR HANDLING ====================

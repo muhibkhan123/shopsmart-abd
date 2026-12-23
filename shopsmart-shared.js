@@ -1028,8 +1028,11 @@ function loadAmazonCatalog() {
     return;
   }
   ShopSmartCatalog.loadInto([SHOP_PRODUCTS, sharedState.products]).then(added => {
-    if (!added.length) return;
-    console.log(`[ShopSmart] Imported ${added.length} Amazon products (catalog total: ${SHOP_PRODUCTS.length}).`);
+    if (added.length) {
+      console.log(`[ShopSmart] Imported ${added.length} Amazon products (catalog total: ${SHOP_PRODUCTS.length}).`);
+    }
+    // Always notify pages: admin edits/deletes are applied even when no new
+    // Amazon products were added.
     document.dispatchEvent(new CustomEvent('shopsmart:catalog-ready', {
       detail: { added: added.length, total: SHOP_PRODUCTS.length }
     }));
