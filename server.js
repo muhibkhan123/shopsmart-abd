@@ -506,7 +506,8 @@ app.get('/api', (req, res) => {
       brands: 'GET /api/brands',
       stores: 'GET /api/stores, GET /api/stores/:id',
       myStore: 'GET, POST, PUT /api/stores/me (auth)',
-      myProducts: 'GET, POST /api/stores/me/products (auth), DELETE /api/stores/me/products/:productId (auth)'
+      myProducts: 'GET, POST /api/stores/me/products (auth), DELETE /api/stores/me/products/:productId (auth)',
+      ads: 'GET, POST /api/ads (admin panel ad settings)'
     }
   });
 });
@@ -1135,6 +1136,69 @@ app.post('/api/alerts/:id/simulate', (req, res) => {
     alert.triggered = true;
   }
   res.json({ message: 'Price drop simulated', alert, product });
+});
+
+// ==================== 4b. ADS SETTINGS (ADMIN PANEL) ====================
+// Ad settings are saved to data/ads-config.json so every visitor sees the same ads.
+const ADS_FILE = path.join(DATA_DIR, 'ads-config.json');
+const AD_SLOT_KEYS = ['top', 'grid', 'inline', 'sidebar', 'footer'];
+
+function defaultAdsConfig() {
+  const slots = {};
+  AD_SLOT_KEYS.forEach(key => { slots[key] = { enabled: true, unitId: '', customHtml: '' }; });
+  return { enabled: false, adsenseClient: '', slots };
+}
+
+function sanitizeAdsConfig(input) {
+  const raw = input && typeof input === 'object' ? input : {};
+  const slots = {};
+  AD_SLOT_KEYS.forEach(key => {
+    const s = raw.slots && raw.slots[key] && typeof raw.slots[key] === 'object' ? raw.slots[key] : {};
+    slots[key] = {
+      enabled: s.enabled !== false,
+      unitId: String(s.unitId || '').replace(/[^0-9]/g, '').slice(0, 20),
+      customHtml: String(s.customHtml || '').slice(0, 5000)
+    };
+  });
+  return {
+    enabled: raw.enabled === true,
+    adsenseClient: String(raw.adsenseClient || '').trim().slice(0, 40),
+    slots,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+function loadAdsConfig() {
+  try {
+    if (!fs.existsSync(ADS_FILE)) return defaultAdsConfig();
+    return sanitizeAdsConfig(JSON.parse(fs.readFileSync(ADS_FILE, 'utf8')));
+  } catch (err) {
+    console.warn('Could not read ads config, using defaults:', err.message);
+    return defaultAdsConfig();
+  }
+}
+
+let adsConfig = loadAdsConfig();
+
+function saveAdsConfig() {
+  try {
+    if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(ADS_FILE, JSON.stringify(adsConfig, null, 2));
+  } catch (err) {
+    console.warn('Could not save ads config:', err.message);
+  }
+}
+
+// Public: every page reads the active ad settings
+app.get('/api/ads', (req, res) => {
+  res.json({ data: adsConfig });
+});
+
+// Admin panel: save new ad settings
+app.post('/api/ads', (req, res) => {
+  adsConfig = sanitizeAdsConfig(req.body);
+  saveAdsConfig();
+  res.json({ message: 'Ad settings saved', data: adsConfig });
 });
 
 // ==================== 5. 404 & ERROR HANDLING ====================
